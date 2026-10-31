@@ -1,0 +1,121 @@
+{
+  "label": "Stone wall",
+  "icon": "brick-wall",
+  "group": "structure",
+  "shape": "polyline",
+  "spacing": 1,
+  "material": "stone",
+  "reactions": [
+    {
+      "with": "road",
+      "make": "opening"
+    }
+  ],
+  "tunables": {
+    "height": {
+      "type": "float",
+      "default": 1.2,
+      "min": 0.3,
+      "max": 6,
+      "unit": "m"
+    },
+    "thickness": {
+      "type": "float",
+      "default": 0.6,
+      "min": 0.2,
+      "max": 2,
+      "unit": "m"
+    },
+    "stoneLength": {
+      "type": "float",
+      "default": 0.55,
+      "min": 0.2,
+      "max": 2,
+      "unit": "m"
+    },
+    "jitter": {
+      "type": "float",
+      "default": 0.35,
+      "min": 0,
+      "max": 0.9
+    },
+    "colourA": {
+      "type": "color",
+      "default": "#a59c8f"
+    },
+    "colourB": {
+      "type": "color",
+      "default": "#9a9183"
+    },
+    "colourC": {
+      "type": "color",
+      "default": "#b3aa9c"
+    },
+    "ivy": {
+      "type": "float",
+      "default": 0,
+      "min": 0,
+      "max": 1
+    }
+  },
+  "presets": [
+    {
+      "id": "stone",
+      "label": "Stone",
+      "values": {}
+    },
+    {
+      "id": "mossy",
+      "label": "Mossy",
+      "values": {
+        "colourA": "#8f9a7d",
+        "colourB": "#a59c8f",
+        "colourC": "#7f8c6c",
+        "ivy": 0.45
+      }
+    },
+    {
+      "id": "sandstone",
+      "label": "Sandstone",
+      "values": {
+        "colourA": "#d2b48c",
+        "colourB": "#c8a77e",
+        "colourC": "#dcc09a"
+      }
+    },
+    {
+      "id": "brick",
+      "label": "Brick",
+      "values": {
+        "stoneLength": 0.3,
+        "jitter": 0.06,
+        "colourA": "#a5553c",
+        "colourB": "#94492f",
+        "colourC": "#b4634a"
+      }
+    },
+    {
+      "id": "plank",
+      "label": "Wood plank",
+      "values": {
+        "stoneLength": 2.4,
+        "jitter": 0.08,
+        "thickness": 0.25,
+        "colourA": "#8a6a4a",
+        "colourB": "#7d5f42",
+        "colourC": "#977656"
+      }
+    },
+    {
+      "id": "plaster",
+      "label": "Plaster",
+      "values": {
+        "stoneLength": 1.8,
+        "jitter": 0.1,
+        "colourA": "#ece2cf",
+        "colourB": "#e6dbc6",
+        "colourC": "#efe6d4"
+      }
+    }
+  ]
+}

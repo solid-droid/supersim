@@ -1,0 +1,21 @@
+{
+  "name": "@sq/sim-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SuperSim v2 kernel: world, commands, scheduler, plugins, assets. No DOM, no renderer.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@sq/sim-schema": "workspace:*",
+    "bitecs": "^0.4.0"
+  },
+  "devDependencies": {
+    "@sq/sim-testkit": "workspace:*"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  // A socket filler: fills the "window" sockets walls and buildings leave.
+  "label": "Windows",
+  "fills": "window"
+}

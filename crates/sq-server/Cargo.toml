@@ -1,0 +1,28 @@
+[package]
+name = "sq-server"
+description = "sq-server: the local central hub — command API, WebSocket events, MCP endpoint, module host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+tokio.workspace = true
+futures.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+axum.workspace = true
+tower-http.workspace = true
+sq-core.workspace = true
+sq-expr.workspace = true
+parking_lot.workspace = true
+sysinfo.workspace = true
+sq-store.workspace = true
+sq-ai.workspace = true
+sq-scrape.workspace = true
+
+[dev-dependencies]
+reqwest.workspace = true
+tempfile.workspace = true
+tokio-tungstenite = "0.27"

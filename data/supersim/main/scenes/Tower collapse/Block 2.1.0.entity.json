@@ -1,0 +1,38 @@
+{
+  "id": "block-2-1-0",
+  "name": "Block 2.1.0",
+  "components": {
+    "transform": {
+      "position": [
+        0,
+        2.25,
+        -0.9
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "mesh": {
+      "shape": "box",
+      "size": [
+        0.882,
+        0.882,
+        0.882
+      ],
+      "color": "#ffb84d",
+      "roughness": 0.6552857154980303
+    },
+    "body": {
+      "type": "dynamic",
+      "mass": 0.6,
+      "friction": 0.7
+    }
+  }
+}

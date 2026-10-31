@@ -1,0 +1,26 @@
+{
+  "name": "@sq/sim-plugin-props",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Lamp posts with a capped pool of real lights at night, and flags (P4.5).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@sq/sim-core": "workspace:*",
+    "@sq/sim-plugin-build": "workspace:*",
+    "@sq/sim-plugin-render": "workspace:*",
+    "@sq/sim-schema": "workspace:*",
+    "lucide-react": "^1.61.0",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@sq/sim-testkit": "workspace:*",
+    "@types/three": "^0.186.0"
+  }
+}

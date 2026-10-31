@@ -1,0 +1,14 @@
+{
+  "name": "@sq/sim-schema",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SuperSim v2 schema DSL: types, validation, JSON Schema, encode/decode. No DOM, no renderer.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  }
+}

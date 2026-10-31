@@ -1,0 +1,55 @@
+{
+  "$description": "Superqvrn light theme. Only overrides what differs from neon.",
+  "$extends": "neon",
+  "$mode": "light",
+  "$pair": "neon",
+  "color": {
+    "bg": {
+      "$value": "#f6f5f1"
+    },
+    "bg-elev": {
+      "$value": "#ffffff"
+    },
+    "panel": {
+      "$value": "rgba(255, 255, 255, 0.82)"
+    },
+    "panel-solid": {
+      "$value": "#ffffff"
+    },
+    "border": {
+      "$value": "rgba(20, 30, 60, 0.10)"
+    },
+    "border-strong": {
+      "$value": "rgba(20, 30, 60, 0.22)"
+    },
+    "text": {
+      "$value": "#1b2030"
+    },
+    "text-dim": {
+      "$value": "#5b6476"
+    },
+    "text-faint": {
+      "$value": "#8e96a6"
+    },
+    "accent": {
+      "$value": "#3f5bd9"
+    },
+    "accent-2": {
+      "$value": "#0f9f86"
+    },
+    "accent-3": {
+      "$value": "#c2378a"
+    },
+    "accent-contrast": {
+      "$value": "#ffffff"
+    },
+    "glow": {
+      "$value": "rgba(63, 91, 217, 0.18)"
+    }
+  },
+  "effect": {
+    "shadow": {
+      "$value": "0 8px 30px rgba(20, 30, 60, 0.10)"
+    }
+  }
+}

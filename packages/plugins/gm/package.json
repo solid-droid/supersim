@@ -1,0 +1,29 @@
+{
+  "name": "@sq/sim-plugin-gm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Game master basics: shapes, selection, gizmo, inspector, time controls. Left out of player builds.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@sq/sim-core": "workspace:*",
+    "@sq/sim-plugin-camera": "workspace:*",
+    "@sq/sim-plugin-render": "workspace:*",
+    "@sq/sim-schema": "workspace:*",
+    "@sq/sim-ui": "workspace:*",
+    "lucide-react": "^1.61.0",
+    "react": "^19.1.0",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@sq/sim-testkit": "workspace:*",
+    "@types/three": "^0.186.0",
+    "@types/react": "^19.1.8"
+  }
+}

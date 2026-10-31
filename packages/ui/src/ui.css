@@ -1,0 +1,325 @@
+/* SuperSim floating UI kit: one visual language (plan §3.5) - round buttons, one panel, frosted workspace grid. */
+
+:root {
+  --sq-surface: #ffffff;
+  --sq-border: rgb(0 0 0 / 18%);
+  --sq-text: #2c2c2a;
+  --sq-text-muted: rgb(0 0 0 / 45%);
+  --sq-accent: #185fa5;
+  --sq-accent-bg: #e6f1fb;
+  --sq-accent-border: #85b7eb;
+  --sq-button: 40px;
+  --sq-gap: 8px;
+  --sq-edge: 14px;
+}
+
+.sq-fb {
+  width: var(--sq-button);
+  height: var(--sq-button);
+  border-radius: 50%;
+  border: 0.5px solid var(--sq-border);
+  background: var(--sq-surface);
+  color: var(--sq-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  flex: none;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s,
+    opacity 0.2s;
+}
+.sq-fb:hover {
+  border-color: rgb(0 0 0 / 32%);
+}
+.sq-fb:focus-visible {
+  outline: 2px solid var(--sq-accent-border);
+  outline-offset: 2px;
+}
+.sq-fb--active {
+  background: var(--sq-accent-bg);
+  border-color: var(--sq-accent-border);
+  color: var(--sq-accent);
+}
+.sq-fb--dashed {
+  border-style: dashed;
+  color: rgb(0 0 0 / 55%);
+}
+.sq-fb--small {
+  width: 34px;
+  height: 34px;
+  color: rgb(0 0 0 / 55%);
+}
+.sq-fb:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* Rows and columns of buttons, floating over the world. */
+.sq-row,
+.sq-col {
+  position: absolute;
+  display: flex;
+  gap: var(--sq-gap);
+  align-items: center;
+}
+.sq-col {
+  flex-direction: column;
+}
+
+.sq-panel {
+  position: absolute;
+  box-sizing: border-box;
+  overflow: auto;
+  /* Frosted glass: the world shows through, blurred, so the panel floats over it. */
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border: 0.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--sq-text);
+  pointer-events: auto;
+}
+.sq-panel__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+.sq-panel__close {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--sq-text-muted);
+  cursor: pointer;
+}
+.sq-panel__close:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--sq-text);
+}
+.sq-panel__sub {
+  font-size: 11px;
+  color: var(--sq-text-muted);
+  margin: 10px 0 4px;
+}
+
+.sq-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.sq-form__row {
+  display: grid;
+  grid-template-columns: minmax(80px, 38%) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+.sq-form__label {
+  color: rgb(0 0 0 / 60%);
+}
+.sq-form__slider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.sq-form__slider input {
+  flex: 1;
+  min-width: 0;
+}
+.sq-form__slider output {
+  font-size: 11px;
+  color: var(--sq-text-muted);
+  min-width: 44px;
+  text-align: right;
+}
+.sq-form input[type="number"],
+.sq-form input[type="text"],
+.sq-form select {
+  font: inherit;
+  min-width: 0;
+  border: 0.5px solid var(--sq-border);
+  border-radius: 8px;
+  padding: 3px 8px;
+}
+.sq-form__readonly {
+  font-size: 11px;
+  color: var(--sq-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sq-list__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 2px;
+  font-size: 12px;
+  border-bottom: 0.5px solid rgb(0 0 0 / 8%);
+}
+.sq-list__item small {
+  margin-left: auto;
+  color: var(--sq-text-muted);
+}
+
+/* The workspaces menu: frosted glass over the whole view (the only glass in the app). */
+.sq-glass {
+  position: absolute;
+  inset: 0;
+  background: rgb(255 255 255 / 55%);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  padding: 72px 24px 30px;
+  box-sizing: border-box;
+  overflow: auto;
+  pointer-events: auto;
+}
+.sq-glass__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 22px 12px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.sq-glass__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  color: var(--sq-text);
+}
+.sq-glass__tile:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.sq-glass__icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 0.5px solid var(--sq-border);
+  background: var(--sq-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sq-glass__tile--active .sq-glass__icon {
+  background: var(--sq-accent-bg);
+  border: 1.5px solid var(--sq-accent-border);
+  color: var(--sq-accent);
+}
+.sq-glass__name {
+  font-size: 12px;
+}
+.sq-glass__note {
+  font-size: 11px;
+  color: var(--sq-text-muted);
+}
+.sq-form__vector {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  min-width: 0;
+}
+.sq-form__vector input {
+  font: inherit;
+  min-width: 0;
+  border: 0.5px solid var(--sq-border);
+  border-radius: 8px;
+  padding: 3px 6px;
+}
+
+/* Colour dots (forms and the colour panel). */
+.sq-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sq-swatches button,
+.sq-swatches input {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0.5px solid rgb(0 0 0 / 20%);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.sq-swatches button[aria-pressed="true"],
+.sq-swatches__own--on {
+  outline: 2px solid var(--sq-text);
+  outline-offset: 2px;
+}
+.sq-swatches input {
+  appearance: none;
+  -webkit-appearance: none;
+  overflow: hidden;
+  background: conic-gradient(#e86a6a, #e8d06a, #7ad0a8, #7aa8e8, #c39af0, #e86a6a);
+}
+.sq-swatches input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.sq-swatches input::-webkit-color-swatch {
+  border: 0;
+  opacity: 0;
+}
+
+/* On/off switches: left-aligned in the value column, like every other control. */
+.sq-form input[role="switch"] {
+  appearance: none;
+  -webkit-appearance: none;
+  justify-self: start;
+  position: relative;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 18%);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.sq-form input[role="switch"]::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
+  transition: transform 0.15s;
+}
+.sq-form input[role="switch"]:checked {
+  background: var(--sq-accent);
+}
+.sq-form input[role="switch"]:checked::after {
+  transform: translateX(14px);
+}
+fieldset.sq-swatches {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}

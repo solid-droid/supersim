@@ -1,0 +1,25 @@
+{
+  "name": "@sq/sim-plugin-life",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sheep, ducks and birds as light agents: grazing, paddling, flocking (P4.7).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@sq/sim-core": "workspace:*",
+    "@sq/sim-plugin-build": "workspace:*",
+    "@sq/sim-plugin-graph": "workspace:*",
+    "@sq/sim-plugin-render": "workspace:*",
+    "@sq/sim-schema": "workspace:*",
+    "lucide-react": "^1.61.0"
+  },
+  "devDependencies": {
+    "@sq/sim-testkit": "workspace:*"
+  }
+}

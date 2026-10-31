@@ -1,0 +1,23 @@
+# Superqvrn workspace. Every app reads this folder; edit any file in any editor.
+name = "my-workspace"
+theme = "neon"
+
+[server]
+mode = "embedded"      # embedded | server | always-on | client
+host = "127.0.0.1"
+port = 7700
+
+[ai]
+# Free, local, OpenAI-compatible endpoints (llama.cpp `llama-server`, Ollama, LM Studio…).
+# With none running, the built-in offline model keeps every feature working.
+monthly_cap_usd = 0
+offline_fallback = true
+[[ai.endpoints]]
+name = "llama-server"
+base_url = "http://127.0.0.1:8080/v1"
+[[ai.endpoints]]
+name = "ollama"
+base_url = "http://127.0.0.1:11434/v1"
+[ai.models]
+small = "qwen3.5:0.8b"
+big = "qwen3.5:9b"

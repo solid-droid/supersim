@@ -1,0 +1,22 @@
+{
+  "name": "@sq/sim-plugin-net",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Networking: binary messages from schemas, a confirmed command channel, delta snapshots, prediction (P7.2-P7.4).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@sq/sim-core": "workspace:*",
+    "@sq/sim-schema": "workspace:*",
+    "@sq/sim-plugin-publish": "workspace:*"
+  },
+  "devDependencies": {
+    "@sq/sim-testkit": "workspace:*"
+  }
+}

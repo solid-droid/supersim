@@ -1,0 +1,27 @@
+{
+  "name": "@sq/sim-plugin-terrain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sculpted ground and roads: heightfield cells regenerated from brush strokes, the path field (plan §3.1.2).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@sq/sim-core": "workspace:*",
+    "@sq/sim-plugin-build": "workspace:*",
+    "@sq/sim-plugin-render": "workspace:*",
+    "@sq/sim-schema": "workspace:*",
+    "lucide-react": "^1.61.0",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@sq/sim-testkit": "workspace:*",
+    "@types/three": "^0.186.0",
+    "@sq/sim-plugin-brushes": "workspace:*"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "@sq/sim-plugin-graph",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Graphs: typed nodes from plugins compiled to closures (no allocation per run), and a small graph view (P5.1).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@sq/sim-core": "workspace:*",
+    "@sq/sim-plugin-build": "workspace:*",
+    "@sq/sim-schema": "workspace:*",
+    "@sq/sim-ui": "workspace:*",
+    "lucide-react": "^1.61.0",
+    "react": "^19.1.0"
+  },
+  "devDependencies": {
+    "@sq/sim-testkit": "workspace:*",
+    "@types/react": "^19.1.8"
+  }
+}

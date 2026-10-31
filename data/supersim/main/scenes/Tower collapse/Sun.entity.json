@@ -1,0 +1,29 @@
+{
+  "id": "sun",
+  "name": "Sun",
+  "components": {
+    "transform": {
+      "position": [
+        12,
+        20,
+        6
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    "light": {
+      "type": "directional",
+      "color": "#fff4e5",
+      "intensity": 2.4,
+      "castShadow": true
+    }
+  }
+}

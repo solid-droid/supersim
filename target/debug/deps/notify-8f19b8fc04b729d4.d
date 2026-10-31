@@ -1,0 +1,12 @@
+C:\Files\Projects\SuperApps\supermod\supersim\target\debug\deps\notify-8f19b8fc04b729d4.d: C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\lib.rs C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\windows.rs C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\null.rs C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\poll.rs C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\config.rs C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\error.rs
+
+C:\Files\Projects\SuperApps\supermod\supersim\target\debug\deps\libnotify-8f19b8fc04b729d4.rlib: C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\lib.rs C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\windows.rs C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\null.rs C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\poll.rs C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\config.rs C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\error.rs
+
+C:\Files\Projects\SuperApps\supermod\supersim\target\debug\deps\libnotify-8f19b8fc04b729d4.rmeta: C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\lib.rs C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\windows.rs C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\null.rs C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\poll.rs C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\config.rs C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\error.rs
+
+C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\lib.rs:
+C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\windows.rs:
+C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\null.rs:
+C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\poll.rs:
+C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\config.rs:
+C:\Users\nikhi\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\notify-8.2.1\src\error.rs:

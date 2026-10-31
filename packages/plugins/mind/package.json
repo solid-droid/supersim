@@ -1,0 +1,27 @@
+{
+  "name": "@sq/sim-plugin-mind",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Minds: needs, memory, relationships with LOD; responses and body effects; Personality Studio (P5.7-P5.9).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@sq/sim-core": "workspace:*",
+    "@sq/sim-plugin-build": "workspace:*",
+    "@sq/sim-plugin-render": "workspace:*",
+    "@sq/sim-schema": "workspace:*",
+    "@sq/sim-ui": "workspace:*",
+    "lucide-react": "^1.61.0",
+    "react": "^19.1.0"
+  },
+  "devDependencies": {
+    "@sq/sim-testkit": "workspace:*",
+    "@types/react": "^19.1.8"
+  }
+}

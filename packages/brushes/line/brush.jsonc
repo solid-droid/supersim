@@ -1,0 +1,49 @@
+{
+  "label": "Fence line",
+  "icon": "fence",
+  "shape": "polyline",
+  "spacing": 0.5,
+  "material": "wood",
+  "reactions": [
+    {
+      "with": "road",
+      "make": "gate"
+    }
+  ],
+  "tunables": {
+    "spacing": {
+      "type": "float",
+      "default": 2,
+      "min": 0.5,
+      "max": 8,
+      "unit": "m"
+    },
+    "colour": {
+      "type": "color",
+      "default": "#8a6a4a"
+    }
+  },
+  "presets": [
+    {
+      "id": "wood",
+      "label": "Wood",
+      "values": {
+        "colour": "#8a6a4a"
+      }
+    },
+    {
+      "id": "stone",
+      "label": "Stone",
+      "values": {
+        "colour": "#a59c8f"
+      }
+    },
+    {
+      "id": "white",
+      "label": "White",
+      "values": {
+        "colour": "#e8e2d6"
+      }
+    }
+  ]
+}

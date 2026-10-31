@@ -1,0 +1,32 @@
+{
+  "name": "@sq/sim-plugin-workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The Work Bench (Component Builder): tune family presets on a test stage, with a cost readout (P2.7).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@sq/sim-core": "workspace:*",
+    "@sq/sim-plugin-build": "workspace:*",
+    "@sq/sim-plugin-render": "workspace:*",
+    "@sq/sim-schema": "workspace:*",
+    "@sq/sim-ui": "workspace:*",
+    "codemirror": "^6.0.2",
+    "lucide-react": "^1.61.0",
+    "react": "^19.1.0",
+    "@sq/sim-plugin-brushes": "workspace:*",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@sq/sim-testkit": "workspace:*",
+    "@types/react": "^19.1.8",
+    "@types/three": "^0.186.0"
+  }
+}

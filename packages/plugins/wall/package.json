@@ -1,0 +1,24 @@
+{
+  "name": "@sq/sim-plugin-wall",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The wall family: drawn lines become courses of stones that follow the ground (plan §3.1.1, P2.5).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@sq/sim-core": "workspace:*",
+    "@sq/sim-plugin-build": "workspace:*",
+    "@sq/sim-schema": "workspace:*",
+    "@sq/brush-kit": "workspace:*"
+  },
+  "devDependencies": {
+    "@sq/sim-testkit": "workspace:*",
+    "@sq/sim-brushes": "workspace:*"
+  }
+}

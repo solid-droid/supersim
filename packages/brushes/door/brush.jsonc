@@ -1,0 +1,5 @@
+{
+  // A socket filler: fills the "door" sockets (where a road meets a building).
+  "label": "Doors",
+  "fills": "door"
+}

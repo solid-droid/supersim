@@ -1,0 +1,29 @@
+{
+  "name": "@sq/sim-plugin-brushes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Loads brushes from files (built-in and the project's own) and registers them as build families; live reload, copy, open in an editor.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@sq/brush-kit": "workspace:*",
+    "@sq/sim-brushes": "workspace:*",
+    "@sq/sim-core": "workspace:*",
+    "@sq/sim-plugin-build": "workspace:*",
+    "@sq/sim-schema": "workspace:*",
+    "@sq/sim-ui": "workspace:*",
+    "lucide-react": "^1.61.0",
+    "react": "^19.1.0",
+    "sucrase": "^3.35.1"
+  },
+  "devDependencies": {
+    "@sq/sim-testkit": "workspace:*",
+    "@types/react": "^19.1.8"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "files": {
+    "includes": [
+      "packages/**",
+      "src/**",
+      "scripts/**",
+      "biome.json",
+      "!**/node_modules",
+      "!**/dist",
+      "!**/dist-player",
+      "!**/dist-game",
+      "!**/src-tauri/target"
+    ]
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 110
+  },
+  "javascript": {
+    "formatter": { "quoteStyle": "double", "semicolons": "always", "trailingCommas": "all" }
+  },
+  "assist": { "actions": { "source": { "organizeImports": "on" } } },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "suspicious": { "noExplicitAny": "error" },
+      "style": {
+        "noDefaultExport": "error",
+        "useImportType": "error",
+        "noNonNullAssertion": "warn"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["packages/schema/**", "packages/core/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "three": "The kernel runs without a renderer (engineering.md §2).",
+                  "react": "The kernel runs without React (engineering.md §2).",
+                  "react-dom": "The kernel runs without React (engineering.md §2).",
+                  "@sq/sim-ui": "Dependencies point downward only (engineering.md §2).",
+                  "@sq/sim-engine": "Legacy is never imported (engineering.md §2)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "packages/ui/**",
+        "packages/testkit/**",
+        "packages/plugins/**",
+        "src/**"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": { "@sq/sim-engine": "Legacy is never imported (engineering.md §2)." }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/vite.config.ts", "**/vitest.config.ts"],
+      "linter": { "rules": { "style": { "noDefaultExport": "off" } } }
+    }
+  ]
+}

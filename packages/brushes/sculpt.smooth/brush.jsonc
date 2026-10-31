@@ -1,0 +1,25 @@
+{
+  "label": "Smooth ground",
+  "icon": "eraser",
+  "group": "ground",
+  "shape": "polyline",
+  "spacing": 1,
+  "material": "earth",
+  "tunables": {
+    "radius": {
+      "type": "float",
+      "default": 5,
+      "min": 0.5,
+      "max": 40,
+      "unit": "m",
+      "description": "How far from the line the ground changes"
+    },
+    "strength": {
+      "type": "float",
+      "default": 0.7,
+      "min": 0,
+      "max": 1,
+      "description": "How much it changes"
+    }
+  }
+}

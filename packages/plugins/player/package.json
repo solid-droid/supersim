@@ -1,0 +1,26 @@
+{
+  "name": "@sq/sim-plugin-player",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Player mode: enter any entity, walk, fly or watch; a character controller with ground and wall collisions (P5.2-P5.4).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@sq/sim-core": "workspace:*",
+    "@sq/sim-plugin-camera": "workspace:*",
+    "@sq/sim-plugin-life": "workspace:*",
+    "@sq/sim-plugin-render": "workspace:*",
+    "@sq/sim-schema": "workspace:*",
+    "@sq/sim-ui": "workspace:*",
+    "lucide-react": "^1.61.0"
+  },
+  "devDependencies": {
+    "@sq/sim-testkit": "workspace:*"
+  }
+}

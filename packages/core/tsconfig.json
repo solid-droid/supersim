@@ -1,0 +1,4 @@
+{
+  "extends": "../../tsconfig.sim-kernel.json",
+  "include": ["src", "vitest.config.ts"]
+}

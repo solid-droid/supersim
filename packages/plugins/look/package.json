@@ -1,0 +1,24 @@
+{
+  "name": "@sq/sim-plugin-look",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The cozy look: post stack (GTAO, bloom, colour grade, vignette) by quality tier (P4.1).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@sq/sim-core": "workspace:*",
+    "@sq/sim-plugin-render": "workspace:*",
+    "@sq/sim-schema": "workspace:*",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@sq/sim-testkit": "workspace:*",
+    "@types/three": "^0.186.0"
+  }
+}

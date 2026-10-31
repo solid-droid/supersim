@@ -1,0 +1,6 @@
+{
+  "app": "supersim",
+  "version": 1,
+  "name": "SuperSim project",
+  "scene": "scenes/Tower collapse.scene.json"
+}

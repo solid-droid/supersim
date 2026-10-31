@@ -1,0 +1,25 @@
+{
+  "name": "@sq/sim-plugin-ground",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ground cover: grass blades near the camera, parted by roads, swaying in the wind (P2.4).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@sq/sim-core": "workspace:*",
+    "@sq/sim-plugin-render": "workspace:*",
+    "@sq/sim-plugin-terrain": "workspace:*",
+    "@sq/sim-schema": "workspace:*",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@sq/sim-testkit": "workspace:*",
+    "@types/three": "^0.186.0"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@sq/sim-plugin-water",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pond surfaces: planar reflections on high tier, a fresnel tint elsewhere (P4.6).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@sq/sim-core": "workspace:*",
+    "@sq/sim-plugin-build": "workspace:*",
+    "@sq/sim-plugin-render": "workspace:*",
+    "@sq/sim-schema": "workspace:*",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@sq/sim-testkit": "workspace:*",
+    "@types/three": "^0.186.0"
+  }
+}

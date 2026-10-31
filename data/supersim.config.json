@@ -1,0 +1,39 @@
+{
+  // SuperSim layout — where project files live inside this data folder.
+  // Edit in any editor (comments and trailing commas are fine); the app hot-reloads it.
+  "$schema": "./supersim.config.schema.json",
+  "version": 1,
+  "projects": [
+    { "name": "Main", "folder": "supersim/main" }
+  ],
+  // One folder per kind, relative to the project folder.
+  "folders": {
+    "mesh": "meshes",
+    "material": "materials",
+    "skeleton": "rigs",
+    "clip": "animations",
+    "statemachine": "state-machines",
+    "terrain": "terrains",
+    "effect": "effects",
+    "interaction": "interactions",
+    "prefab": "prefabs",
+    "level": "levels",
+    "simulation": "simulations",
+    "game": "games",
+    "scene": "scenes",
+    "script": "scripts"
+  },
+  // scripts/meshes/Crate.mesh.js instead of scripts/Crate.mesh.js
+  "scriptSubfolders": true,
+  // {kind} in patterns
+  "kindTags": { "mesh": "mesh", "material": "material", "skeleton": "skeleton", "clip": "clip", "statemachine": "sm", "terrain": "terrain", "effect": "fx", "interaction": "ix", "prefab": "prefab", "level": "level", "simulation": "sim", "game": "game", "scene": "scene", "entity": "entity" },
+  // Tokens: {name} (slugged), {kind}, {id}
+  "patterns": {
+    "asset": "{name}.{kind}.json",
+    "script": "{name}.{kind}.js",
+    "scene": "{name}.scene.json",
+    "entity": "{name}.entity.json"
+  },
+  "slug": { "case": "keep", "separator": " ", "maxLength": 80 },
+  "ignore": ["**/.DS_Store", "**/Thumbs.db", "**/*.sqtmp", "**/*~"]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@sq/sim-plugin-age",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ageing: strokes weather with years (ivy, faded colours, taller trees), area ageing and restore commands (P9.1).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@sq/sim-core": "workspace:*",
+    "@sq/sim-plugin-build": "workspace:*",
+    "@sq/sim-schema": "workspace:*"
+  },
+  "devDependencies": {
+    "@sq/sim-testkit": "workspace:*",
+    "@sq/sim-plugin-render": "workspace:*",
+    "@sq/sim-plugin-brushes": "workspace:*"
+  }
+}

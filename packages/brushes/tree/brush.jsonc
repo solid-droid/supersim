@@ -1,0 +1,63 @@
+{
+  "label": "Trees",
+  "icon": "tree-deciduous",
+  "group": "nature",
+  "shape": "polyline",
+  "spacing": 1,
+  "material": "plant",
+  "tunables": {
+    "species": {
+      "type": "enum",
+      "default": "oak",
+      "options": ["oak", "pine", "birch"]
+    },
+    "spacing": {
+      "type": "float",
+      "default": 4,
+      "min": 1.5,
+      "max": 20,
+      "unit": "m"
+    },
+    "height": {
+      "type": "float",
+      "default": 6,
+      "min": 2,
+      "max": 18,
+      "unit": "m"
+    },
+    "leaves": {
+      "type": "color",
+      "default": "#6f9a4f"
+    },
+    "trunk": {
+      "type": "color",
+      "default": "#6b4f37"
+    }
+  },
+  "presets": [
+    {
+      "id": "oak",
+      "label": "Oak",
+      "values": {}
+    },
+    {
+      "id": "pine",
+      "label": "Pine",
+      "values": {
+        "species": "pine",
+        "height": 8,
+        "spacing": 3.5
+      }
+    },
+    {
+      "id": "birch",
+      "label": "Birch",
+      "values": {
+        "species": "birch",
+        "height": 7,
+        "leaves": "#9cbf62",
+        "spacing": 3
+      }
+    }
+  ]
+}

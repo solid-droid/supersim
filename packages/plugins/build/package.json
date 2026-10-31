@@ -1,0 +1,29 @@
+{
+  "name": "@sq/sim-plugin-build",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The building foundation: strokes, handles, spatial index, rebuild scheduler, families (plan §3.1.1).",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@sq/sim-core": "workspace:*",
+    "@sq/sim-plugin-camera": "workspace:*",
+    "@sq/sim-plugin-render": "workspace:*",
+    "@sq/sim-schema": "workspace:*",
+    "@sq/sim-ui": "workspace:*",
+    "lucide-react": "^1.61.0",
+    "react": "^19.1.0",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@sq/sim-testkit": "workspace:*",
+    "@types/react": "^19.1.8",
+    "@types/three": "^0.186.0"
+  }
+}

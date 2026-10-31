@@ -1,0 +1,17 @@
+{
+  "name": "@sq/sim-testkit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SuperSim v2 test harness: headless world, fake platform, allocation and perf probes.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@sq/sim-core": "workspace:*"
+  }
+}

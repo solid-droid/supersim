@@ -1,0 +1,23 @@
+{
+  "name": "@sq/sim-ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SuperSim v2 floating UI kit: round buttons, panel, glass grid, schema-generated forms.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./ui.css": "./src/ui.css"
+  },
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "dependencies": {
+    "@sq/sim-schema": "workspace:*",
+    "lucide-react": "^1.61.0"
+  }
+}

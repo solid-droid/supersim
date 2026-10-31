@@ -1,0 +1,91 @@
+[workspace]
+resolver = "3"
+members = [
+  "crates/sq-core",
+  "crates/sq-expr",
+  "crates/sq-store",
+  "crates/sq-ai",
+  "crates/sq-scrape",
+  "crates/sq-server",
+  "crates/sim-native",
+  "crates/sim-hub-ext",
+  "crates/sim-hub",
+  "src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+authors = ["SuperSim contributors"]
+
+[workspace.dependencies]
+# SuperSim crates
+sim-hub = { path = "crates/sim-hub" }
+sim-hub-ext = { path = "crates/sim-hub-ext" }
+sim-native = { path = "crates/sim-native" }
+sq-core = { path = "crates/sq-core" }
+sq-expr = { path = "crates/sq-expr" }
+sq-store = { path = "crates/sq-store" }
+sq-ai = { path = "crates/sq-ai" }
+sq-scrape = { path = "crates/sq-scrape" }
+sq-server = { path = "crates/sq-server" }
+
+# Third party (free / open source only)
+anyhow = "1"
+thiserror = "2"
+async-trait = "0.1"
+futures = "0.3"
+tokio = { version = "1", features = ["full"] }
+tokio-util = "0.7"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+toml = "0.9"
+json5 = "0.4"
+serde_yaml_ng = "0.10"
+schemars = "1"
+jsonschema = { version = "0.60", default-features = false }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+notify = "8"
+parking_lot = "0.12"
+sysinfo = { version = "0.37", default-features = false, features = ["system"] }
+ulid = { version = "1", features = ["serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+blake3 = "1"
+regex = "1"
+url = "2"
+rusqlite = { version = "0.37", features = ["bundled", "serde_json"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "rustls-tls-native-roots", "gzip", "brotli"] }
+axum = { version = "0.8", features = ["ws", "macros"] }
+tower-http = { version = "0.6", features = ["cors", "fs", "trace"] }
+clap = { version = "4", features = ["derive", "env"] }
+rhai = { version = "1", features = ["sync", "serde"] }
+zen-expression = "2"
+scraper = "0.24"
+feed-rs = "2"
+texting_robots = "0.2"
+rand = "0.9"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+argon2 = "0.5"
+base64 = "0.22"
+rand_chacha = "0.9"
+tempfile = "3"
+
+tauri = { version = "2", features = [] }
+tauri-build = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+
+[profile.dev]
+opt-level = 0
+debug = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

@@ -1,0 +1,4 @@
+[http]
+# Corporate TLS inspection blocks Schannel's certificate revocation lookup
+# (CRYPT_E_NO_REVOCATION_CHECK); skip it so crates.io is reachable.
+check-revoke = false

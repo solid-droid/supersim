@@ -1,0 +1,83 @@
+{
+  "label": "Animals",
+  "icon": "bird",
+  "group": "life",
+  "shape": "polyline",
+  "spacing": 1,
+  "tunables": {
+    "kind": {
+      "type": "enum",
+      "options": ["sheep", "duck", "bird"],
+      "default": "sheep"
+    },
+    "count": {
+      "type": "int",
+      "default": 8,
+      "min": 1,
+      "max": 60
+    },
+    "behaviour": {
+      "type": "json",
+      "default": {
+        "nodes": [
+          {
+            "id": "player",
+            "type": "sense.threat",
+            "x": 10,
+            "y": 20
+          },
+          {
+            "id": "near",
+            "type": "falloff",
+            "params": {
+              "near": 3,
+              "far": 9
+            },
+            "x": 160,
+            "y": 20
+          },
+          {
+            "id": "flee",
+            "type": "act.flee",
+            "x": 310,
+            "y": 20
+          }
+        ],
+        "links": [
+          {
+            "from": "player.distance",
+            "to": "near.distance"
+          },
+          {
+            "from": "near.out",
+            "to": "flee.weight"
+          }
+        ]
+      },
+      "description": "How they behave (a graph: edit it in the Behaviours panel)"
+    }
+  },
+  "presets": [
+    {
+      "id": "sheep",
+      "label": "Sheep",
+      "values": {}
+    },
+    {
+      "id": "ducks",
+      "label": "Ducks",
+      "values": {
+        "kind": "duck",
+        "count": 5
+      }
+    },
+    {
+      "id": "birds",
+      "label": "Birds",
+      "values": {
+        "kind": "bird",
+        "count": 14
+      }
+    }
+  ]
+}
