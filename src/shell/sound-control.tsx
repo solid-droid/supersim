@@ -1,4 +1,4 @@
-import { FloatButton } from "@sq/sim-ui";
+﻿import { FloatButton } from "@sim/ui";
 import { Volume1, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useReducer, useState } from "react";
 import type { Running } from "../boot.ts";

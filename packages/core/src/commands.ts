@@ -1,4 +1,4 @@
-import { parse, type Schema, s } from "@sq/sim-schema";
+﻿import { parse, type Schema, s } from "@sim/schema";
 import { err, ok, type Result } from "./result.ts";
 import type { ComponentRegistry } from "./world/registry.ts";
 import type { World } from "./world/world.ts";

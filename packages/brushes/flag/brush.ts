@@ -1,5 +1,5 @@
-/** A flag on a pole at every drawn point; the cloth sways in the wind. */
-import type { BrushContext, PieceSpec, StrokeView } from "@sq/brush-kit";
+﻿/** A flag on a pole at every drawn point; the cloth sways in the wind. */
+import type { BrushContext, PieceSpec, StrokeView } from "@sim/brush-kit";
 
 export function generate(stroke: StrokeView, ctx: BrushContext): PieceSpec[] {
   const p = stroke.params as unknown as {

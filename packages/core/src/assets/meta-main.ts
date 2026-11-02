@@ -1,4 +1,4 @@
-import { type Infer, s } from "@sq/sim-schema";
+﻿import { type Infer, s } from "@sim/schema";
 
 /** One asset in the meta-main index (architecture §5.4). Empty strings / lists mean "not set". */
 export const AssetEntrySchema = s.struct({

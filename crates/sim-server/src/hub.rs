@@ -1,4 +1,4 @@
-﻿use std::path::PathBuf;
+use std::path::PathBuf;
 use std::sync::Arc;
 
 use serde_json::json;
@@ -81,19 +81,19 @@ impl Hub {
         crate::apps::register(&self.bus, self.apps.clone());
 
         let bus = self.bus.clone();
-        self.bus.register_fn(CommandSpec::new("sq.commands", "List all commands").deterministic(), move |_c, _a| {
+        self.bus.register_fn(CommandSpec::new("sim.commands", "List all commands").deterministic(), move |_c, _a| {
             let bus = bus.clone();
             async move { Ok(serde_json::to_value(bus.specs())?) }
         });
         let ws = self.workspace.clone();
-        self.bus.register_fn(CommandSpec::new("sq.workspace", "Workspace info"), move |_c, _a| {
+        self.bus.register_fn(CommandSpec::new("sim.workspace", "Workspace info"), move |_c, _a| {
             let ws = ws.clone();
             async move { Ok(json!({"root": ws.root.display().to_string(), "config": ws.config})) }
         });
         let schemas = self.schemas.clone();
         let ws = self.workspace.clone();
         self.bus.register_fn(
-            CommandSpec::new("sq.schema.export", "Export JSON Schemas").describe("Write every config kind's JSON Schema to .sq/schemas for editor autocomplete.").mutating(),
+            CommandSpec::new("sim.schema.export", "Export JSON Schemas").describe("Write every config kind's JSON Schema to .sim/schemas for editor autocomplete.").mutating(),
             move |_c, _a| {
                 let (schemas, ws) = (schemas.clone(), ws.clone());
                 async move {

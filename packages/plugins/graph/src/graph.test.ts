@@ -1,4 +1,4 @@
-import { bytesPerCall } from "@sq/sim-testkit";
+﻿import { bytesPerCall } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import { CORE_NODES, compile, type Graph, type NodeType } from "./graph.ts";
 

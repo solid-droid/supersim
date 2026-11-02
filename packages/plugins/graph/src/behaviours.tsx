@@ -1,4 +1,4 @@
-﻿import type { BuildService } from "@sq/sim-plugin-build";
+﻿import type { BuildService } from "@sim/plugin-build";
 import { useEffect, useReducer, useState } from "react";
 import type { Graph, NodeType } from "./graph.ts";
 import { GraphView } from "./view.tsx";

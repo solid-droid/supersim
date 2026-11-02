@@ -1,7 +1,7 @@
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
+﻿import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { availableParallelism } from "node:os";
 import { dirname, join, relative } from "node:path";
-import type { KeyValue, Platform, ProjectFs } from "@sq/sim-core";
+import type { KeyValue, Platform, ProjectFs } from "@sim/core";
 
 const describe = (error: unknown) => (error instanceof Error ? error.message : String(error));
 

@@ -1,14 +1,14 @@
-import { definePlugin } from "@sq/sim-core";
-import { Shape } from "@sq/sim-plugin-render";
-import { s } from "@sq/sim-schema";
-import { createTestKernel } from "@sq/sim-testkit";
+﻿import { definePlugin } from "@sim/core";
+import { Shape } from "@sim/plugin-render";
+import { s } from "@sim/schema";
+import { createTestKernel } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import { GM_COMMANDS } from "./commands.ts";
 
 describe("inspector commands", () => {
   it("sets glow and sway on a shape, and any saved component by name (undoable)", async () => {
     const kernel = createTestKernel();
-    const Health = (await import("@sq/sim-core")).defineComponent(
+    const Health = (await import("@sim/core")).defineComponent(
       "Health",
       s.struct({ hp: s.float(10, { min: 0 }) }),
     );

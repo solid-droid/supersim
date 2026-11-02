@@ -1,4 +1,4 @@
-import type { PluginEntry } from "@sq/sim-core";
+﻿import type { PluginEntry } from "@sim/core";
 
 /** Grass near the camera (P2.4). Client only: the server has no use for blades. */
 export const groundPlugin: PluginEntry = {

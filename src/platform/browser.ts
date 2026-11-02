@@ -1,5 +1,5 @@
-import type { FileChange, KeyValue, Platform, ProjectFs } from "@sq/sim-core";
-import type { Tier } from "@sq/sim-schema";
+﻿import type { FileChange, KeyValue, Platform, ProjectFs } from "@sim/core";
+import type { Tier } from "@sim/schema";
 
 /**
  * Project files kept in memory for now; the hub file connection (project folders under data/sim/) replaces this.

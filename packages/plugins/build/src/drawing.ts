@@ -1,7 +1,7 @@
-import { type Commands, createUlidSource, type EventBus, type Random, type World } from "@sq/sim-core";
-import type { CameraService } from "@sq/sim-plugin-camera";
-import type { RenderService } from "@sq/sim-plugin-render";
-import type { UiRegistry } from "@sq/sim-ui";
+﻿import { type Commands, createUlidSource, type EventBus, type Random, type World } from "@sim/core";
+import type { CameraService } from "@sim/plugin-camera";
+import type { RenderService } from "@sim/plugin-render";
+import type { UiRegistry } from "@sim/ui";
 import * as THREE from "three/webgpu";
 import { type Family, PiecesBuilt, Stroke } from "./index.ts";
 

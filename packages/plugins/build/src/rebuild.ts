@@ -1,5 +1,5 @@
-import { createRandom, type EventBus, type Random, Transform, type World } from "@sq/sim-core";
-import { Shape } from "@sq/sim-plugin-render";
+﻿import { createRandom, type EventBus, type Random, Transform, type World } from "@sim/core";
+import { Shape } from "@sim/plugin-render";
 import { baseOf } from "./base.ts";
 import {
   type Family,

@@ -1,4 +1,4 @@
-# SuperSim Standalone Repository - Migration & Redesign Plan
+﻿# SuperSim Standalone Repository - Migration & Redesign Plan
 
 ## 1. Executive Summary
 
@@ -41,45 +41,45 @@ supersim/
 │   ├── export-game.ts
 │   └── serve-game.ts
 ├── packages/                        # Internal TypeScript / JavaScript packages
-│   ├── client/                      # @sq/client (Shared bus, transport, and hub client)
-│   ├── tokens/                      # @sq/tokens (Design system tokens & theme)
-│   ├── core/                        # @sq/sim-core (ECS, commands, simulation kernel)
-│   ├── schema/                      # @sq/sim-schema (Data models & JSON schemas)
-│   ├── ui/                          # @sq/sim-ui (Design components for SuperSim)
-│   ├── brush-kit/                   # @sq/brush-kit (Brush primitives & tools)
-│   ├── brushes/                     # @sq/sim-brushes (World building brush implementations)
-│   ├── testkit/                     # @sq/sim-testkit (Simulation testing harness)
+│   ├── client/                      # @sim/client (Shared bus, transport, and hub client)
+│   ├── tokens/                      # @sim/tokens (Design system tokens & theme)
+│   ├── core/                        # @sim/core (ECS, commands, simulation kernel)
+│   ├── schema/                      # @sim/schema (Data models & JSON schemas)
+│   ├── ui/                          # @sim/ui (Design components for SuperSim)
+│   ├── brush-kit/                   # @sim/brush-kit (Brush primitives & tools)
+│   ├── brushes/                     # @sim/brushes (World building brush implementations)
+│   ├── testkit/                     # @sim/testkit (Simulation testing harness)
 │   └── plugins/                     # 30 Modular SuperSim runtime plugins
-│       ├── age/                     # @sq/sim-plugin-age
-│       ├── assistant/               # @sq/sim-plugin-assistant
-│       ├── audio/                   # @sq/sim-plugin-audio
-│       ├── brushes/                 # @sq/sim-plugin-brushes
-│       ├── build/                   # @sq/sim-plugin-build
-│       ├── camera/                  # @sq/sim-plugin-camera
-│       ├── combat/                  # @sq/sim-plugin-combat
-│       ├── fields/                  # @sq/sim-plugin-fields
-│       ├── files/                   # @sq/sim-plugin-files
-│       ├── gm/                      # @sq/sim-plugin-gm
-│       ├── graph/                   # @sq/sim-plugin-graph
-│       ├── ground/                  # @sq/sim-plugin-ground
-│       ├── life/                    # @sq/sim-plugin-life
-│       ├── look/                    # @sq/sim-plugin-look
-│       ├── mcp/                     # @sq/sim-plugin-mcp
-│       ├── mind/                    # @sq/sim-plugin-mind
-│       ├── net/                     # @sq/sim-plugin-net
-│       ├── player/                  # @sq/sim-plugin-player
-│       ├── players/                 # @sq/sim-plugin-players
-│       ├── policy/                  # @sq/sim-plugin-policy
-│       ├── props/                   # @sq/sim-plugin-props
-│       ├── publish/                 # @sq/sim-plugin-publish
-│       ├── render/                  # @sq/sim-plugin-render
-│       ├── sky/                     # @sq/sim-plugin-sky
-│       ├── terrain/                 # @sq/sim-plugin-terrain
-│       ├── wall/                    # @sq/sim-plugin-wall
-│       ├── water/                   # @sq/sim-plugin-water
-│       ├── workbench/               # @sq/sim-plugin-workbench
-│       ├── world/                   # @sq/sim-plugin-world
-│       └── zones/                   # @sq/sim-plugin-zones
+│       ├── age/                     # @sim/plugin-age
+│       ├── assistant/               # @sim/plugin-assistant
+│       ├── audio/                   # @sim/plugin-audio
+│       ├── brushes/                 # @sim/plugin-brushes
+│       ├── build/                   # @sim/plugin-build
+│       ├── camera/                  # @sim/plugin-camera
+│       ├── combat/                  # @sim/plugin-combat
+│       ├── fields/                  # @sim/plugin-fields
+│       ├── files/                   # @sim/plugin-files
+│       ├── gm/                      # @sim/plugin-gm
+│       ├── graph/                   # @sim/plugin-graph
+│       ├── ground/                  # @sim/plugin-ground
+│       ├── life/                    # @sim/plugin-life
+│       ├── look/                    # @sim/plugin-look
+│       ├── mcp/                     # @sim/plugin-mcp
+│       ├── mind/                    # @sim/plugin-mind
+│       ├── net/                     # @sim/plugin-net
+│       ├── player/                  # @sim/plugin-player
+│       ├── players/                 # @sim/plugin-players
+│       ├── policy/                  # @sim/plugin-policy
+│       ├── props/                   # @sim/plugin-props
+│       ├── publish/                 # @sim/plugin-publish
+│       ├── render/                  # @sim/plugin-render
+│       ├── sky/                     # @sim/plugin-sky
+│       ├── terrain/                 # @sim/plugin-terrain
+│       ├── wall/                    # @sim/plugin-wall
+│       ├── water/                   # @sim/plugin-water
+│       ├── workbench/               # @sim/plugin-workbench
+│       ├── world/                   # @sim/plugin-world
+│       └── zones/                   # @sim/plugin-zones
 ├── crates/                          # Rust workspace crates (5 lean crates)
 │   ├── sim-hub/                     # Dedicated SuperSim Hub (accounts, sessions & player database)
 │   ├── sim-native/                  # Procedural mesh generators (WASM & native)
@@ -136,7 +136,7 @@ In `crates/sim-server/src/hub.rs`, references to `hoop_core::Hoop` and registrat
 
 ### C. Flattening TypeScript Workspaces
 - `packages/supersim/*` is flattened to `packages/*` (`packages/core`, `packages/schema`, `packages/ui`, etc.).
-- Package names (`@sq/sim-core`, `@sq/sim-schema`, `@sq/sim-ui`, `@sq/sim-plugin-*`, `@sq/client`, `@sq/tokens`) remain unchanged, so existing source code imports and internal references work seamlessly.
+- Package names (`@sim/core`, `@sim/schema`, `@sim/ui`, `@sim/plugin-*`, `@sim/client`, `@sim/tokens`) remain unchanged, so existing source code imports and internal references work seamlessly.
 - Root `package.json` configures workspaces:
   ```json
   "workspaces": [

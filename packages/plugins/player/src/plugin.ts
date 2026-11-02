@@ -1,8 +1,8 @@
-import { defineComponent, definePlugin, type Eid, Name, Transform } from "@sq/sim-core";
-import type { CameraService } from "@sq/sim-plugin-camera";
-import type { LifeService } from "@sq/sim-plugin-life";
-import { type RenderService, Shape, type ViewHost } from "@sq/sim-plugin-render";
-import { s } from "@sq/sim-schema";
+﻿import { defineComponent, definePlugin, type Eid, Name, Transform } from "@sim/core";
+import type { CameraService } from "@sim/plugin-camera";
+import type { LifeService } from "@sim/plugin-life";
+import { type RenderService, Shape, type ViewHost } from "@sim/plugin-render";
+import { s } from "@sim/schema";
 import {
   type Body,
   GRAVITY,

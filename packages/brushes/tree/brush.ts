@@ -1,5 +1,5 @@
-/** Trees along a line (oak, pine, birch), each one varied by its own random numbers. */
-import { along, type BrushContext, type PieceSpec, rand, type StrokeView } from "@sq/brush-kit";
+﻿/** Trees along a line (oak, pine, birch), each one varied by its own random numbers. */
+import { along, type BrushContext, type PieceSpec, rand, type StrokeView } from "@sim/brush-kit";
 
 interface TreeLook {
   readonly species: string;

@@ -1,5 +1,5 @@
-import { type BuildService, buildPlugin, Piece } from "@sq/sim-plugin-build";
-import { createTestKernel } from "@sq/sim-testkit";
+﻿import { type BuildService, buildPlugin, Piece } from "@sim/plugin-build";
+import { createTestKernel } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import { type BrushesService, brushesPlugin, resolvePath } from "./index.ts";
 
@@ -15,8 +15,8 @@ const files = {
     "presets": [{ "id": "plain", "label": "Plain", "values": {} }]
   }`,
   "brushes/garden-wall/brush.ts": `
-    import { type BrushContext, type PieceSpec, type StrokeView } from "@sq/brush-kit";
-    import { generateWall } from "@sq/sim-brushes/wall";
+    import { type BrushContext, type PieceSpec, type StrokeView } from "@sim/brush-kit";
+    import { generateWall } from "@sim/brushes/wall";
     import { flowerAt } from "./flowers.ts";
 
     export function generate(stroke: StrokeView, ctx: BrushContext): PieceSpec[] {

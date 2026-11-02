@@ -1,4 +1,4 @@
-import { err, ok, type Result } from "@sq/sim-core";
+﻿import { err, ok, type Result } from "@sim/core";
 
 /**
  * Graphs (plan P5.1): nodes registered by plugins (math, sensors, actions), wired into a graph saved as JSON, and

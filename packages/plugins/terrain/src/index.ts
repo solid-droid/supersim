@@ -1,4 +1,4 @@
-import type { PluginEntry } from "@sq/sim-core";
+﻿import type { PluginEntry } from "@sim/core";
 /** The "terrain.height" service: ground height (m) at a world point. */
 export type TerrainHeight = (x: number, z: number) => number;
 

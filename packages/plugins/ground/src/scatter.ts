@@ -1,4 +1,4 @@
-import { createRandom } from "@sq/sim-core";
+﻿import { createRandom } from "@sim/core";
 
 /** One grass blade: where it stands, which way it faces, how tall it is, and a shade (0..1). */
 export interface Blade {

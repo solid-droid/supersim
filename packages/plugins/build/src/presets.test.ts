@@ -1,5 +1,5 @@
-import { Shape } from "@sq/sim-plugin-render";
-import { createTestKernel } from "@sq/sim-testkit";
+﻿import { Shape } from "@sim/plugin-render";
+import { createTestKernel } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import { type BuildService, buildPlugin } from "./index.ts";
 import { lineFamily } from "./test-family.ts";

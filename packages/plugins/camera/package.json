@@ -1,5 +1,5 @@
-{
-  "name": "@sq/sim-plugin-camera",
+﻿{
+  "name": "@sim/plugin-camera",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -11,9 +11,9 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
-    "@sq/sim-core": "workspace:*",
-    "@sq/sim-plugin-render": "workspace:*",
-    "@sq/sim-schema": "workspace:*",
+    "@sim/core": "workspace:*",
+    "@sim/plugin-render": "workspace:*",
+    "@sim/schema": "workspace:*",
     "three": "^0.186.1"
   },
   "devDependencies": {

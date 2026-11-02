@@ -1,6 +1,6 @@
-/** Flattens the ground along the stroke to the height where the stroke began. */
-import type { BrushContext, GroundOp, PieceSpec, Point, StrokeView } from "@sq/brush-kit";
-import { num } from "@sq/brush-kit";
+﻿/** Flattens the ground along the stroke to the height where the stroke began. */
+import type { BrushContext, GroundOp, PieceSpec, Point, StrokeView } from "@sim/brush-kit";
+import { num } from "@sim/brush-kit";
 
 const radius = (p: Readonly<Record<string, unknown>>) => Math.max(0.5, num(p.radius, 6));
 

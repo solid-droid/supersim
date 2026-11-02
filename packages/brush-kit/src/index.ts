@@ -1,4 +1,4 @@
-/**
+﻿/**
  * The brush kit: what a brush's `brush.ts` imports (docs/supersim/brushes.md). Types for strokes, pieces and the
  * context, and small helpers every brush may share. Kept free of engine internals so brushes stay plain files.
  */
@@ -11,8 +11,8 @@ export type {
   PieceSpec,
   SocketSpec,
   StrokeView,
-} from "@sq/sim-plugin-build";
-export { inGap } from "@sq/sim-plugin-build";
+} from "@sim/plugin-build";
+export { inGap } from "@sim/plugin-build";
 
 export type Point = readonly [number, number, number];
 
@@ -85,19 +85,19 @@ export function provideAccelerator(name: string, implementation: unknown): void 
 export interface BrushModule {
   /** Socket fillers (brush.jsonc has "fills") export fill instead of generate. */
   fill?(
-    sockets: readonly import("@sq/sim-plugin-build").SocketSpec[],
-    stroke: import("@sq/sim-plugin-build").StrokeView,
-    ctx: import("@sq/sim-plugin-build").FamilyContext,
-  ): readonly import("@sq/sim-plugin-build").PieceSpec[];
+    sockets: readonly import("@sim/plugin-build").SocketSpec[],
+    stroke: import("@sim/plugin-build").StrokeView,
+    ctx: import("@sim/plugin-build").FamilyContext,
+  ): readonly import("@sim/plugin-build").PieceSpec[];
   generate?(
-    stroke: import("@sq/sim-plugin-build").StrokeView,
-    ctx: import("@sq/sim-plugin-build").FamilyContext,
-  ): readonly import("@sq/sim-plugin-build").PieceSpec[] | import("@sq/sim-plugin-build").Generated;
+    stroke: import("@sim/plugin-build").StrokeView,
+    ctx: import("@sim/plugin-build").FamilyContext,
+  ): readonly import("@sim/plugin-build").PieceSpec[] | import("@sim/plugin-build").Generated;
   initialParams?(
     points: readonly Point[],
-    ctx: Pick<import("@sq/sim-plugin-build").FamilyContext, "heightAt">,
+    ctx: Pick<import("@sim/plugin-build").FamilyContext, "heightAt">,
   ): Record<string, unknown>;
-  readonly ground?: import("@sq/sim-plugin-build").GroundOp;
+  readonly ground?: import("@sim/plugin-build").GroundOp;
 }
 
 /** One tunable in brush.jsonc. */

@@ -1,6 +1,6 @@
-import { baseOf, type PieceSpec } from "@sq/sim-plugin-build";
-import type { ShapeKind } from "@sq/sim-plugin-render";
-import { shapeGeometry } from "@sq/sim-plugin-render/shapes";
+﻿import { baseOf, type PieceSpec } from "@sim/plugin-build";
+import type { ShapeKind } from "@sim/plugin-render";
+import { shapeGeometry } from "@sim/plugin-render/shapes";
 import { useEffect, useRef } from "react";
 import * as THREE from "three/webgpu";
 import type { Stage } from "./stage.ts";

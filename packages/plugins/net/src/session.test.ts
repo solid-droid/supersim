@@ -1,4 +1,4 @@
-import { createTestKernel } from "@sq/sim-testkit";
+﻿import { createTestKernel } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import { createClient, createServer } from "./net.ts";
 import { type Claims, verifyToken } from "./session.ts";

@@ -1,5 +1,5 @@
-import { s } from "@sq/sim-schema";
-import { bytesPerCall } from "@sq/sim-testkit";
+﻿import { s } from "@sim/schema";
+import { bytesPerCall } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import { defineComponent } from "./component.ts";
 import { createUlidSource } from "./uid.ts";

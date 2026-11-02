@@ -1,4 +1,4 @@
-﻿import type { ProjectService } from "@sq/sim-core";
+﻿import type { ProjectService } from "@sim/core";
 import { useEffect, useReducer, useState } from "react";
 import { type FileProblem, type ProjectFiles, WORLD_FILE } from "./project-files.ts";
 

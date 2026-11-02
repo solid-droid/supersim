@@ -1,5 +1,5 @@
-﻿import { type Commands, type Eid, Transform, type World } from "@sq/sim-core";
-import { Shape } from "@sq/sim-plugin-render";
+﻿import { type Commands, type Eid, Transform, type World } from "@sim/core";
+import { Shape } from "@sim/plugin-render";
 import { Minus, Plus } from "lucide-react";
 import { useEffect, useReducer } from "react";
 

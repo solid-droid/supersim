@@ -1,4 +1,4 @@
-import { err, ok, type Result } from "@sq/sim-core";
+﻿import { err, ok, type Result } from "@sim/core";
 import type { Family, Preset } from "./index.ts";
 
 /** Where copied presets live: the project settings (saved with settings.jsonc, changed through `config.set`). */

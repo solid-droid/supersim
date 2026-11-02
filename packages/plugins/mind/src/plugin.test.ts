@@ -1,5 +1,5 @@
-import { loadWorld, saveWorld } from "@sq/sim-core";
-import { createTestKernel } from "@sq/sim-testkit";
+﻿import { loadWorld, saveWorld } from "@sim/core";
+import { createTestKernel } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import { type MindService, mindPlugin } from "./index.ts";
 

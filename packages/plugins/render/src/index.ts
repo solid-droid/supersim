@@ -1,5 +1,5 @@
-import { defineComponent, type Eid, type PluginEntry } from "@sq/sim-core";
-import { s } from "@sq/sim-schema";
+﻿import { defineComponent, type Eid, type PluginEntry } from "@sim/core";
+import { s } from "@sim/schema";
 import type * as THREE from "three/webgpu";
 
 /** What the app provides as the "host.view" service: where to draw and how big it is. */

@@ -1,5 +1,5 @@
-import { definePlugin } from "@sq/sim-core";
-import { s } from "@sq/sim-schema";
+﻿import { definePlugin } from "@sim/core";
+import { s } from "@sim/schema";
 import * as THREE from "three/webgpu";
 import { DETAIL_LAYER, type RenderService, Shape, type ViewHost } from "./index.ts";
 import { createShapeLayer } from "./shapes.ts";

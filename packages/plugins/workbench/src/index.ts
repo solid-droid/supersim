@@ -1,4 +1,4 @@
-import type { PluginEntry } from "@sq/sim-core";
+﻿import type { PluginEntry } from "@sim/core";
 
 /** The Work Bench: tune presets on a test stage (game master only). */
 export const workbenchPlugin: PluginEntry = {

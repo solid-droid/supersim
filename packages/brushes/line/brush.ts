@@ -1,5 +1,5 @@
-/** A simple fence: posts along the line with two rails, and a gate where a road crosses (road × fence). */
-import { type BrushContext, inGap, type PieceSpec, type StrokeView } from "@sq/brush-kit";
+﻿/** A simple fence: posts along the line with two rails, and a gate where a road crosses (road × fence). */
+import { type BrushContext, inGap, type PieceSpec, type StrokeView } from "@sim/brush-kit";
 
 /** Gates stand this far (m) beyond the road's edges, are this tall, and are painted a lighter wood. */
 const GATE_MARGIN = 0.3;

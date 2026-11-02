@@ -1,6 +1,6 @@
-import { Transform } from "@sq/sim-core";
-import { Shape } from "@sq/sim-plugin-render";
-import { createTestKernel } from "@sq/sim-testkit";
+﻿import { Transform } from "@sim/core";
+import { Shape } from "@sim/plugin-render";
+import { createTestKernel } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import { EntityState, GM_COMMANDS, readState } from "./commands.ts";
 

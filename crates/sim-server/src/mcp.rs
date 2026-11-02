@@ -52,8 +52,8 @@ pub async fn dispatch(hub: &Hub, req: Value) -> Value {
         "initialize" => Ok(json!({
             "protocolVersion": PROTOCOL_VERSION,
             "capabilities": {"tools": {"listChanged": false}},
-            "serverInfo": {"name": "superqvrn", "version": env!("CARGO_PKG_VERSION")},
-            "instructions": "Superqvrn hub. Tools mirror kernel commands (dots become __). Tools of browser apps (e.g. sim__* from SuperSim) are present only while the app is open in a tab; call sq__apps to see connected apps."
+            "serverInfo": {"name": "supersim", "version": env!("CARGO_PKG_VERSION")},
+            "instructions": "SuperSim hub. Tools mirror kernel commands (dots become __). Tools of browser apps (e.g. sim__* from SuperSim) are present only while the app is open in a tab; call sim__apps to see connected apps."
         })),
         "notifications/initialized" | "notifications/cancelled" => return Value::Null,
         "ping" => Ok(json!({})),

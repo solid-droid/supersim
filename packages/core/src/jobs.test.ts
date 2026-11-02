@@ -1,4 +1,4 @@
-import { createChannelWorker } from "@sq/sim-testkit";
+﻿import { createChannelWorker } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import { createJobs, defineJob } from "./jobs.ts";
 import { err, ok } from "./result.ts";

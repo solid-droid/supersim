@@ -1,4 +1,4 @@
-import { s } from "@sq/sim-schema";
+﻿import { s } from "@sim/schema";
 import { describe, expect, it } from "vitest";
 import { Name, Transform } from "../standard.ts";
 import { defineComponent } from "./component.ts";

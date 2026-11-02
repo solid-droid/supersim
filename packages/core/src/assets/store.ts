@@ -1,11 +1,11 @@
-import {
+﻿import {
   type Fields,
   FORMAT_KEY,
   type Issue,
   parse,
   type StructSchema,
   type StructValue,
-} from "@sq/sim-schema";
+} from "@sim/schema";
 import type { ProjectFs } from "../platform.ts";
 import { err, ok, type Result } from "../result.ts";
 import { contentHash } from "./hash.ts";

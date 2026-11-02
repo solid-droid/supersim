@@ -1,7 +1,7 @@
-import { definePlugin } from "@sq/sim-core";
-import { Stroke } from "@sq/sim-plugin-build";
-import { DETAIL_LAYER, type RenderService } from "@sq/sim-plugin-render";
-import { s } from "@sq/sim-schema";
+﻿import { definePlugin } from "@sim/core";
+import { Stroke } from "@sim/plugin-build";
+import { DETAIL_LAYER, type RenderService } from "@sim/plugin-render";
+import { s } from "@sim/schema";
 import {
   cameraPosition,
   dot,

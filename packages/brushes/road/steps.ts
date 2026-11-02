@@ -1,4 +1,4 @@
-import { insideOutline as inside, type PieceSpec, type StrokeView } from "@sq/brush-kit";
+﻿import { insideOutline as inside, type PieceSpec, type StrokeView } from "@sim/brush-kit";
 
 /** A road steeper than this (rise over run) gets steps (road on slope → stairs, plan §3.1.1). */
 export const STEEP = 0.35;

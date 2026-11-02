@@ -1,4 +1,4 @@
-//! Workspace = a folder of files. `superqvrn.(toml|json5|json|yaml)` at the root marks it.
+﻿//! Workspace = a folder of files. `supersim.(toml|json5|json|yaml)` at the root marks it.
 
 use std::path::{Path, PathBuf};
 
@@ -83,7 +83,7 @@ impl Workspace {
     pub fn open(root: impl Into<PathBuf>) -> SqResult<Self> {
         let root = root.into();
         std::fs::create_dir_all(&root)?;
-        let config = match config::find_any(&root, "superqvrn") {
+        let config = match config::find_any(&root, "supersim").or_else(|| config::find_any(&root, "superqvrn")) {
             Some(p) => {
                 let v = config::load_layered(&p, &[])?;
                 serde_json::from_value(v).map_err(|e| crate::SqError::Config {
@@ -96,11 +96,11 @@ impl Workspace {
         Ok(Self { root, config })
     }
 
-    /// Walk up from `start` to find a folder containing `superqvrn.*`.
+    /// Walk up from `start` to find a folder containing `supersim.*`.
     pub fn discover(start: &Path) -> Option<PathBuf> {
         let mut cur = Some(start);
         while let Some(dir) = cur {
-            if config::find_any(dir, "superqvrn").is_some() {
+            if config::find_any(dir, "supersim").is_some() || config::find_any(dir, "superqvrn").is_some() {
                 return Some(dir.to_path_buf());
             }
             cur = dir.parent();
@@ -114,7 +114,7 @@ impl Workspace {
 
     /// `.sq/` state folder (index, caches, run logs). Derived data only – safe to delete.
     pub fn state_dir(&self) -> PathBuf {
-        let p = self.root.join(".sq");
+        let p = self.root.join(".sim");
         let _ = std::fs::create_dir_all(&p);
         p
     }
@@ -131,7 +131,7 @@ mod tests {
         assert_eq!(ws.config.server.port, 7700);
         assert_eq!(ws.config.ai.monthly_cap_usd, 0.0);
 
-        std::fs::write(dir.path().join("superqvrn.yaml"), "name: demo\nserver:\n  port: 9000\n").unwrap();
+        std::fs::write(dir.path().join("supersim.yaml"), "name: demo\nserver:\n  port: 9000\n").unwrap();
         let ws = Workspace::open(dir.path()).unwrap();
         assert_eq!(ws.config.name, "demo");
         assert_eq!(ws.config.server.port, 9000);

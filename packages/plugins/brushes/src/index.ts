@@ -1,4 +1,4 @@
-import type { PluginEntry } from "@sq/sim-core";
+﻿import type { PluginEntry } from "@sim/core";
 
 export { defaultsOf, familyFrom, fillerFrom, parseBrushData } from "./family.ts";
 export { builtInFamily, flatContext } from "./fixtures.ts";

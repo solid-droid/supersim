@@ -1,7 +1,7 @@
-import { createUlidSource, definePlugin, type Eid, Transform } from "@sq/sim-core";
-import type { CameraService } from "@sq/sim-plugin-camera";
-import { type RenderService, SHAPE_KINDS, Shape, type ShapeKind, type ViewHost } from "@sq/sim-plugin-render";
-import type { UiRegistry } from "@sq/sim-ui";
+﻿import { createUlidSource, definePlugin, type Eid, Transform } from "@sim/core";
+import type { CameraService } from "@sim/plugin-camera";
+import { type RenderService, SHAPE_KINDS, Shape, type ShapeKind, type ViewHost } from "@sim/plugin-render";
+import type { UiRegistry } from "@sim/ui";
 import {
   Box,
   Circle,

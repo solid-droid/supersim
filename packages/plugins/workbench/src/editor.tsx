@@ -1,5 +1,5 @@
-﻿import type { BrushesService } from "@sq/sim-plugin-brushes";
-import { movedBrushData } from "@sq/sim-plugin-brushes";
+﻿import type { BrushesService } from "@sim/plugin-brushes";
+import { movedBrushData } from "@sim/plugin-brushes";
 import { useEffect, useReducer, useRef, useState } from "react";
 
 /** An edit is previewed this long after typing stops. */

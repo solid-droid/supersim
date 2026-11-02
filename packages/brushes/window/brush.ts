@@ -1,8 +1,8 @@
-/**
+﻿/**
  * Windows for the sockets walls and buildings leave: neighbouring windows merge into one wide window, each gets a
  * frame, glass that glows at night and a worn sill. (A filler: brush.jsonc says "fills": "window".)
  */
-import type { PieceSpec, SocketSpec } from "@sq/brush-kit";
+import type { PieceSpec, SocketSpec } from "@sim/brush-kit";
 
 export const FRAME = "#7a5a3e";
 const GLASS = "#4f6470";

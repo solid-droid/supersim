@@ -1,4 +1,4 @@
-﻿import type { Scheduler } from "@sq/sim-core";
+﻿import type { Scheduler } from "@sim/core";
 import { useReducer } from "react";
 
 const SPEEDS = [0.25, 0.5, 1, 2, 4] as const;

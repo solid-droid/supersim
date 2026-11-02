@@ -1,10 +1,10 @@
-/**
+﻿/**
  * The project's own brushes: `brushes/<id>/` in the project folder (brush.jsonc, brush.ts and any other .ts files
  * next to it). Compiled in the game master build with sucrase; imports resolve to the brush kit, built-in brushes
- * (`@sq/sim-brushes/<id>`) and files of the project's brushes (`./steps.ts`, `../wall/brush.ts`).
+ * (`@sim/brushes/<id>`) and files of the project's brushes (`./steps.ts`, `../wall/brush.ts`).
  */
-import type { BrushModule } from "@sq/brush-kit";
-import type { ProjectFs } from "@sq/sim-core";
+import type { BrushModule } from "@sim/brush-kit";
+import type { ProjectFs } from "@sim/core";
 
 export const BRUSHES_FOLDER = "brushes";
 
@@ -74,15 +74,15 @@ export function createProjectLoader(options: ProjectLoaderOptions) {
     const exports: Record<string, unknown> = {};
     running.set(path, exports);
     const require = (spec: string) => {
-      if (spec === "@sq/brush-kit") return options.kit;
-      if (spec.startsWith("@sq/sim-brushes/")) {
-        const found = options.builtIn(spec.slice("@sq/sim-brushes/".length));
+      if (spec === "@sim/brush-kit") return options.kit;
+      if (spec.startsWith("@sim/brushes/")) {
+        const found = options.builtIn(spec.slice("@sim/brushes/".length));
         if (!found) throw new Error(`there is no built-in brush "${spec}"`);
         return found;
       }
       if (spec.startsWith("./") || spec.startsWith("../")) return run(resolvePath(path, spec), running);
       throw new Error(
-        `a brush can import @sq/brush-kit, @sq/sim-brushes/<id> and files of brushes, not "${spec}"`,
+        `a brush can import @sim/brush-kit, @sim/brushes/<id> and files of brushes, not "${spec}"`,
       );
     };
     // The project's own code, run in the page like any plugin: the game master trusts their own project.

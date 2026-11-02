@@ -1,4 +1,4 @@
-import type { FileChange, ProjectFs } from "@sq/sim-core";
+﻿import type { FileChange, ProjectFs } from "@sim/core";
 
 /** A project file system in memory, for tests. `files` is exposed so tests can look at what was written. */
 export function createMemoryFs(initial: Readonly<Record<string, string>> = {}): ProjectFs & {

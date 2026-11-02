@@ -1,5 +1,5 @@
-/** A door for the socket a road leaves where it meets a building (road × building): frame, planks, a step. */
-import type { PieceSpec, SocketSpec } from "@sq/brush-kit";
+﻿/** A door for the socket a road leaves where it meets a building (road × building): frame, planks, a step. */
+import type { PieceSpec, SocketSpec } from "@sim/brush-kit";
 import { DOOR_WOOD, FRAME, onFace, STEP } from "../window/brush.ts";
 
 export function fill(sockets: readonly SocketSpec[]): PieceSpec[] {

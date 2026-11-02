@@ -1,5 +1,5 @@
-{
-  "$description": "Superqvrn default dark theme (DTCG 2025.10 format). Copy to your workspace themes/ folder and edit.",
+﻿{
+  "$description": "SuperSim default dark theme (DTCG 2025.10 format). Copy to your workspace themes/ folder and edit.",
   "$mode": "dark",
   "$pair": "paper",
   "color": {

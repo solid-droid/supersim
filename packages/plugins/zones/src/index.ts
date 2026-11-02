@@ -1,4 +1,4 @@
-import type { PluginEntry } from "@sq/sim-core";
+﻿import type { PluginEntry } from "@sim/core";
 import type { Visitor } from "./zones.ts";
 
 export { denial, inside, type Visitor, ZONE_TYPES, type ZoneRules, type ZoneType } from "./zones.ts";

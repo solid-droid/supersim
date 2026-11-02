@@ -1,6 +1,6 @@
-import { defineCommand, Name, Transform } from "@sq/sim-core";
-import { s } from "@sq/sim-schema";
-import { createTestKernel } from "@sq/sim-testkit";
+﻿import { defineCommand, Name, Transform } from "@sim/core";
+import { s } from "@sim/schema";
+import { createTestKernel } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import { createClient, createServer } from "./net.ts";
 import { type Message, pack, unpack } from "./protocol.ts";

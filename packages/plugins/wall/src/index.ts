@@ -1,4 +1,4 @@
-import type { PluginEntry } from "@sq/sim-core";
+﻿import type { PluginEntry } from "@sim/core";
 
 /** Stone walls (P2.5): the WebAssembly stone layer for the wall brush (brushes/wall). */
 export const wallPlugin: PluginEntry = {

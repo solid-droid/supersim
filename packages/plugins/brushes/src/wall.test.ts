@@ -1,7 +1,7 @@
-import { generateWall } from "@sq/sim-brushes/wall";
-import { Transform } from "@sq/sim-core";
-import { buildPlugin, Piece, type StrokeView } from "@sq/sim-plugin-build";
-import { createTestKernel } from "@sq/sim-testkit";
+﻿import { generateWall } from "@sim/brushes/wall";
+import { Transform } from "@sim/core";
+import { buildPlugin, Piece, type StrokeView } from "@sim/plugin-build";
+import { createTestKernel } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import { brushesPlugin } from "./index.ts";
 

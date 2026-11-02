@@ -1,4 +1,4 @@
-import type { Eid, PluginEntry } from "@sq/sim-core";
+﻿import type { Eid, PluginEntry } from "@sim/core";
 
 /** How the controlled thing moves: on foot, flying, or staying put (a lamp, a tree: you just look around). */
 export type Form = "walker" | "flyer" | "still";

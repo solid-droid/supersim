@@ -1,4 +1,4 @@
-# Brushes as files
+﻿# Brushes as files
 
 Every brush (a build family: wall, fence, tree, road, raise ground…) is a folder of two files. The engine has no
 brush code of its own; it loads these files and registers each one as a family. You can open them in VS Code,
@@ -12,7 +12,7 @@ copy one to make a new brush, or import another brush's helpers.
 
 ## Where they live
 
-- **Built-in brushes:** `packages/supersim/brushes/<id>/` (package `@sq/sim-brushes`). Read-only references:
+- **Built-in brushes:** `packages/supersim/brushes/<id>/` (package `@sim/brushes`). Read-only references:
   the app never writes them. Bundled into every build as compiled code (player builds carry no compiler).
 - **Project brushes:** `data/sim/<project>/brushes/<id>/`. Loaded at runtime (compiled with sucrase in the game
   master build), reloaded live when the files change (an edit saved in VS Code rebuilds the strokes).
@@ -32,16 +32,16 @@ copy one to make a new brush, or import another brush's helpers.
 ## brush.ts
 
 ```ts
-import { type BrushContext, type PieceSpec, rand, type StrokeView } from "@sq/brush-kit";
+import { type BrushContext, type PieceSpec, rand, type StrokeView } from "@sim/brush-kit";
 // Another brush's helpers (built-in): its brush.ts exports are importable.
-import { stoneCourse } from "@sq/sim-brushes/wall";
+import { stoneCourse } from "@sim/brushes/wall";
 
 export function generate(stroke: StrokeView, ctx: BrushContext): PieceSpec[] { … }
 export function initialParams(points, ctx) { … }        // optional
 export const ground = { reach(params) {…}, sample(s, params) {…} };   // optional: terrain brushes
 ```
 
-- `@sq/brush-kit`: the types and shared helpers (seeded random, footprint fitting, gaps, ground falloff),
+- `@sim/brush-kit`: the types and shared helpers (seeded random, footprint fitting, gaps, ground falloff),
   plus optional accelerators (`accelerator("wall.stones")`: WebAssembly when it loaded, else undefined).
 - Both specifiers resolve in VS Code: `data/` sits inside the repository, so the workspace `node_modules` serves
   them, with full types.

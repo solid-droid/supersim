@@ -1,6 +1,6 @@
-﻿import { definePlugin } from "@sq/sim-core";
-import { s } from "@sq/sim-schema";
-import type { UiRegistry } from "@sq/sim-ui";
+﻿import { definePlugin } from "@sim/core";
+import { s } from "@sim/schema";
+import type { UiRegistry } from "@sim/ui";
 import { ShieldCheck } from "lucide-react";
 import { useReducer } from "react";
 import type { PolicyService } from "./index.ts";

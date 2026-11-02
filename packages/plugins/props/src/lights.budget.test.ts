@@ -1,5 +1,5 @@
-import { createWorld } from "@sq/sim-core";
-import type { RenderService } from "@sq/sim-plugin-render";
+﻿import { createWorld } from "@sim/core";
+import type { RenderService } from "@sim/plugin-render";
 import * as THREE from "three/webgpu";
 import { describe, expect, it } from "vitest";
 import { createLightPool, LIGHTS } from "./lights.ts";

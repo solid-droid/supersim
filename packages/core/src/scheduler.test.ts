@@ -1,5 +1,5 @@
-import { s } from "@sq/sim-schema";
-import { bytesPerCall } from "@sq/sim-testkit";
+﻿import { s } from "@sim/schema";
+import { bytesPerCall } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import { createScheduler, type Phase, type System } from "./scheduler.ts";
 import { defineComponent } from "./world/component.ts";

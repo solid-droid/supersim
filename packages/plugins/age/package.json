@@ -1,5 +1,5 @@
-{
-  "name": "@sq/sim-plugin-age",
+﻿{
+  "name": "@sim/plugin-age",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -12,13 +12,13 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
-    "@sq/sim-core": "workspace:*",
-    "@sq/sim-plugin-build": "workspace:*",
-    "@sq/sim-schema": "workspace:*"
+    "@sim/core": "workspace:*",
+    "@sim/plugin-build": "workspace:*",
+    "@sim/schema": "workspace:*"
   },
   "devDependencies": {
-    "@sq/sim-testkit": "workspace:*",
-    "@sq/sim-plugin-render": "workspace:*",
-    "@sq/sim-plugin-brushes": "workspace:*"
+    "@sim/testkit": "workspace:*",
+    "@sim/plugin-render": "workspace:*",
+    "@sim/plugin-brushes": "workspace:*"
   }
 }

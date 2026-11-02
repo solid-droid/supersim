@@ -1,4 +1,4 @@
-import type { CommandDef } from "@sq/sim-core";
+﻿import type { CommandDef } from "@sim/core";
 import { describe, expect, it } from "vitest";
 import { authorizer, type Mode, type PolicyState } from "./policy.ts";
 

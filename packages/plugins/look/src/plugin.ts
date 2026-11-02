@@ -1,6 +1,6 @@
-import { definePlugin } from "@sq/sim-core";
-import type { RenderService } from "@sq/sim-plugin-render";
-import { s } from "@sq/sim-schema";
+﻿import { definePlugin } from "@sim/core";
+import type { RenderService } from "@sim/plugin-render";
+import { s } from "@sim/schema";
 import { bloom } from "three/addons/tsl/display/BloomNode.js";
 import { fxaa } from "three/addons/tsl/display/FXAANode.js";
 import { ao } from "three/addons/tsl/display/GTAONode.js";

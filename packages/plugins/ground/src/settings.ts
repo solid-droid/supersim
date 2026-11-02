@@ -1,4 +1,4 @@
-import { s } from "@sq/sim-schema";
+﻿import { s } from "@sim/schema";
 
 /** Grass is grown in square cells this many metres across. */
 export const CELL = 16;

@@ -1,6 +1,6 @@
-import { definePlugin } from "@sq/sim-core";
-import type { RenderService, ViewHost } from "@sq/sim-plugin-render";
-import { s } from "@sq/sim-schema";
+﻿import { definePlugin } from "@sim/core";
+import type { RenderService, ViewHost } from "@sim/plugin-render";
+import { s } from "@sim/schema";
 import type { CameraService } from "./index.ts";
 import { rebasedOrigin } from "./rebase.ts";
 

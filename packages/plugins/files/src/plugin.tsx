@@ -1,5 +1,5 @@
-import { definePlugin, type ProjectService } from "@sq/sim-core";
-import type { UiRegistry } from "@sq/sim-ui";
+﻿import { definePlugin, type ProjectService } from "@sim/core";
+import type { UiRegistry } from "@sim/ui";
 import { FolderOpen } from "lucide-react";
 import { createPanelState, ProjectPanel } from "./panel.tsx";
 import { createProjectFiles } from "./project-files.ts";

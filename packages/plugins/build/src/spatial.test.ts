@@ -1,4 +1,4 @@
-import { createRandom } from "@sq/sim-core";
+﻿import { createRandom } from "@sim/core";
 import { describe, expect, it } from "vitest";
 import { createSpatialIndex } from "./spatial.ts";
 

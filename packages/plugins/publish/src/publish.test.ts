@@ -1,4 +1,4 @@
-import { createMemoryFs } from "@sq/sim-testkit";
+﻿import { createMemoryFs } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import {
   atomicUpdate,

@@ -1,4 +1,4 @@
-import { along } from "@sq/brush-kit";
+﻿import { along } from "@sim/brush-kit";
 import { describe, expect, it } from "vitest";
 import { brush } from "./fixtures.ts";
 

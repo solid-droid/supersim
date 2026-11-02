@@ -1,4 +1,4 @@
-import type { SectionPanel, UiRegistry } from "@sq/sim-ui";
+﻿import type { SectionPanel, UiRegistry } from "@sim/ui";
 import { Fragment, useEffect, useReducer } from "react";
 
 const EMPTY: Readonly<Record<SectionPanel, string>> = {

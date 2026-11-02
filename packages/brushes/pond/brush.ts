@@ -1,9 +1,9 @@
-/**
+﻿/**
  * A pond, drawn around its edge: a basin under the water level, deepest in the middle, with banks sloping up
  * outside the edge. The water plugin fills it to `level`.
  */
-import type { BrushContext, GroundOp, PieceSpec, Point, StrokeView } from "@sq/brush-kit";
-import { num } from "@sq/brush-kit";
+import type { BrushContext, GroundOp, PieceSpec, Point, StrokeView } from "@sim/brush-kit";
+import { num } from "@sim/brush-kit";
 
 /** How far (m) beyond the edge the bank slopes down to the water, and how far in it reaches full depth. */
 const BANK = 2;

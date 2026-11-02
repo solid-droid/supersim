@@ -1,4 +1,4 @@
-import type { Eid, PluginEntry } from "@sq/sim-core";
+﻿import type { Eid, PluginEntry } from "@sim/core";
 import type { Agent, Kind } from "./agents.ts";
 
 export type { Agent, Kind } from "./agents.ts";

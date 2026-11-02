@@ -1,6 +1,6 @@
-import { type CommandDef, defineCommand, definePlugin, type World } from "@sq/sim-core";
-import { type BuildService, Stroke } from "@sq/sim-plugin-build";
-import { s } from "@sq/sim-schema";
+﻿import { type CommandDef, defineCommand, definePlugin, type World } from "@sim/core";
+import { type BuildService, Stroke } from "@sim/plugin-build";
+import { s } from "@sim/schema";
 import { Age } from "./index.ts";
 import { aged, STAGE_YEARS } from "./rules.ts";
 

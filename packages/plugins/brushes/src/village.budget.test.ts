@@ -1,5 +1,5 @@
-import { type BuildService, buildPlugin, type StrokeView } from "@sq/sim-plugin-build";
-import { createTestKernel } from "@sq/sim-testkit";
+﻿import { type BuildService, buildPlugin, type StrokeView } from "@sim/plugin-build";
+import { createTestKernel } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import { brushesPlugin } from "./index.ts";
 

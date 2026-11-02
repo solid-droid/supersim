@@ -1,5 +1,5 @@
-import { definePlugin } from "@sq/sim-core";
-import type { RenderService } from "@sq/sim-plugin-render";
+﻿import { definePlugin } from "@sim/core";
+import type { RenderService } from "@sim/plugin-render";
 import { createLightPool } from "./lights.ts";
 
 export const propsModule = definePlugin({

@@ -1,6 +1,6 @@
-﻿import { type Commands, type ComponentRegistry, type Eid, Name, Transform, type World } from "@sq/sim-core";
-import { Shape } from "@sq/sim-plugin-render";
-import { SchemaForm } from "@sq/sim-ui";
+﻿import { type Commands, type ComponentRegistry, type Eid, Name, Transform, type World } from "@sim/core";
+import { Shape } from "@sim/plugin-render";
+import { SchemaForm } from "@sim/ui";
 import { useEffect, useReducer, useState } from "react";
 import type { GizmoMode } from "./gizmo.ts";
 import type { SelectionService } from "./index.ts";

@@ -1,6 +1,6 @@
 [package]
 name = "sim-core"
-description = "Superqvrn kernel: command bus, events, layered multi-format config, schema registry, workspace"
+description = "SuperSim kernel: command bus, events, layered multi-format config, schema registry, workspace"
 version.workspace = true
 edition.workspace = true
 license.workspace = true

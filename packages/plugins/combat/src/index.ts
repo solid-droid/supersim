@@ -1,5 +1,5 @@
-import { defineComponent, type PluginEntry } from "@sq/sim-core";
-import { s } from "@sq/sim-schema";
+﻿import { defineComponent, type PluginEntry } from "@sim/core";
+import { s } from "@sim/schema";
 
 /** Something that can be hurt: hit points and a team (no friendly fire). Saved with the world. */
 export const Health = defineComponent(

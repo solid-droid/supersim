@@ -1,5 +1,5 @@
-{
-  "name": "@sq/sim-testkit",
+﻿{
+  "name": "@sim/testkit",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -12,6 +12,6 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
-    "@sq/sim-core": "workspace:*"
+    "@sim/core": "workspace:*"
   }
 }

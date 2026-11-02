@@ -1,4 +1,4 @@
-import { s } from "@sq/sim-schema";
+﻿import { s } from "@sim/schema";
 import type { Family, PieceSpec } from "./index.ts";
 import { inGap } from "./reactions.ts";
 

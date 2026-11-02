@@ -1,6 +1,6 @@
-import type { World } from "@sq/sim-core";
-import type { GroundOp } from "@sq/sim-plugin-build";
-import { Stroke } from "@sq/sim-plugin-build";
+﻿import type { World } from "@sim/core";
+import type { GroundOp } from "@sim/plugin-build";
+import { Stroke } from "@sim/plugin-build";
 import {
   APRON,
   type Brush,

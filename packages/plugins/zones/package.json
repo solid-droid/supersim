@@ -1,5 +1,5 @@
-{
-  "name": "@sq/sim-plugin-zones",
+﻿{
+  "name": "@sim/plugin-zones",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -12,13 +12,13 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
-    "@sq/sim-core": "workspace:*",
-    "@sq/sim-plugin-build": "workspace:*",
-    "@sq/sim-schema": "workspace:*",
+    "@sim/core": "workspace:*",
+    "@sim/plugin-build": "workspace:*",
+    "@sim/schema": "workspace:*",
     "lucide-react": "^1.61.0"
   },
   "devDependencies": {
-    "@sq/sim-testkit": "workspace:*",
-    "@sq/sim-plugin-brushes": "workspace:*"
+    "@sim/testkit": "workspace:*",
+    "@sim/plugin-brushes": "workspace:*"
   }
 }

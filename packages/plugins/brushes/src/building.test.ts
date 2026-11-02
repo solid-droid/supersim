@@ -1,5 +1,5 @@
-import { fitRect } from "@sq/sim-brushes/building/footprint.ts";
-import type { Generated } from "@sq/sim-plugin-build";
+﻿import { fitRect } from "@sim/brushes/building/footprint.ts";
+import type { Generated } from "@sim/plugin-build";
 import { describe, expect, it } from "vitest";
 import { brush, flatContext } from "./fixtures.ts";
 

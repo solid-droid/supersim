@@ -1,6 +1,6 @@
-import { type CommandDef, defineCommand, type Eid, Name, Transform, type World } from "@sq/sim-core";
-import { SHAPE_KINDS, Shape } from "@sq/sim-plugin-render";
-import { type Infer, parse, s } from "@sq/sim-schema";
+﻿import { type CommandDef, defineCommand, type Eid, Name, Transform, type World } from "@sim/core";
+import { SHAPE_KINDS, Shape } from "@sim/plugin-render";
+import { type Infer, parse, s } from "@sim/schema";
 
 /** Everything the game master tools know about an entity, so it can be recreated exactly (undo, redo, duplicate). */
 export const EntityState = s.struct({

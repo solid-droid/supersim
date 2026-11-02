@@ -1,5 +1,5 @@
-import { err, ok, type ProjectFs } from "@sq/sim-core";
-import { type MetaMain, sha256, verifyMeta } from "@sq/sim-plugin-publish";
+﻿import { err, ok, type ProjectFs } from "@sim/core";
+import { type MetaMain, sha256, verifyMeta } from "@sim/plugin-publish";
 
 /** Where an exported game keeps its release: next to the player app (scripts/export-game.ts). */
 const GAME = "game/";

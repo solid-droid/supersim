@@ -1,8 +1,8 @@
-/**
+﻿/**
  * A house or keep drawn as its footprint (rectangle or round): walls per floor, a roof (gable, hip, flat, cone),
  * window sockets for the window fillers, a door where a road arrives (road × building), a chimney.
  */
-import type { BrushContext, Crossing, Generated, PieceSpec, SocketSpec, StrokeView } from "@sq/brush-kit";
+import type { BrushContext, Crossing, Generated, PieceSpec, SocketSpec, StrokeView } from "@sim/brush-kit";
 import { fitCircle, fitRect, type Rect, sidesOf } from "./footprint.ts";
 
 export const ROOF_STYLES = ["gable", "hip", "flat", "cone"] as const;

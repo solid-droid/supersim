@@ -1,4 +1,4 @@
-import type { Fields, StructSchema, StructValue } from "@sq/sim-schema";
+﻿import type { Fields, StructSchema, StructValue } from "@sim/schema";
 
 /** An event type: a name and the schema of its payload (also used to send it over the network later). */
 export interface EventDef<F extends Fields> {

@@ -1,5 +1,5 @@
-{
-  "name": "@sq/sim-plugin-wall",
+﻿{
+  "name": "@sim/plugin-wall",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -12,13 +12,13 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
-    "@sq/sim-core": "workspace:*",
-    "@sq/sim-plugin-build": "workspace:*",
-    "@sq/sim-schema": "workspace:*",
-    "@sq/brush-kit": "workspace:*"
+    "@sim/core": "workspace:*",
+    "@sim/plugin-build": "workspace:*",
+    "@sim/schema": "workspace:*",
+    "@sim/brush-kit": "workspace:*"
   },
   "devDependencies": {
-    "@sq/sim-testkit": "workspace:*",
-    "@sq/sim-brushes": "workspace:*"
+    "@sim/testkit": "workspace:*",
+    "@sim/brushes": "workspace:*"
   }
 }

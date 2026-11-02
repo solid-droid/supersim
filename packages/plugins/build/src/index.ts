@@ -1,6 +1,6 @@
-import { defineComponent, defineEvent, type PluginEntry, type Result } from "@sq/sim-core";
-import type { ShapeKind } from "@sq/sim-plugin-render";
-import { type Fields, type Infer, type StructSchema, s } from "@sq/sim-schema";
+﻿import { defineComponent, defineEvent, type PluginEntry, type Result } from "@sim/core";
+import type { ShapeKind } from "@sim/plugin-render";
+import { type Fields, type Infer, type StructSchema, s } from "@sim/schema";
 import type { LucideIcon } from "lucide-react";
 import type { SpatialIndex } from "./spatial.ts";
 

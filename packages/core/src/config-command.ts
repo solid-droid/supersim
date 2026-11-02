@@ -1,4 +1,4 @@
-import { s } from "@sq/sim-schema";
+﻿import { s } from "@sim/schema";
 import { defineCommand } from "./commands.ts";
 import type { ConfigLayer } from "./config.ts";
 

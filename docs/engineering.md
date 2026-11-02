@@ -1,4 +1,4 @@
-# SuperSim v2: engineering plan (how we write the code)
+﻿# SuperSim v2: engineering plan (how we write the code)
 
 Companion to [architecture.md](architecture.md) (what the system is) and [implementation.md](implementation.md)
 (the order we build it in). This file says **how** the code is shaped, so it stays simple to read, has no
@@ -104,7 +104,7 @@ The design already gives us single sources; the code must keep them single.
 | Every workspace's UI | **workspace definition** (data) | the shell renders it with the one floating UI kit: corner buttons, favourites row, options column, panel, dock (plan §3.5) |
 | Favourites, pins, layouts | **user config files** | header rows, option columns, assistant context |
 | Assets and versions | **meta-main** | Library table, resolver, updates, publishing |
-| Visual tokens (radius, spacing, colours) | **`@sq/tokens`** | CSS variables for every component |
+| Visual tokens (radius, spacing, colours) | **`@sim/tokens`** | CSS variables for every component |
 
 Rules:
 

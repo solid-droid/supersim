@@ -1,4 +1,4 @@
-import type { PluginEntry } from "@sq/sim-core";
+﻿import type { PluginEntry } from "@sim/core";
 
 /** One message of a conversation with a model. Tool results come back as `tool` messages. */
 export type ChatMessage =

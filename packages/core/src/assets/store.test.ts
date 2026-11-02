@@ -1,5 +1,5 @@
-import { s } from "@sq/sim-schema";
-import { createMemoryFs } from "@sq/sim-testkit";
+﻿import { s } from "@sim/schema";
+import { createMemoryFs } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import { writeJson } from "./json-writer.ts";
 import { parseJsonc } from "./jsonc.ts";

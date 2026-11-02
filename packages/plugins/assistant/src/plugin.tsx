@@ -1,7 +1,7 @@
-import { definePlugin, type Eid, Name, Transform } from "@sq/sim-core";
-import type { AgentService } from "@sq/sim-plugin-mcp";
-import { s } from "@sq/sim-schema";
-import type { UiRegistry } from "@sq/sim-ui";
+﻿import { definePlugin, type Eid, Name, Transform } from "@sim/core";
+import type { AgentService } from "@sim/plugin-mcp";
+import { s } from "@sim/schema";
+import type { UiRegistry } from "@sim/ui";
 import { Sparkles } from "lucide-react";
 import type { ChatProvider, HubCall } from "./index.ts";
 import { type AssistantChat, ChatCard } from "./panel.tsx";

@@ -1,4 +1,4 @@
-import type { GlassTile } from "@sq/sim-ui";
+﻿import type { GlassTile } from "@sim/ui";
 import {
   AudioWaveform,
   Folders,

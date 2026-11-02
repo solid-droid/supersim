@@ -1,6 +1,6 @@
-import { type Counter, createKernel, loadWorld, parseJsonc, type SimKernel } from "@sq/sim-core";
-import type { RenderService } from "@sq/sim-plugin-render";
-import type { UiRegistry } from "@sq/sim-ui";
+﻿import { type Counter, createKernel, loadWorld, parseJsonc, type SimKernel } from "@sim/core";
+import type { RenderService } from "@sim/plugin-render";
+import type { UiRegistry } from "@sim/ui";
 import { createAgentBridge } from "./agent-bridge.ts";
 import { CLIENT_BUILD, clientPlugins } from "./builds/client.ts";
 import { createHost } from "./host.ts";

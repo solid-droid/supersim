@@ -1,5 +1,5 @@
-import { Transform, type World } from "@sq/sim-core";
-import { type RenderService, Shape } from "@sq/sim-plugin-render";
+﻿import { Transform, type World } from "@sim/core";
+import { type RenderService, Shape } from "@sim/plugin-render";
 import * as THREE from "three/webgpu";
 import { LAMP_GLOW } from "./index.ts";
 

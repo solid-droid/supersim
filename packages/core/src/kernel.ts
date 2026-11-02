@@ -1,4 +1,4 @@
-import type { Tier } from "@sq/sim-schema";
+﻿import type { Tier } from "@sim/schema";
 import { type AssetStore, createAssetStore } from "./assets/store.ts";
 import { type Commands, createCommands } from "./commands.ts";
 import { createConfig, tierValues } from "./config.ts";

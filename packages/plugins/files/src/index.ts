@@ -1,4 +1,4 @@
-import type { PluginEntry } from "@sq/sim-core";
+﻿import type { PluginEntry } from "@sim/core";
 
 /** Project files: load and explicit save (never automatic), save as copy, open, live reload. Game master only. */
 export const filesPlugin: PluginEntry = {

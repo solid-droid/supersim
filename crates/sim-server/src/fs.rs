@@ -1,11 +1,11 @@
-﻿//! `sq.fs.*` â€” sandboxed file access to the hub workspace folder.
+﻿//! `sim.fs.*` â€” sandboxed file access to the hub workspace folder.
 //!
 //! Every path is **relative to the workspace root** and uses `/` separators. The sandbox rejects
 //! absolute paths, drive letters, `..`, and the hub's internal folders (`.sq`, `.git`), and resolves
 //! symlinks (canonicalising the nearest existing ancestor) so nothing can escape the root.
 //!
-//! Commands: `sq.fs.list`, `sq.fs.read`, `sq.fs.write`, `sq.fs.delete`, `sq.fs.rename`, `sq.fs.mkdir`,
-//! `sq.fs.stat`, `sq.fs.sync` (batch write + delete, validated up-front) and `sq.fs.snapshot`
+//! Commands: `sim.fs.list`, `sim.fs.read`, `sim.fs.write`, `sim.fs.delete`, `sim.fs.rename`, `sim.fs.mkdir`,
+//! `sim.fs.stat`, `sim.fs.sync` (batch write + delete, validated up-front) and `sim.fs.snapshot`
 //! (read every text file under a folder in one call â€” used to load a project).
 
 use std::path::{Component, Path, PathBuf};
@@ -14,7 +14,7 @@ use std::time::UNIX_EPOCH;
 use serde_json::{json, Value};
 use sim_core::{CommandBus, CommandSpec, SqError, SqResult};
 
-/// Max bytes returned by `sq.fs.read` / accepted by `sq.fs.write`.
+/// Max bytes returned by `sim.fs.read` / accepted by `sim.fs.write`.
 pub const MAX_FILE_BYTES: u64 = 8 * 1024 * 1024;
 /// Folders never listed, read or written through the API.
 const HIDDEN: &[&str] = &[".sq", ".git"];
@@ -397,20 +397,20 @@ pub fn register(bus: &CommandBus, root: &Path) {
 
     let b = sb.clone();
     bus.register_fn(
-        CommandSpec::new("sq.fs.list", "List a workspace folder").args(json!({"type": "object", "properties": {"path": {"type": "string"}, "recursive": {"type": "boolean"}, "limit": {"type": "integer"}}})),
+        CommandSpec::new("sim.fs.list", "List a workspace folder").args(json!({"type": "object", "properties": {"path": {"type": "string"}, "recursive": {"type": "boolean"}, "limit": {"type": "integer"}}})),
         move |_c, a| {
             let b = b.clone();
             async move { list(&b, s(&a, "path"), a["recursive"].as_bool().unwrap_or(false), a["limit"].as_u64().unwrap_or(5000) as usize) }
         },
     );
     let b = sb.clone();
-    bus.register_fn(CommandSpec::new("sq.fs.stat", "Stat a workspace path").args(path_arg(json!({}))), move |_c, a| {
+    bus.register_fn(CommandSpec::new("sim.fs.stat", "Stat a workspace path").args(path_arg(json!({}))), move |_c, a| {
         let b = b.clone();
         async move { stat(&b, s(&a, "path")) }
     });
     let b = sb.clone();
     bus.register_fn(
-        CommandSpec::new("sq.fs.read", "Read a workspace file").args(path_arg(json!({"encoding": {"type": "string", "enum": ["utf8", "base64"]}}))),
+        CommandSpec::new("sim.fs.read", "Read a workspace file").args(path_arg(json!({"encoding": {"type": "string", "enum": ["utf8", "base64"]}}))),
         move |_c, a| {
             let b = b.clone();
             async move { read(&b, s(&a, "path"), s(&a, "encoding") == "base64") }
@@ -418,7 +418,7 @@ pub fn register(bus: &CommandBus, root: &Path) {
     );
     let b = sb.clone();
     bus.register_fn(
-        CommandSpec::new("sq.fs.write", "Write a workspace file").mutating().args(json!({"type": "object", "properties": {"path": {"type": "string"}, "content": {"type": "string"}, "encoding": {"type": "string", "enum": ["utf8", "base64"]}}, "required": ["path", "content"]})),
+        CommandSpec::new("sim.fs.write", "Write a workspace file").mutating().args(json!({"type": "object", "properties": {"path": {"type": "string"}, "content": {"type": "string"}, "encoding": {"type": "string", "enum": ["utf8", "base64"]}}, "required": ["path", "content"]})),
         move |_c, a| {
             let b = b.clone();
             async move { write(&b, s(&a, "path"), s(&a, "content"), s(&a, "encoding") == "base64") }
@@ -426,7 +426,7 @@ pub fn register(bus: &CommandBus, root: &Path) {
     );
     let b = sb.clone();
     bus.register_fn(
-        CommandSpec::new("sq.fs.delete", "Delete a workspace file or folder").mutating().args(path_arg(json!({"recursive": {"type": "boolean"}}))),
+        CommandSpec::new("sim.fs.delete", "Delete a workspace file or folder").mutating().args(path_arg(json!({"recursive": {"type": "boolean"}}))),
         move |_c, a| {
             let b = b.clone();
             async move { delete(&b, s(&a, "path"), a["recursive"].as_bool().unwrap_or(false)) }
@@ -434,20 +434,20 @@ pub fn register(bus: &CommandBus, root: &Path) {
     );
     let b = sb.clone();
     bus.register_fn(
-        CommandSpec::new("sq.fs.rename", "Rename / move a workspace path").mutating().args(json!({"type": "object", "properties": {"from": {"type": "string"}, "to": {"type": "string"}, "overwrite": {"type": "boolean"}}, "required": ["from", "to"]})),
+        CommandSpec::new("sim.fs.rename", "Rename / move a workspace path").mutating().args(json!({"type": "object", "properties": {"from": {"type": "string"}, "to": {"type": "string"}, "overwrite": {"type": "boolean"}}, "required": ["from", "to"]})),
         move |_c, a| {
             let b = b.clone();
             async move { rename(&b, s(&a, "from"), s(&a, "to"), a["overwrite"].as_bool().unwrap_or(false)) }
         },
     );
     let b = sb.clone();
-    bus.register_fn(CommandSpec::new("sq.fs.mkdir", "Create a workspace folder").mutating().args(path_arg(json!({}))), move |_c, a| {
+    bus.register_fn(CommandSpec::new("sim.fs.mkdir", "Create a workspace folder").mutating().args(path_arg(json!({}))), move |_c, a| {
         let b = b.clone();
         async move { mkdir(&b, s(&a, "path")) }
     });
     let b = sb.clone();
     bus.register_fn(
-        CommandSpec::new("sq.fs.sync", "Batch write + delete files under a folder")
+        CommandSpec::new("sim.fs.sync", "Batch write + delete files under a folder")
             .describe("Validates every path first, then writes `write[]` and deletes `delete[]` (paths relative to `root`). Used by apps to save a project as real files.")
             .mutating()
             .args(json!({"type": "object", "properties": {
@@ -466,14 +466,14 @@ pub fn register(bus: &CommandBus, root: &Path) {
     );
     let b = sb.clone();
     bus.register_fn(
-        CommandSpec::new("sq.fs.snapshot", "Read every text file under a folder").args(path_arg(json!({"max_files": {"type": "integer"}, "max_bytes": {"type": "integer"}}))),
+        CommandSpec::new("sim.fs.snapshot", "Read every text file under a folder").args(path_arg(json!({"max_files": {"type": "integer"}, "max_bytes": {"type": "integer"}}))),
         move |_c, a| {
             let b = b.clone();
             async move { snapshot(&b, s(&a, "path"), a["max_files"].as_u64().unwrap_or(5000) as usize, a["max_bytes"].as_u64().unwrap_or(64 * 1024 * 1024)) }
         },
     );
     let b = sb.clone();
-    bus.register_fn(CommandSpec::new("sq.fs.info", "Workspace file-system info"), move |_c, _a| {
+    bus.register_fn(CommandSpec::new("sim.fs.info", "Workspace file-system info"), move |_c, _a| {
         let b = b.clone();
         async move {
             let host = std::env::var("COMPUTERNAME").or_else(|_| std::env::var("HOSTNAME")).unwrap_or_default();

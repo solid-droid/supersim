@@ -1,5 +1,5 @@
-﻿import type { Commands, Eid, World } from "@sq/sim-core";
-import { SchemaForm, type SectionPanel } from "@sq/sim-ui";
+﻿import type { Commands, Eid, World } from "@sim/core";
+import { SchemaForm, type SectionPanel } from "@sim/ui";
 import { type BuildService, Piece, Stroke } from "./index.ts";
 
 /** What the brush section needs from the outside (the selection lives in the game master tools). */

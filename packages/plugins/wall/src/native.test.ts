@@ -1,5 +1,5 @@
-import { generateWall } from "@sq/sim-brushes/wall";
-import type { StrokeView } from "@sq/sim-plugin-build";
+﻿import { generateWall } from "@sim/brushes/wall";
+import type { StrokeView } from "@sim/plugin-build";
 import { describe, expect, it } from "vitest";
 
 const stroke = (points: StrokeView["points"], params = {}): StrokeView => ({

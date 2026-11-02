@@ -1,5 +1,5 @@
-import { s } from "@sq/sim-schema";
-import { createTestKernel, measureFrames } from "@sq/sim-testkit";
+﻿import { s } from "@sim/schema";
+import { createTestKernel, measureFrames } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import { defineAssetKind } from "./assets/store.ts";
 import { defineCommand } from "./commands.ts";

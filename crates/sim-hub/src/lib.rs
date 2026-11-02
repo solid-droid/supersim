@@ -1,4 +1,4 @@
-//! `sim-hub` — assemble and run the SuperSim hub (embedded or standalone).
+﻿//! `sim-hub` — assemble and run the SuperSim hub (embedded or standalone).
 
 use std::path::{Path, PathBuf};
 
@@ -56,8 +56,8 @@ pub fn init_workspace(root: &Path) -> anyhow::Result<usize> {
         }
         Ok(())
     };
-    write("superqvrn.toml", WORKSPACE_TOML)?;
-    write(".gitignore", ".sq/\n")?;
+    write("supersim.toml", WORKSPACE_TOML)?;
+    write(".gitignore", ".sim/\n")?;
     Ok(n)
 }
 

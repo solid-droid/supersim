@@ -1,4 +1,4 @@
-import type { PluginEntry, Result } from "@sq/sim-core";
+﻿import type { PluginEntry, Result } from "@sim/core";
 import type { Compiled, Graph, NodeType } from "./graph.ts";
 
 export type { Compiled, Graph, GraphLink, GraphNode, NodeType } from "./graph.ts";

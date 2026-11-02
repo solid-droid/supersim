@@ -1,4 +1,4 @@
-import { type Eid, Transform, type World } from "@sq/sim-core";
+﻿import { type Eid, Transform, type World } from "@sim/core";
 import { attribute, color, instanceIndex, positionLocal, sin, time, uniform, vec3 } from "three/tsl";
 import * as THREE from "three/webgpu";
 import { DETAIL_LAYER, SHAPE_KINDS, Shape, type ShapeKind, SMALL } from "./index.ts";

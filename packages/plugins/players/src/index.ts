@@ -1,4 +1,4 @@
-import type { PluginEntry } from "@sq/sim-core";
+﻿import type { PluginEntry } from "@sim/core";
 
 export { type Account, type AuditEntry, createDesk, type Desk, describeEntry } from "./desk.ts";
 

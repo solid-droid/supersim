@@ -1,4 +1,4 @@
-import {
+﻿import {
   type ComponentRegistry,
   type ConfigLayer,
   loadWorld,
@@ -7,7 +7,7 @@ import {
   saveWorld,
   type World,
   writeJson,
-} from "@sq/sim-core";
+} from "@sim/core";
 import {
   childPath,
   type Fields,
@@ -15,7 +15,7 @@ import {
   type Issue,
   type JsonSchema,
   type StructSchema,
-} from "@sq/sim-schema";
+} from "@sim/schema";
 
 export const WORLD_FILE = "world.jsonc";
 export const SETTINGS_FILE = "settings.jsonc";

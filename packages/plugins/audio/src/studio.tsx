@@ -1,5 +1,5 @@
-﻿import { s } from "@sq/sim-schema";
-import { SchemaForm } from "@sq/sim-ui";
+﻿import { s } from "@sim/schema";
+import { SchemaForm } from "@sim/ui";
 import { useState } from "react";
 import { EVENTS, type SavedSound, SOUND_PRESETS } from "./sounds.ts";
 import { mutateRecipe } from "./synth/presets.ts";

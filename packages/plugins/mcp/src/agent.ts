@@ -1,4 +1,4 @@
-import {
+﻿import {
   type Commands,
   type ComponentRegistry,
   type ConfigLayer,
@@ -8,8 +8,8 @@ import {
   ok,
   type Result,
   type World,
-} from "@sq/sim-core";
-import { type Fields, type JsonSchema, parse, type Schema, type StructSchema, s } from "@sq/sim-schema";
+} from "@sim/core";
+import { type Fields, type JsonSchema, parse, type Schema, type StructSchema, s } from "@sim/schema";
 import type { AgentService, AgentTool, PendingCall, Permission } from "./index.ts";
 
 export interface AgentOptions {

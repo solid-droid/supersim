@@ -1,5 +1,5 @@
-import type { PluginEntry } from "@sq/sim-core";
-import { policyPlugin } from "@sq/sim-plugin-policy";
+﻿import type { PluginEntry } from "@sim/core";
+import { policyPlugin } from "@sim/plugin-policy";
 
 /**
  * Plugins in the headless server build. Only plugins with `runs: "server" | "both"` belong here, and this file must

@@ -1,6 +1,6 @@
-/** Lowers the ground along the stroke, most on the line, fading out at the radius. */
-import type { BrushContext, GroundOp, PieceSpec, StrokeView } from "@sq/brush-kit";
-import { num } from "@sq/brush-kit";
+﻿/** Lowers the ground along the stroke, most on the line, fading out at the radius. */
+import type { BrushContext, GroundOp, PieceSpec, StrokeView } from "@sim/brush-kit";
+import { num } from "@sim/brush-kit";
 
 const radius = (p: Readonly<Record<string, unknown>>) => Math.max(0.5, num(p.radius, 6));
 

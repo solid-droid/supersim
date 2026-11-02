@@ -1,8 +1,8 @@
-import * as kit from "@sq/brush-kit";
-import { BUILT_IN_BRUSHES, builtInSources } from "@sq/sim-brushes";
-import { definePlugin, err, ok, type ProjectService } from "@sq/sim-core";
-import type { BuildService } from "@sq/sim-plugin-build";
-import type { UiRegistry } from "@sq/sim-ui";
+﻿import * as kit from "@sim/brush-kit";
+import { BUILT_IN_BRUSHES, builtInSources } from "@sim/brushes";
+import { definePlugin, err, ok, type ProjectService } from "@sim/core";
+import type { BuildService } from "@sim/plugin-build";
+import type { UiRegistry } from "@sim/ui";
 import { FolderHeart, Info, Lock, Paintbrush, TriangleAlert } from "lucide-react";
 import { familyFrom, fillerFrom, parseBrushData } from "./family.ts";
 
@@ -17,8 +17,7 @@ import { BRUSHES_FOLDER, createProjectLoader } from "./project.ts";
 import { NEW_BRUSH_CODE, newBrushData } from "./templates.ts";
 
 /** Set by the app's bundler: true in player bundles, which must not carry the brush compiler. */
-declare const __SQ_PLAYER__: boolean | undefined;
-const PLAYER_BUNDLE = typeof __SQ_PLAYER__ !== "undefined" && __SQ_PLAYER__;
+declare const __SIM_PLAYER__: boolean | undefined;\ndeclare const __SQ_PLAYER__: boolean | undefined;\nconst PLAYER_BUNDLE = (typeof __SIM_PLAYER__ !== "undefined" && __SIM_PLAYER__) || (typeof __SQ_PLAYER__ !== "undefined" && __SQ_PLAYER__);
 
 /** VS Code reads brush files with the repository's TypeScript settings (data/ sits inside the repository). */
 const TSCONFIG = `{

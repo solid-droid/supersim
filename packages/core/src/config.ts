@@ -1,11 +1,11 @@
-import {
+﻿import {
   childPath,
   type Fields,
   type Issue,
   type StructSchema,
   type StructValue,
   type Tier,
-} from "@sq/sim-schema";
+} from "@sim/schema";
 
 export type ConfigListener = (key: string) => void;
 

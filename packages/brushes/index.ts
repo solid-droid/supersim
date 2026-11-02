@@ -1,9 +1,9 @@
-/// <reference types="vite/client" />
+﻿/// <reference types="vite/client" />
 /**
  * The built-in brushes: every folder here is one brush (brush.jsonc + brush.ts). Bundled as compiled code, so player
  * builds need no compiler. The sources are kept too (loaded only when asked) for copying a brush into a project.
  */
-import type { BrushModule } from "@sq/brush-kit";
+import type { BrushModule } from "@sim/brush-kit";
 
 export interface BuiltInBrush {
   readonly id: string;

@@ -1,6 +1,6 @@
-/** Smooths the ground along the stroke: each point moves toward the average around it. */
-import type { BrushContext, GroundOp, PieceSpec, StrokeView } from "@sq/brush-kit";
-import { num } from "@sq/brush-kit";
+﻿/** Smooths the ground along the stroke: each point moves toward the average around it. */
+import type { BrushContext, GroundOp, PieceSpec, StrokeView } from "@sim/brush-kit";
+import { num } from "@sim/brush-kit";
 
 const radius = (p: Readonly<Record<string, unknown>>) => Math.max(0.5, num(p.radius, 6));
 

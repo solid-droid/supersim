@@ -1,8 +1,8 @@
-/**
+﻿/**
  * A zone, drawn around its edge, with access rules (its tunables). Low glowing posts mark the edge; the zones plugin
  * checks who may go in.
  */
-import { type BrushContext, type PieceSpec, type Point, type StrokeView, str } from "@sq/brush-kit";
+import { type BrushContext, type PieceSpec, type Point, type StrokeView, str } from "@sim/brush-kit";
 
 /** Low glowing posts along the edge, every 2 m: enough to see the zone, never in the way. */
 export function generate(stroke: StrokeView, ctx: BrushContext): PieceSpec[] {

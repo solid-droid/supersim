@@ -1,4 +1,4 @@
-import type { Eid, PluginEntry } from "@sq/sim-core";
+﻿import type { Eid, PluginEntry } from "@sim/core";
 
 /** The "selection" service: what the game master has selected. */
 export interface SelectionService {

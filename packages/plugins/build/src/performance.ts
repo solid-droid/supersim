@@ -1,5 +1,5 @@
-import { SMALL } from "@sq/sim-plugin-render";
-import { type Fields, type StructSchema, s } from "@sq/sim-schema";
+﻿import { SMALL } from "@sim/plugin-render";
+import { type Fields, type StructSchema, s } from "@sim/schema";
 import type { Family, PieceSpec } from "./index.ts";
 
 /**

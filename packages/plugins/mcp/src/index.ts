@@ -1,5 +1,5 @@
-import type { PluginEntry, Result } from "@sq/sim-core";
-import type { JsonSchema } from "@sq/sim-schema";
+﻿import type { PluginEntry, Result } from "@sim/core";
+import type { JsonSchema } from "@sim/schema";
 
 /** Whether an agent may use a tool by itself, must ask the person first, or may never use it. */
 export const PERMISSIONS = ["auto", "ask", "never"] as const;

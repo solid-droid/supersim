@@ -1,5 +1,5 @@
-import { fill, mergeWindows } from "@sq/sim-brushes/window";
-import type { SocketSpec } from "@sq/sim-plugin-build";
+﻿import { fill, mergeWindows } from "@sim/brushes/window";
+import type { SocketSpec } from "@sim/plugin-build";
 import { describe, expect, it } from "vitest";
 
 const windowFiller = { fill };

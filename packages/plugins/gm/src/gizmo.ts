@@ -1,6 +1,6 @@
-import { type Commands, type Eid, Transform, type World } from "@sq/sim-core";
-import type { CameraService } from "@sq/sim-plugin-camera";
-import type { RenderService } from "@sq/sim-plugin-render";
+﻿import { type Commands, type Eid, Transform, type World } from "@sim/core";
+import type { CameraService } from "@sim/plugin-camera";
+import type { RenderService } from "@sim/plugin-render";
 import * as THREE from "three";
 import { TransformControls } from "three/addons/controls/TransformControls.js";
 

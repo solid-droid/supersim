@@ -1,5 +1,5 @@
-import { Transform } from "@sq/sim-core";
-import { bytesPerCall, createTestKernel } from "@sq/sim-testkit";
+﻿import { Transform } from "@sim/core";
+import { bytesPerCall, createTestKernel } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import type { BuildService } from "./index.ts";
 import { buildPlugin, Piece, PiecesBuilt, Stroke } from "./index.ts";
@@ -80,7 +80,7 @@ describe("rebuild scheduler", () => {
 
   it("saves strokes but never pieces, and rebuilds pieces after loading", async () => {
     const { kernel, draw } = await setup();
-    const { saveWorld, loadWorld } = await import("@sq/sim-core");
+    const { saveWorld, loadWorld } = await import("@sim/core");
     draw("fence", [
       [0, 0, 0],
       [2, 0, 0],

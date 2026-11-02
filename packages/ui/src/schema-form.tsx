@@ -1,4 +1,4 @@
-﻿import type { Fields, JsonSchema, Schema, StructSchema } from "@sq/sim-schema";
+﻿import type { Fields, JsonSchema, Schema, StructSchema } from "@sim/schema";
 import { Swatches } from "./swatches.tsx";
 
 /** "growthPerSecond" → "growth per second". */

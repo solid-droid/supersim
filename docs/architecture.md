@@ -74,10 +74,10 @@ apps/supersim/                      the one app (shell + build flavours), dev se
   src/builds/                       gm.ts / player.ts / server.ts: which plugins each build includes
   src-tauri/                        Tauri 2 (Windows, Android): fs, watcher, native commands
 packages/supersim/                  all SuperSim TypeScript packages
-  schema/    @sq/sim-schema         schema DSL: types, validation, JSON Schema, binary encoding, migrations
-  core/      @sq/sim-core           kernel: world, events, scheduler, commands, config, plugin host, assets
-  testkit/   @sq/sim-testkit        test helpers: allocation probe, headless world, perf runner
-  ui/        @sq/sim-ui             floating UI kit, SchemaForm, panels, tables
+  schema/    @sim/schema         schema DSL: types, validation, JSON Schema, binary encoding, migrations
+  core/      @sim/core           kernel: world, events, scheduler, commands, config, plugin host, assets
+  testkit/   @sim/testkit        test helpers: allocation probe, headless world, perf runner
+  ui/        @sim/ui             floating UI kit, SchemaForm, panels, tables
   plugins/<id>/                     one folder per first-party plugin (render, world, camera, build, wall, …)
 crates/supersim/                    all SuperSim Rust crates
   sim-native/                       generators, mesh ops, spatial index → WASM and native (Tauri)

@@ -1,6 +1,6 @@
-import { definePlugin, Name, Transform } from "@sq/sim-core";
-import { s } from "@sq/sim-schema";
-import { createTestKernel } from "@sq/sim-testkit";
+﻿import { definePlugin, Name, Transform } from "@sim/core";
+import { s } from "@sim/schema";
+import { createTestKernel } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import { createAgent } from "./agent.ts";
 import type { Permission } from "./index.ts";

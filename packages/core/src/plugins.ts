@@ -1,4 +1,4 @@
-import type { Fields, StructSchema, StructValue } from "@sq/sim-schema";
+﻿import type { Fields, StructSchema, StructValue } from "@sim/schema";
 import type { AssetStore } from "./assets/store.ts";
 import type { CommandDef, Commands } from "./commands.ts";
 import { addDefaults, type ConfigChain, type ConfigLayer, readSection, type SectionValue } from "./config.ts";

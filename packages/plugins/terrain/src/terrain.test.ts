@@ -1,7 +1,7 @@
-import { loadWorld, saveWorld, Transform } from "@sq/sim-core";
-import { brushesPlugin } from "@sq/sim-plugin-brushes";
-import { buildPlugin } from "@sq/sim-plugin-build";
-import { createTestKernel } from "@sq/sim-testkit";
+﻿import { loadWorld, saveWorld, Transform } from "@sim/core";
+import { brushesPlugin } from "@sim/plugin-brushes";
+import { buildPlugin } from "@sim/plugin-build";
+import { createTestKernel } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import { type TerrainService, terrainPlugin } from "./index.ts";
 

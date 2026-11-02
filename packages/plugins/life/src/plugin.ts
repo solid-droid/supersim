@@ -1,8 +1,8 @@
-import { defineComponent, definePlugin, type Eid, Transform } from "@sq/sim-core";
-import { type BuildService, Stroke } from "@sq/sim-plugin-build";
-import type { Graph, GraphService } from "@sq/sim-plugin-graph";
-import { Shape } from "@sq/sim-plugin-render";
-import { s } from "@sq/sim-schema";
+﻿import { defineComponent, definePlugin, type Eid, Transform } from "@sim/core";
+import { type BuildService, Stroke } from "@sim/plugin-build";
+import type { Graph, GraphService } from "@sim/plugin-graph";
+import { Shape } from "@sim/plugin-render";
+import { s } from "@sim/schema";
 import { type Herd, type Kind, spawnHerd, stepHerd, type World2 } from "./agents.ts";
 import { BEHAVIOUR_NODES, createBehaviour } from "./behaviour.ts";
 import type { LifeService } from "./index.ts";

@@ -1,4 +1,4 @@
-import type { Fields, Schema, StructSchema, StructValue, Vec2, Vec3 } from "@sq/sim-schema";
+﻿import type { Fields, Schema, StructSchema, StructValue, Vec2, Vec3 } from "@sim/schema";
 import type { Eid } from "./uid.ts";
 
 /** A component type: a name and the schema of its fields. Defined once, used by any number of worlds. */

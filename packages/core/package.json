@@ -1,5 +1,5 @@
-{
-  "name": "@sq/sim-core",
+﻿{
+  "name": "@sim/core",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -12,10 +12,10 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
-    "@sq/sim-schema": "workspace:*",
+    "@sim/schema": "workspace:*",
     "bitecs": "^0.4.0"
   },
   "devDependencies": {
-    "@sq/sim-testkit": "workspace:*"
+    "@sim/testkit": "workspace:*"
   }
 }

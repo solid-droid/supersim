@@ -11,7 +11,7 @@ use sysinfo::{Pid, ProcessRefreshKind, ProcessesToUpdate, System};
 
 pub fn register(bus: &CommandBus) {
     let sys = Arc::new(Mutex::new(None::<System>));
-    bus.register_fn(CommandSpec::new("sq.sys.stats", "Machine usage (CPU, memory, hub process)"), move |_c, _a| {
+    bus.register_fn(CommandSpec::new("sim.sys.stats", "Machine usage (CPU, memory, hub process)"), move |_c, _a| {
         let sys = sys.clone();
         async move {
             let mut guard = sys.lock();

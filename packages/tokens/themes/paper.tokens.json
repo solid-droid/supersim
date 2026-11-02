@@ -1,5 +1,5 @@
-{
-  "$description": "Superqvrn light theme. Only overrides what differs from neon.",
+﻿{
+  "$description": "SuperSim light theme. Only overrides what differs from neon.",
   "$extends": "neon",
   "$mode": "light",
   "$pair": "neon",

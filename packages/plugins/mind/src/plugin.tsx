@@ -1,7 +1,7 @@
-import { defineCommand, definePlugin, type Eid, Transform } from "@sq/sim-core";
-import { Piece, Stroke } from "@sq/sim-plugin-build";
-import { s } from "@sq/sim-schema";
-import type { UiRegistry } from "@sq/sim-ui";
+﻿import { defineCommand, definePlugin, type Eid, Transform } from "@sim/core";
+import { Piece, Stroke } from "@sim/plugin-build";
+import { s } from "@sim/schema";
+import type { UiRegistry } from "@sim/ui";
 import { Brain, MessageCircle } from "lucide-react";
 import { Mind, type MindService } from "./index.ts";
 import { defaultMind, lodEvery, type MindState, remember, respond, update } from "./mind.ts";

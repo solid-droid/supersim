@@ -1,6 +1,6 @@
-import { definePlugin } from "@sq/sim-core";
-import { DETAIL_LAYER, type RenderService } from "@sq/sim-plugin-render";
-import type { TerrainService } from "@sq/sim-plugin-terrain";
+﻿import { definePlugin } from "@sim/core";
+import { DETAIL_LAYER, type RenderService } from "@sim/plugin-render";
+import type { TerrainService } from "@sim/plugin-terrain";
 import {
   cameraPosition,
   distance,

@@ -1,4 +1,4 @@
-import type { PluginEntry } from "@sq/sim-core";
+﻿import type { PluginEntry } from "@sim/core";
 
 /** The builder camera: orbit, pan and zoom around a point on the ground (mouse, keyboard and touch). */
 export const cameraPlugin: PluginEntry = {

@@ -1,6 +1,6 @@
-import { definePlugin, Name, parseJsonc, Transform, writeJson } from "@sq/sim-core";
-import { s } from "@sq/sim-schema";
-import { createMemoryFs, createTestKernel } from "@sq/sim-testkit";
+﻿import { definePlugin, Name, parseJsonc, Transform, writeJson } from "@sim/core";
+import { s } from "@sim/schema";
+import { createMemoryFs, createTestKernel } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import { createProjectFiles, SETTINGS_FILE, SETTINGS_SCHEMA_FILE, WORLD_FILE } from "./project-files.ts";
 

@@ -1,4 +1,4 @@
-import { type Build, createKernel, type KeyValue, type Platform, type SimKernel } from "@sq/sim-core";
+﻿import { type Build, createKernel, type KeyValue, type Platform, type SimKernel } from "@sim/core";
 import { createMemoryFs } from "./memory-fs.ts";
 
 /** A headless platform: files and device storage in memory, jobs run inline. */

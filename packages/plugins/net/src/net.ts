@@ -1,5 +1,5 @@
-import type { Commands, ComponentRegistry, Uid, World } from "@sq/sim-core";
-import { type GameIdentity, joinOutcome } from "@sq/sim-plugin-publish";
+﻿import type { Commands, ComponentRegistry, Uid, World } from "@sim/core";
+import { type GameIdentity, joinOutcome } from "@sim/plugin-publish";
 import { type Message, pack, quantize, unpack } from "./protocol.ts";
 import type { Claims } from "./session.ts";
 import type { Transport } from "./transport.ts";

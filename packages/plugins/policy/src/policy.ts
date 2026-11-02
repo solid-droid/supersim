@@ -1,4 +1,4 @@
-import { type Authorize, err, ok } from "@sq/sim-core";
+﻿import { type Authorize, err, ok } from "@sim/core";
 
 /** Game modes (plan P8.2): what players may do, as presets over roles. */
 export const MODES = ["creative", "survival", "adventure"] as const;

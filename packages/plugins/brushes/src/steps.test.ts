@@ -1,4 +1,4 @@
-import { roadSteps } from "@sq/sim-brushes/road/steps.ts";
+﻿import { roadSteps } from "@sim/brushes/road/steps.ts";
 import { describe, expect, it } from "vitest";
 
 const road = (points: [number, number, number][]) => ({

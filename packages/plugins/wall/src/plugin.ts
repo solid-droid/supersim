@@ -1,7 +1,7 @@
-import { provideAccelerator } from "@sq/brush-kit";
-import { definePlugin } from "@sq/sim-core";
-import type { BuildService } from "@sq/sim-plugin-build";
-import { s } from "@sq/sim-schema";
+﻿import { provideAccelerator } from "@sim/brush-kit";
+import { definePlugin } from "@sim/core";
+import type { BuildService } from "@sim/plugin-build";
+import { s } from "@sim/schema";
 import { loadNative, type NativeStones } from "./native.ts";
 
 const WallSettings = s.struct({

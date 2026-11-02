@@ -1,4 +1,4 @@
-//! File watching with debouncing. Emits `fs.changed` events on the [`EventBus`].
+﻿//! File watching with debouncing. Emits `fs.changed` events on the [`EventBus`].
 
 use std::path::{Path, PathBuf};
 use std::time::Duration;
@@ -68,7 +68,7 @@ pub fn watch(root: &Path, events: EventBus, debounce: Duration) -> notify::Resul
 
 fn ignored(p: &Path) -> bool {
     p.components().any(|c| {
-        matches!(c.as_os_str().to_str(), Some(".sq" | ".git" | "node_modules" | "target" | "dist"))
+        matches!(c.as_os_str().to_str(), Some(".sim" | ".sq" | ".git" | "node_modules" | "target" | "dist"))
     })
 }
 

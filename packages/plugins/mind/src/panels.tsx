@@ -1,5 +1,5 @@
-﻿import { s } from "@sq/sim-schema";
-import { SchemaForm } from "@sq/sim-ui";
+﻿import { s } from "@sim/schema";
+import { SchemaForm } from "@sim/ui";
 import { useEffect, useReducer, useState } from "react";
 import type { MindService } from "./index.ts";
 import { type Response, TOPICS, type Traits } from "./mind.ts";

@@ -1,5 +1,5 @@
-{
-  "name": "@sq/sim-plugin-sky",
+﻿{
+  "name": "@sim/plugin-sky",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -12,17 +12,17 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
-    "@sq/sim-core": "workspace:*",
-    "@sq/sim-plugin-render": "workspace:*",
-    "@sq/sim-plugin-world": "workspace:*",
-    "@sq/sim-schema": "workspace:*",
-    "@sq/sim-ui": "workspace:*",
+    "@sim/core": "workspace:*",
+    "@sim/plugin-render": "workspace:*",
+    "@sim/plugin-world": "workspace:*",
+    "@sim/schema": "workspace:*",
+    "@sim/ui": "workspace:*",
     "lucide-react": "^1.61.0",
     "react": "^19.1.0",
     "three": "^0.186.1"
   },
   "devDependencies": {
-    "@sq/sim-testkit": "workspace:*",
+    "@sim/testkit": "workspace:*",
     "@types/three": "^0.186.0",
     "@types/react": "^19.1.8"
   }

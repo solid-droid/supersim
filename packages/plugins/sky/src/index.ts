@@ -1,4 +1,4 @@
-import type { PluginEntry } from "@sq/sim-core";
+﻿import type { PluginEntry } from "@sim/core";
 
 /** The "sky" service: the time of day (hours, 0..24), changeable from panels, the assistant or scripts. */
 export interface SkyService {

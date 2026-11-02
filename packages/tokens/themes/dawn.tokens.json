@@ -1,4 +1,4 @@
-{
+﻿{
   "$description": "Light companion of synth: warm paper with magenta / amber accents.",
   "$extends": "paper",
   "$mode": "light",

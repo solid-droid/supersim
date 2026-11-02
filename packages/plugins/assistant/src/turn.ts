@@ -1,4 +1,4 @@
-import type { AgentService } from "@sq/sim-plugin-mcp";
+﻿import type { AgentService } from "@sim/plugin-mcp";
 import type { ChatMessage, ChatProvider, ToolInfo } from "./index.ts";
 
 /** Most model round trips in one turn (each may call several tools). */

@@ -1,5 +1,5 @@
-﻿import type { BuildService } from "@sq/sim-plugin-build";
-import { SchemaForm } from "@sq/sim-ui";
+﻿import type { BuildService } from "@sim/plugin-build";
+import { SchemaForm } from "@sim/ui";
 import { useEffect, useReducer, useState } from "react";
 import type { Stage } from "./stage.ts";
 

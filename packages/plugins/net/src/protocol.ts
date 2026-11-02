@@ -1,4 +1,4 @@
-import { decode, encode, s } from "@sq/sim-schema";
+﻿import { decode, encode, s } from "@sim/schema";
 
 /**
  * The wire protocol (plan P7.2): every message is one schema, encoded with the schema's binary form. Messages

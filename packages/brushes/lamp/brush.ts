@@ -1,5 +1,5 @@
-/** Lamp posts every few metres along a line; their lanterns glow at night (the props plugin lights them). */
-import { along, type BrushContext, type PieceSpec, type StrokeView } from "@sq/brush-kit";
+﻿/** Lamp posts every few metres along a line; their lanterns glow at night (the props plugin lights them). */
+import { along, type BrushContext, type PieceSpec, type StrokeView } from "@sim/brush-kit";
 
 export function generate(stroke: StrokeView, ctx: BrushContext): PieceSpec[] {
   const p = stroke.params as unknown as {

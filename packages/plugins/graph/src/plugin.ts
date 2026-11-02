@@ -1,4 +1,4 @@
-import { definePlugin } from "@sq/sim-core";
+﻿import { definePlugin } from "@sim/core";
 import { CORE_NODES, compile, type NodeType } from "./graph.ts";
 import type { GraphService } from "./index.ts";
 

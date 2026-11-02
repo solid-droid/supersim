@@ -1,5 +1,5 @@
-{
-  "name": "@sq/sim-ui",
+﻿{
+  "name": "@sim/ui",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -17,7 +17,7 @@
     "react-dom": "^19"
   },
   "dependencies": {
-    "@sq/sim-schema": "workspace:*",
+    "@sim/schema": "workspace:*",
     "lucide-react": "^1.61.0"
   }
 }

@@ -1,10 +1,10 @@
-//! Superqvrn kernel core.
+//! SuperSim kernel core.
 //!
 //! * [`command`] – the Command bus: every mutation in every app is a named, schema-described command.
 //! * [`event`] – broadcast events (command results, file changes, run progress).
 //! * [`config`] – format-agnostic layered config loading (JSON, JSON5, TOML, YAML, Markdown front matter).
 //! * [`schema`] – registry of config kinds -> JSON Schema, exportable for editor autocomplete.
-//! * [`workspace`] – workspace discovery and the `superqvrn.toml` model.
+//! * [`workspace`] – workspace discovery and the `supersim.toml` model.
 //! * [`watch`] – file watcher with debouncing.
 
 pub mod command;

@@ -1,8 +1,8 @@
-import { definePlugin, type Eid } from "@sq/sim-core";
-import type { CameraService } from "@sq/sim-plugin-camera";
-import type { RenderService, ViewHost } from "@sq/sim-plugin-render";
-import { s } from "@sq/sim-schema";
-import type { UiRegistry } from "@sq/sim-ui";
+﻿import { definePlugin, type Eid } from "@sim/core";
+import type { CameraService } from "@sim/plugin-camera";
+import type { RenderService, ViewHost } from "@sim/plugin-render";
+import { s } from "@sim/schema";
+import type { UiRegistry } from "@sim/ui";
 import { Fence, Hammer } from "lucide-react";
 import { brushSettings } from "./brush-settings.tsx";
 import { BUILD_COMMANDS } from "./commands.ts";

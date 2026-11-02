@@ -1,5 +1,5 @@
-﻿import { definePlugin, type ProjectFs } from "@sq/sim-core";
-import type { UiRegistry } from "@sq/sim-ui";
+﻿import { definePlugin, type ProjectFs } from "@sim/core";
+import type { UiRegistry } from "@sim/ui";
 import { Rocket } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { type BetaEntry, createPublisher } from "./channels.ts";

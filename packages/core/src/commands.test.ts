@@ -1,4 +1,4 @@
-import { s } from "@sq/sim-schema";
+﻿import { s } from "@sim/schema";
 import { describe, expect, it } from "vitest";
 import { BATCH, createCommands, defineCommand } from "./commands.ts";
 import { err, ok } from "./result.ts";

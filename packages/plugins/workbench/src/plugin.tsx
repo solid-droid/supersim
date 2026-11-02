@@ -1,8 +1,8 @@
-﻿import { definePlugin } from "@sq/sim-core";
-import type { BrushesService } from "@sq/sim-plugin-brushes";
-import type { BuildService } from "@sq/sim-plugin-build";
-import { s } from "@sq/sim-schema";
-import type { UiRegistry } from "@sq/sim-ui";
+﻿import { definePlugin } from "@sim/core";
+import type { BrushesService } from "@sim/plugin-brushes";
+import type { BuildService } from "@sim/plugin-build";
+import { s } from "@sim/schema";
+import type { UiRegistry } from "@sim/ui";
 import { Code, Fence, FileCode, FlaskConical, Palette, SlidersHorizontal, ToggleRight } from "lucide-react";
 import { Bench, type BenchPart, TestBench } from "./bench.tsx";
 import { BrushCode } from "./editor.tsx";

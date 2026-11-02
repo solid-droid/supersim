@@ -1,4 +1,4 @@
-import type { PluginEntry } from "@sq/sim-core";
+﻿import type { PluginEntry } from "@sim/core";
 
 /** The cozy look (P4.1): a post-processing stack over the rendered scene, scaled by quality tier. */
 export const lookPlugin: PluginEntry = {

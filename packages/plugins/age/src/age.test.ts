@@ -1,7 +1,7 @@
-import { brushesPlugin } from "@sq/sim-plugin-brushes";
-import { buildPlugin, Piece } from "@sq/sim-plugin-build";
-import { Shape } from "@sq/sim-plugin-render";
-import { createTestKernel } from "@sq/sim-testkit";
+﻿import { brushesPlugin } from "@sim/plugin-brushes";
+import { buildPlugin, Piece } from "@sim/plugin-build";
+import { Shape } from "@sim/plugin-render";
+import { createTestKernel } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import { agePlugin } from "./index.ts";
 import { aged } from "./rules.ts";

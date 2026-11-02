@@ -1,7 +1,7 @@
-import { definePlugin } from "@sq/sim-core";
-import type { AgentService } from "@sq/sim-plugin-mcp";
-import { s } from "@sq/sim-schema";
-import { createTestKernel } from "@sq/sim-testkit";
+﻿import { definePlugin } from "@sim/core";
+import type { AgentService } from "@sim/plugin-mcp";
+import { s } from "@sim/schema";
+import { createTestKernel } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import type { ChatProvider, ToolCall } from "./index.ts";
 import { parseJsonReply } from "./providers.ts";

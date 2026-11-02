@@ -1,4 +1,4 @@
-import type { PluginEntry } from "@sq/sim-core";
+﻿import type { PluginEntry } from "@sim/core";
 import type { SynthRecipe } from "./synth/types.ts";
 
 export type { SynthLayer, SynthRecipe } from "./synth/types.ts";

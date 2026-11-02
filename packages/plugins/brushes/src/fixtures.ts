@@ -1,5 +1,5 @@
-import { BUILT_IN_BRUSHES } from "@sq/sim-brushes";
-import type { Family } from "@sq/sim-plugin-build";
+﻿import { BUILT_IN_BRUSHES } from "@sim/brushes";
+import type { Family } from "@sim/plugin-build";
 import { familyFrom } from "./family.ts";
 
 /** A built-in brush as the engine loads it (tests and tools). */

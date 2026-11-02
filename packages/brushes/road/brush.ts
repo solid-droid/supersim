@@ -1,8 +1,8 @@
-/**
+﻿/**
  * A mud road: painted into the ground (level across its width, worn a little into it) with stone steps where it
  * climbs steep ground, and stepping stones where it runs through a pond (road × water).
  */
-import { type BrushContext, type GroundOp, num, type PieceSpec, type StrokeView } from "@sq/brush-kit";
+import { type BrushContext, type GroundOp, num, type PieceSpec, type StrokeView } from "@sim/brush-kit";
 import { roadSteps, steppingStones } from "./steps.ts";
 
 /** How much a road sinks into the ground at its middle (m): reads as a worn track. */

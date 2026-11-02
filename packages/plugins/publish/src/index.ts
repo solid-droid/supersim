@@ -1,4 +1,4 @@
-import type { PluginEntry } from "@sq/sim-core";
+﻿import type { PluginEntry } from "@sim/core";
 
 /**
  * Publishing and game identity (P7.10, P7.10b): packages with hashes, signed beta/live meta-mains, game god

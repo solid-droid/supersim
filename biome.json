@@ -1,4 +1,4 @@
-{
+﻿{
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
@@ -47,8 +47,8 @@
                   "three": "The kernel runs without a renderer (engineering.md §2).",
                   "react": "The kernel runs without React (engineering.md §2).",
                   "react-dom": "The kernel runs without React (engineering.md §2).",
-                  "@sq/sim-ui": "Dependencies point downward only (engineering.md §2).",
-                  "@sq/sim-engine": "Legacy is never imported (engineering.md §2)."
+                  "@sim/ui": "Dependencies point downward only (engineering.md §2).",
+                  "@sim/sim-engine": "Legacy is never imported (engineering.md §2)."
                 }
               }
             }
@@ -69,7 +69,7 @@
             "noRestrictedImports": {
               "level": "error",
               "options": {
-                "paths": { "@sq/sim-engine": "Legacy is never imported (engineering.md §2)." }
+                "paths": { "@sim/sim-engine": "Legacy is never imported (engineering.md §2)." }
               }
             }
           }

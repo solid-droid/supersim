@@ -1,4 +1,4 @@
-import type { GroundOp, GroundSample } from "@sq/sim-plugin-build";
+﻿import type { GroundOp, GroundSample } from "@sim/plugin-build";
 /**
  * Terrain cells (plan §3.1.2): the ground is a grid of square cells, each a heightfield regenerated from the
  * brush strokes that touch it (sculpt raise/lower/smooth/flatten, roads). Nothing but the strokes is saved.

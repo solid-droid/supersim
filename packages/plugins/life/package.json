@@ -1,5 +1,5 @@
-{
-  "name": "@sq/sim-plugin-life",
+﻿{
+  "name": "@sim/plugin-life",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -12,14 +12,14 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
-    "@sq/sim-core": "workspace:*",
-    "@sq/sim-plugin-build": "workspace:*",
-    "@sq/sim-plugin-graph": "workspace:*",
-    "@sq/sim-plugin-render": "workspace:*",
-    "@sq/sim-schema": "workspace:*",
+    "@sim/core": "workspace:*",
+    "@sim/plugin-build": "workspace:*",
+    "@sim/plugin-graph": "workspace:*",
+    "@sim/plugin-render": "workspace:*",
+    "@sim/schema": "workspace:*",
     "lucide-react": "^1.61.0"
   },
   "devDependencies": {
-    "@sq/sim-testkit": "workspace:*"
+    "@sim/testkit": "workspace:*"
   }
 }

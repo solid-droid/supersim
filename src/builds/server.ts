@@ -1,4 +1,4 @@
-/**
+﻿/**
  * The headless server build (P0.16): the kernel ticking a world with no renderer, under Bun or Node.
  *   bun src/builds/server.ts [--project <project-path>] [--hz 30] [--ticks N] [--port 7780]
  *     [--hub http://127.0.0.1:7700]
@@ -11,10 +11,10 @@
  * may join (P7.10b): an older release is asked to update, a fork or another game is refused.
  * With --ticks it runs that many steps, prints a summary and exits (used by the bundle check and CI).
  */
-import { createKernel } from "@sq/sim-core";
-import { createServer, createSocketTransport, type ServerOptions, verifyToken } from "@sq/sim-plugin-net";
-import type { PolicyService } from "@sq/sim-plugin-policy";
-import { type GameIdentity, identityOf, type MetaMain, verifyMeta } from "@sq/sim-plugin-publish";
+import { createKernel } from "@sim/core";
+import { createServer, createSocketTransport, type ServerOptions, verifyToken } from "@sim/plugin-net";
+import type { PolicyService } from "@sim/plugin-policy";
+import { type GameIdentity, identityOf, type MetaMain, verifyMeta } from "@sim/plugin-publish";
 import { createHeadlessPlatform } from "../platform/headless.ts";
 import { SERVER_PLUGINS } from "./server-plugins.ts";
 

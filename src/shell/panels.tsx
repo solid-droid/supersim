@@ -1,6 +1,6 @@
-﻿import { readSection } from "@sq/sim-core";
-import type { Tier } from "@sq/sim-schema";
-import { humanize, SchemaForm } from "@sq/sim-ui";
+﻿import { readSection } from "@sim/core";
+import type { Tier } from "@sim/schema";
+import { humanize, SchemaForm } from "@sim/ui";
 import { useEffect, useReducer, useState } from "react";
 import type { Running } from "../boot.ts";
 

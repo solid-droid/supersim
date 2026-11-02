@@ -1,4 +1,4 @@
-/** What a new brush starts from: a working generator to change (see docs/supersim/brushes.md). */
+﻿/** What a new brush starts from: a working generator to change (see docs/supersim/brushes.md). */
 
 export const newBrushData = (label: string) => `{
   "label": ${JSON.stringify(label)},
@@ -15,7 +15,7 @@ export const newBrushData = (label: string) => `{
 
 export const NEW_BRUSH_CODE = `// A brush made in code. generate runs for every stroke drawn with it (and again on every edit).
 // stroke.points: [x, y, z][] in metres; stroke.params: the tunables in brush.jsonc; ctx.heightAt(x, z): the ground.
-import { along, type BrushContext, type PieceSpec, type StrokeView } from "@sq/brush-kit";
+import { along, type BrushContext, type PieceSpec, type StrokeView } from "@sim/brush-kit";
 
 export function generate(stroke: StrokeView, ctx: BrushContext): PieceSpec[] {
   const spacing = Number(stroke.params.spacing);

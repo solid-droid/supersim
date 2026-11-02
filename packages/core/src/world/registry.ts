@@ -1,4 +1,4 @@
-import type { Fields } from "@sq/sim-schema";
+﻿import type { Fields } from "@sim/schema";
 import type { ComponentDef } from "./component.ts";
 
 /** Every component type the running game knows, by name: what saving and loading worlds can read and write. */

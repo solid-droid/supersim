@@ -1,8 +1,8 @@
-import { StrictMode } from "react";
+﻿import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app.tsx";
 import { boot } from "./boot.ts";
-import "@sq/sim-ui/ui.css";
+import "@sim/ui/ui.css";
 import "./app.css";
 
 const canvas = document.getElementById("view");

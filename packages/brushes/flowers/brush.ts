@@ -1,5 +1,5 @@
-/** A painted bed of flowers along a stroke: stems and heads in three colours, swaying in the wind. */
-import { along, type BrushContext, type PieceSpec, rand, type StrokeView } from "@sq/brush-kit";
+﻿/** A painted bed of flowers along a stroke: stems and heads in three colours, swaying in the wind. */
+import { along, type BrushContext, type PieceSpec, rand, type StrokeView } from "@sim/brush-kit";
 
 /** Most flowers one stroke makes (keeps a long scribble cheap). */
 const MAX_FLOWERS = 600;

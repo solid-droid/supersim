@@ -1,4 +1,4 @@
-import type { PluginEntry } from "@sq/sim-core";
+﻿import type { PluginEntry } from "@sim/core";
 
 /** Lights for lamps (P4.5): on screens, a pool of real lights follows the lamp brushes' lanterns at night. */
 export const propsPlugin: PluginEntry = {

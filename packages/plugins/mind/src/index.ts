@@ -1,5 +1,5 @@
-import { defineComponent, type PluginEntry } from "@sq/sim-core";
-import { s } from "@sq/sim-schema";
+﻿import { defineComponent, type PluginEntry } from "@sim/core";
+import { s } from "@sim/schema";
 import type { MindState } from "./mind.ts";
 
 export type { Memory, MindState, Needs, Response, Traits } from "./mind.ts";

@@ -1,4 +1,4 @@
-import { s } from "@sq/sim-schema";
+﻿import { s } from "@sim/schema";
 import { describe, expect, it } from "vitest";
 import { addDefaults, createConfig, readSection } from "./config.ts";
 

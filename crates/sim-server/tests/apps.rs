@@ -61,7 +61,7 @@ async fn tool_names(base: &str) -> Vec<String> {
 async fn app_commands_appear_in_mcp_and_forward_calls() {
     let (base, _d) = start().await;
     assert!(!tool_names(&base).await.contains(&"t__echo".to_string()));
-    let (mut ws, reg) = connect(&base, "a", &["t.echo", "t.set", "sq.evil", "sq.commands"]).await;
+    let (mut ws, reg) = connect(&base, "a", &["t.echo", "t.set", "sq.evil", "sim.commands"]).await;
     assert_eq!(reg["commands"], json!(["t.echo", "t.set"]));
     assert_eq!(reg["rejected"].as_array().unwrap().len(), 2, "reserved + built-in ids are rejected");
 

@@ -1,5 +1,5 @@
-﻿import { definePlugin } from "@sq/sim-core";
-import type { UiRegistry } from "@sq/sim-ui";
+﻿import { definePlugin } from "@sim/core";
+import type { UiRegistry } from "@sim/ui";
 import { Users } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import {

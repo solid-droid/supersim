@@ -1,4 +1,4 @@
-import type { RenderService } from "@sq/sim-plugin-render";
+﻿import type { RenderService } from "@sim/plugin-render";
 import * as THREE from "three/webgpu";
 import { APRON, CELL_SAMPLES, CELL_SIZE, GRID } from "./heightfield.ts";
 import type { Terrain } from "./terrain.ts";

@@ -1,4 +1,4 @@
-import type { PluginEntry } from "@sq/sim-core";
+﻿import type { PluginEntry } from "@sim/core";
 
 /** Ground, sky, fog and light: the blank world to build on. */
 export const worldPlugin: PluginEntry = {

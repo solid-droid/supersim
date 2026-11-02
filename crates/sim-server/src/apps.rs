@@ -223,7 +223,7 @@ impl AppRegistry {
 /// `sq.apps` â€“ list connected app providers.
 pub fn register(bus: &CommandBus, reg: AppRegistry) {
     bus.register_fn(
-        CommandSpec::new("sq.apps", "Connected apps").describe("Apps connected to the hub that provide commands (e.g. SuperSim's sim.* tools), most recently focused first."),
+        CommandSpec::new("sim.apps", "Connected apps").describe("Apps connected to the hub that provide commands (e.g. SuperSim's sim.* tools), most recently focused first."),
         move |_c, _a| {
             let reg = reg.clone();
             async move { Ok(reg.list()) }

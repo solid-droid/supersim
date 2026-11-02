@@ -1,5 +1,5 @@
-import { definePlugin } from "@sq/sim-core";
-import { type BuildService, Stroke } from "@sq/sim-plugin-build";
+﻿import { definePlugin } from "@sim/core";
+import { type BuildService, Stroke } from "@sim/plugin-build";
 import type { ZonesService } from "./index.ts";
 import { denial, inside, type Visitor, type ZoneRules } from "./zones.ts";
 

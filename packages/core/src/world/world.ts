@@ -1,4 +1,4 @@
-import type { Fields, StructValue } from "@sq/sim-schema";
+﻿import type { Fields, StructValue } from "@sim/schema";
 import {
   addComponent,
   addEntity,

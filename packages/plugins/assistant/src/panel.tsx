@@ -1,4 +1,4 @@
-﻿import type { AgentService } from "@sq/sim-plugin-mcp";
+﻿import type { AgentService } from "@sim/plugin-mcp";
 import { useState } from "react";
 import type { ChatMessage, ChatProvider } from "./index.ts";
 import { type ContextProvider, runTurn } from "./turn.ts";

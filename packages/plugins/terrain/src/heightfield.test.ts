@@ -1,4 +1,4 @@
-import { builtInFamily } from "@sq/sim-plugin-brushes";
+﻿import { builtInFamily } from "@sim/plugin-brushes";
 import { describe, expect, it } from "vitest";
 import { type Brush, CELL_SIZE, generateCell, sampleCell } from "./heightfield.ts";
 

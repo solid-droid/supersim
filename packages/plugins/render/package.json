@@ -1,5 +1,5 @@
-{
-  "name": "@sq/sim-plugin-render",
+﻿{
+  "name": "@sim/plugin-render",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -12,8 +12,8 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
-    "@sq/sim-core": "workspace:*",
-    "@sq/sim-schema": "workspace:*",
+    "@sim/core": "workspace:*",
+    "@sim/schema": "workspace:*",
     "three": "^0.186.1"
   },
   "devDependencies": {

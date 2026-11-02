@@ -1,11 +1,11 @@
-/**
+﻿/**
  * A brush's files → a build family. brush.jsonc gives the data (its tunables become a schema), brush.ts the
  * algorithm. Generators get complete params: the tunables' defaults under the stroke's own (preset and edits).
  */
-import type { BrushData, BrushModule, TunableData } from "@sq/brush-kit";
-import { err, ok, parseJsonc, type Result } from "@sq/sim-core";
-import type { Family, Filler, GroundOp } from "@sq/sim-plugin-build";
-import { type Fields, type Schema, s } from "@sq/sim-schema";
+import type { BrushData, BrushModule, TunableData } from "@sim/brush-kit";
+import { err, ok, parseJsonc, type Result } from "@sim/core";
+import type { Family, Filler, GroundOp } from "@sim/plugin-build";
+import { type Fields, type Schema, s } from "@sim/schema";
 import { iconOf } from "./icons.ts";
 
 const SHAPES = ["polyline", "area", "point"] as const;

@@ -1,5 +1,5 @@
-import { type CommandDef, defineCommand, type Eid, type World } from "@sq/sim-core";
-import { type Infer, s } from "@sq/sim-schema";
+﻿import { type CommandDef, defineCommand, type Eid, type World } from "@sim/core";
+import { type Infer, s } from "@sim/schema";
 import { STROKE_SHAPES, Stroke } from "./index.ts";
 
 /** Everything needed to recreate a stroke exactly (undo of a removal, duplicates, the assistant). */

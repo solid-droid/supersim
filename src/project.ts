@@ -1,5 +1,5 @@
-import { SqClient } from "@sq/client";
-import type { ProjectFs, ProjectService } from "@sq/sim-core";
+﻿import { SimClient } from "@sim/client";
+import type { ProjectFs, ProjectService } from "@sim/core";
 import { CLIENT_BUILD } from "./builds/client.ts";
 import { loadEmbeddedGame } from "./embedded.ts";
 import { createHubFs, hubIsUp } from "./platform/hub.ts";
@@ -19,7 +19,7 @@ export async function connectProject(): Promise<{
   fs: ProjectFs | undefined;
   service: ProjectService;
   /** The hub client, when a hub answered. */
-  hub: SqClient | undefined;
+  hub: SimClient | undefined;
 }> {
   // An exported player build carries its game (P7.11): play that, read-only, and update it from the hub later.
   if (CLIENT_BUILD === "player") {
@@ -42,7 +42,7 @@ export async function connectProject(): Promise<{
     }
   }
   const name = projectSlug(new URLSearchParams(window.location.search).get("project") ?? "default");
-  const client = new SqClient();
+  const client = new SimClient();
   const onHub = await hubIsUp(client);
   const fsFor = (project: string) =>
     onHub ? createHubFs(client, `${PROJECTS_ROOT}/${projectSlug(project)}`) : undefined;
@@ -53,7 +53,7 @@ export async function connectProject(): Promise<{
     async listProjects() {
       if (!onHub) return [];
       try {
-        const listed = await client.call<{ entries: { path: string; dir: boolean }[] }>("sq.fs.list", {
+        const listed = await client.call<{ entries: { path: string; dir: boolean }[] }>("sim.fs.list", {
           path: PROJECTS_ROOT,
         });
         return listed.entries.filter((entry) => entry.dir).map((entry) => entry.path.split("/").at(-1) ?? "");

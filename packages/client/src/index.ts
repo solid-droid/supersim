@@ -26,7 +26,7 @@ export type JsonSchema = {
   [k: string]: unknown;
 };
 
-export interface SqEvent<T = any> {
+export interface SimEvent<T = any> {
   id: string;
   ts: string;
   topic: string;
@@ -43,26 +43,32 @@ export interface Health {
   commands: number;
 }
 
-export class SqError extends Error {
+export class SimError extends Error {
   constructor(message: string, public status: number, public command: string) {
     super(message);
   }
 }
 
-type Listener = (e: SqEvent) => void;
+type Listener = (e: SimEvent) => void;
+
+export type SqEvent<T = any> = SimEvent<T>;
+export const SqError = SimError;
+export type SqError = SimError;
+export const SqClient = SimClient;
+export type SqClient = SimClient;
 
 /** Default hub URL: `?hub=` query param, then localStorage, then same-origin when served by the hub, else :7700. */
 export function defaultHubUrl(): string {
   if (typeof window === "undefined") return "http://127.0.0.1:7700";
   const q = new URLSearchParams(window.location.search).get("hub");
   if (q) return q.replace(/\/$/, "");
-  const saved = window.localStorage?.getItem("sq.hub");
+  const saved = window.localStorage?.getItem("sim.hub") ?? window.localStorage?.getItem("sq.hub");
   if (saved) return saved;
   if (window.location.pathname.startsWith("/apps/")) return window.location.origin;
   return "http://127.0.0.1:7700";
 }
 
-export class SqClient {
+export class SimClient {
   private listeners = new Set<{ patterns: string[]; fn: Listener }>();
   private ws: WebSocket | null = null;
   private wsRetry = 0;
@@ -74,13 +80,13 @@ export class SqClient {
 
   setBaseUrl(url: string) {
     this.baseUrl = url.replace(/\/$/, "");
-    if (typeof window !== "undefined") window.localStorage?.setItem("sq.hub", this.baseUrl);
+    if (typeof window !== "undefined") window.localStorage?.setItem("sim.hub", this.baseUrl);
     this.ws?.close();
   }
 
   async health(): Promise<Health> {
     const r = await this.fetchImpl(`${this.baseUrl}/api/health`);
-    if (!r.ok) throw new SqError(`health ${r.status}`, r.status, "health");
+    if (!r.ok) throw new SimError(`health ${r.status}`, r.status, "health");
     return r.json();
   }
 
@@ -97,7 +103,7 @@ export class SqClient {
       body: JSON.stringify(args),
     });
     const body = await r.json().catch(() => ({ error: `HTTP ${r.status}` }));
-    if (!r.ok) throw new SqError(body.error ?? `HTTP ${r.status}`, r.status, id);
+    if (!r.ok) throw new SimError(body.error ?? `HTTP ${r.status}`, r.status, id);
     return body.result as T;
   }
 
@@ -142,7 +148,7 @@ export class SqClient {
     };
     ws.onmessage = (m) => {
       try {
-        const e = JSON.parse(typeof m.data === "string" ? m.data : "") as SqEvent;
+        const e = JSON.parse(typeof m.data === "string" ? m.data : "") as SimEvent;
         for (const l of this.listeners) if (l.patterns.some((p) => topicMatches(p, e.topic))) l.fn(e);
       } catch {
         /* ignore malformed */
@@ -172,4 +178,5 @@ export function topicMatches(pattern: string, topic: string): boolean {
 }
 
 /** Shared default client. */
-export const sq = new SqClient();
+export const sim = new SimClient();
+export const sq = sim;

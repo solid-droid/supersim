@@ -1,4 +1,4 @@
-import type { PluginEntry } from "@sq/sim-core";
+﻿import type { PluginEntry } from "@sim/core";
 
 /** Water surfaces for ponds drawn with the terrain's pond tool (P4.6). */
 export const waterPlugin: PluginEntry = {

@@ -1,11 +1,11 @@
-/**
+﻿/**
  * The beta → review → live pipeline (architecture §16.3), kept as files under `publish/` in the project:
  *   publish/beta/<id>@<version>.json   packages waiting for review (with their state and notes)
  *   publish/live.meta.json             the signed live meta-main
  *   publish/releases/<version>.json    every signed release (rollback goes to the parent)
  * Only a game god approves; approving signs a new live meta-main with the game's key.
  */
-import { err, ok, type ProjectFs, type Result } from "@sq/sim-core";
+import { err, ok, type ProjectFs, type Result } from "@sim/core";
 import { type MetaAsset, type MetaMain, metaHash, signMeta, verifyMeta } from "./meta.ts";
 import { assetOf, checkPackage, type Package } from "./pkg.ts";
 

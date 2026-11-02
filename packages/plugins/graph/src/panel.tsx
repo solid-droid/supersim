@@ -1,6 +1,6 @@
-import type { PluginContext } from "@sq/sim-core";
-import type { BuildService } from "@sq/sim-plugin-build";
-import type { UiRegistry } from "@sq/sim-ui";
+﻿import type { PluginContext } from "@sim/core";
+import type { BuildService } from "@sim/plugin-build";
+import type { UiRegistry } from "@sim/ui";
 import { Workflow } from "lucide-react";
 import { Behaviours } from "./behaviours.tsx";
 import type { GraphService } from "./index.ts";

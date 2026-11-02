@@ -1,4 +1,4 @@
-﻿import type { Commands, World } from "@sq/sim-core";
+﻿import type { Commands, World } from "@sim/core";
 import { useEffect, useReducer } from "react";
 import { type BuildService, Stroke } from "./index.ts";
 

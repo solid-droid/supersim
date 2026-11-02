@@ -1,6 +1,6 @@
-import { definePlugin } from "@sq/sim-core";
-import type { BuildService } from "@sq/sim-plugin-build";
-import type { RenderService } from "@sq/sim-plugin-render";
+﻿import { definePlugin } from "@sim/core";
+import type { BuildService } from "@sim/plugin-build";
+import type { RenderService } from "@sim/plugin-render";
 import type { TerrainService } from "./index.ts";
 import { createTerrainMeshes } from "./meshes.ts";
 import { createTerrain } from "./terrain.ts";

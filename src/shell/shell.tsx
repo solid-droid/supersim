@@ -1,4 +1,4 @@
-﻿import type { PlayerService } from "@sq/sim-plugin-player";
+﻿import type { PlayerService } from "@sim/plugin-player";
 import {
   EVERY_WORKSPACE,
   FloatButton,
@@ -8,7 +8,7 @@ import {
   Panel,
   type ToolDef,
   WORLD,
-} from "@sq/sim-ui";
+} from "@sim/ui";
 import {
   CircleDot,
   Ellipsis,

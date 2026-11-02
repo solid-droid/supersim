@@ -1,7 +1,7 @@
-﻿import { defineCommand, definePlugin, Name, Transform } from "@sq/sim-core";
-import { Shape } from "@sq/sim-plugin-render";
-import { s } from "@sq/sim-schema";
-import type { UiRegistry } from "@sq/sim-ui";
+﻿import { defineCommand, definePlugin, Name, Transform } from "@sim/core";
+import { Shape } from "@sim/plugin-render";
+import { s } from "@sim/schema";
+import type { UiRegistry } from "@sim/ui";
 import { Orbit } from "lucide-react";
 import { useReducer } from "react";
 import { FIELD_KINDS, type FieldShape, portalAt, pushAt, timeScaleAt } from "./fields.ts";

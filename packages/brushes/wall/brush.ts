@@ -1,4 +1,4 @@
-/**
+﻿/**
  * A dry stone wall: courses of staggered stones following the ground, interlocking at corners, a flat cap, ivy,
  * and an opening with a lintel where a road crosses (road × wall). WebAssembly lays the same stones faster when
  * the engine has it ("wall.stones").
@@ -10,7 +10,7 @@ import {
   inGap,
   type PieceSpec,
   type StrokeView,
-} from "@sq/brush-kit";
+} from "@sim/brush-kit";
 
 /** The 12 values per stone the native generator writes (see crates/supersim/sim-native/src/wall.rs). */
 export const STONE_VALUES = 12;

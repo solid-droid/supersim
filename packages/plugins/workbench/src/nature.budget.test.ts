@@ -1,6 +1,6 @@
-import { brushesPlugin } from "@sq/sim-plugin-brushes";
-import { type BuildService, buildPlugin, type StrokeView } from "@sq/sim-plugin-build";
-import { createTestKernel } from "@sq/sim-testkit";
+﻿import { brushesPlugin } from "@sim/plugin-brushes";
+import { type BuildService, buildPlugin, type StrokeView } from "@sim/plugin-build";
+import { createTestKernel } from "@sim/testkit";
 import { describe, expect, it } from "vitest";
 import { trianglesOfPiece } from "./stage.ts";
 

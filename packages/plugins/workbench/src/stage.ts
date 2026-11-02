@@ -1,5 +1,5 @@
-import type { BuildService, PieceSpec, StrokeView } from "@sq/sim-plugin-build";
-import { SMALL, trianglesOf } from "@sq/sim-plugin-render/shapes";
+﻿import type { BuildService, PieceSpec, StrokeView } from "@sim/plugin-build";
+import { SMALL, trianglesOf } from "@sim/plugin-render/shapes";
 
 type Point = [number, number, number];
 

@@ -1,4 +1,4 @@
-import type { Compiled, Graph, GraphService, NodeType } from "@sq/sim-plugin-graph";
+﻿import type { Compiled, Graph, GraphService, NodeType } from "@sim/plugin-graph";
 import type { Agent } from "./agents.ts";
 
 /** What a behaviour graph sees and decides, for one agent at a time (one object reused: no allocation). */

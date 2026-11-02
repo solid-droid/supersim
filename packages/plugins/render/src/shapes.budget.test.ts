@@ -1,4 +1,4 @@
-import { createWorld, Transform } from "@sq/sim-core";
+﻿import { createWorld, Transform } from "@sim/core";
 import * as THREE from "three/webgpu";
 import { describe, expect, it } from "vitest";
 import { Shape } from "./index.ts";

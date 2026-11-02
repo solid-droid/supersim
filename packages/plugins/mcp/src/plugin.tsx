@@ -1,6 +1,6 @@
-import { definePlugin, type Eid } from "@sq/sim-core";
-import { s } from "@sq/sim-schema";
-import type { UiRegistry } from "@sq/sim-ui";
+﻿import { definePlugin, type Eid } from "@sim/core";
+import { s } from "@sim/schema";
+import type { UiRegistry } from "@sim/ui";
 import { Bot } from "lucide-react";
 import { createAgent } from "./agent.ts";
 import { type AgentBridge, type BridgeSpec, HUB_PREFIX, PERMISSIONS } from "./index.ts";

@@ -1,5 +1,5 @@
-/// <reference types="node" />
-import { type JobDef, serveJobs, type WorkerLike } from "@sq/sim-core";
+﻿/// <reference types="node" />
+import { type JobDef, serveJobs, type WorkerLike } from "@sim/core";
 
 /**
  * A worker stand-in for tests: a MessageChannel whose far end answers with `serveJobs`, so the real message

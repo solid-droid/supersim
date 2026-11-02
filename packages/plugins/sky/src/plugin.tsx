@@ -1,8 +1,8 @@
-﻿import { definePlugin } from "@sq/sim-core";
-import type { RenderService } from "@sq/sim-plugin-render";
-import type { WorldLighting } from "@sq/sim-plugin-world";
-import { s } from "@sq/sim-schema";
-import { SchemaForm, type UiRegistry } from "@sq/sim-ui";
+﻿import { definePlugin } from "@sim/core";
+import type { RenderService } from "@sim/plugin-render";
+import type { WorldLighting } from "@sim/plugin-world";
+import { s } from "@sim/schema";
+import { SchemaForm, type UiRegistry } from "@sim/ui";
 import { Sun } from "lucide-react";
 import { useEffect, useReducer } from "react";
 import { mix, normalize, positionLocal, smoothstep, uniform } from "three/tsl";

@@ -1,4 +1,4 @@
-import type { PluginEntry } from "@sq/sim-core";
+﻿import type { PluginEntry } from "@sim/core";
 
 export { authorizer, capsOf, grants, MODES, type Mode, type PolicyState, roleOf } from "./policy.ts";
 

@@ -1,8 +1,8 @@
-import { definePlugin, type PluginEntry, type ProjectService } from "@sq/sim-core";
-import type { HubCall } from "@sq/sim-plugin-assistant";
-import type { AgentBridge } from "@sq/sim-plugin-mcp";
-import type { ViewHost } from "@sq/sim-plugin-render";
-import { createUiRegistry, type UiRegistry } from "@sq/sim-ui";
+﻿import { definePlugin, type PluginEntry, type ProjectService } from "@sim/core";
+import type { HubCall } from "@sim/plugin-assistant";
+import type { AgentBridge } from "@sim/plugin-mcp";
+import type { ViewHost } from "@sim/plugin-render";
+import { createUiRegistry, type UiRegistry } from "@sim/ui";
 
 export interface Host {
   readonly entry: PluginEntry;

@@ -1,6 +1,6 @@
-import { defineCommand, definePlugin, type Eid, Transform } from "@sq/sim-core";
-import { type RenderService, Shape } from "@sq/sim-plugin-render";
-import { s } from "@sq/sim-schema";
+﻿import { defineCommand, definePlugin, type Eid, Transform } from "@sim/core";
+import { type RenderService, Shape } from "@sim/plugin-render";
+import { s } from "@sim/schema";
 import * as THREE from "three/webgpu";
 import { createProjectiles, hit, swing, type Target } from "./combat.ts";
 import { Health } from "./index.ts";

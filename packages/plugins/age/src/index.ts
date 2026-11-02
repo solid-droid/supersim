@@ -1,5 +1,5 @@
-import { defineComponent, type PluginEntry } from "@sq/sim-core";
-import { s } from "@sq/sim-schema";
+﻿import { defineComponent, type PluginEntry } from "@sim/core";
+import { s } from "@sim/schema";
 
 export { aged, STAGE_YEARS } from "./rules.ts";
 

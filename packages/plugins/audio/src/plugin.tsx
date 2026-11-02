@@ -1,8 +1,8 @@
-import { definePlugin } from "@sq/sim-core";
-import { PiecesBuilt } from "@sq/sim-plugin-build";
-import type { RenderService } from "@sq/sim-plugin-render";
-import { s } from "@sq/sim-schema";
-import type { UiRegistry } from "@sq/sim-ui";
+﻿import { definePlugin } from "@sim/core";
+import { PiecesBuilt } from "@sim/plugin-build";
+import type { RenderService } from "@sim/plugin-render";
+import { s } from "@sim/schema";
+import type { UiRegistry } from "@sim/ui";
 import { AudioLines } from "lucide-react";
 import { createAudioEngine } from "./engine.ts";
 import type { AudioService } from "./index.ts";

@@ -18,7 +18,7 @@ async fn health_and_commands() {
     assert!(h["modules"].as_array().unwrap().iter().any(|m| m == "core"));
     let cmds: Value = c.get(format!("{base}/api/commands")).send().await.unwrap().json().await.unwrap();
     let ids: Vec<&str> = cmds.as_array().unwrap().iter().map(|c| c["id"].as_str().unwrap()).collect();
-    assert!(ids.contains(&"sq.commands") && ids.contains(&"sq.workspace"));
+    assert!(ids.contains(&"sim.commands") && ids.contains(&"sim.workspace"));
 }
 
 #[tokio::test]
@@ -45,11 +45,11 @@ async fn mcp_tools() {
     let (base, _d) = start().await;
     let c = reqwest::Client::new();
     let init: Value = c.post(format!("{base}/mcp")).json(&json!({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})).send().await.unwrap().json().await.unwrap();
-    assert_eq!(init["result"]["serverInfo"]["name"], "superqvrn");
+    assert_eq!(init["result"]["serverInfo"]["name"], "supersim");
     let list: Value = c.post(format!("{base}/mcp")).json(&json!({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})).send().await.unwrap().json().await.unwrap();
     let tools = list["result"]["tools"].as_array().unwrap();
-    assert!(tools.iter().any(|t| t["name"] == "sq__commands"));
-    let call: Value = c.post(format!("{base}/mcp")).json(&json!({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "sq__workspace", "arguments": {}}})).send().await.unwrap().json().await.unwrap();
+    assert!(tools.iter().any(|t| t["name"] == "sim__commands"));
+    let call: Value = c.post(format!("{base}/mcp")).json(&json!({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "sim__workspace", "arguments": {}}})).send().await.unwrap().json().await.unwrap();
     assert!(call["result"]["structuredContent"]["result"]["root"].is_string());
     let unknown: Value = c.post(format!("{base}/mcp")).json(&json!({"jsonrpc": "2.0", "id": 4, "method": "bogus"})).send().await.unwrap().json().await.unwrap();
     assert_eq!(unknown["error"]["code"], -32601);
