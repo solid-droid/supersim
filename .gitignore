@@ -19,6 +19,18 @@ src-tauri/target/
 src-tauri/gen/schemas/
 **/*.rs.bk
 
+# Android / Mobile (Tauri 2)
+**/gen/android/.gradle/
+**/gen/android/.kotlin/
+**/gen/android/.tauri/
+**/gen/android/build/
+**/gen/android/app/build/
+**/gen/android/buildSrc/build/
+**/gen/android/local.properties
+**/gen/android/tauri.settings.gradle
+**/gen/android/*.keystore
+**/gen/android/*.jks
+
 # SuperSim Data & Cache
 .sim/
 *.simtmp

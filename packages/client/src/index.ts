@@ -51,11 +51,6 @@ export class SimError extends Error {
 
 type Listener = (e: SimEvent) => void;
 
-export type SqEvent<T = any> = SimEvent<T>;
-export const SqError = SimError;
-export type SqError = SimError;
-export const SqClient = SimClient;
-export type SqClient = SimClient;
 
 /** Default hub URL: `?hub=` query param, then localStorage, then same-origin when served by the hub, else :7700. */
 export function defaultHubUrl(): string {
@@ -180,3 +175,7 @@ export function topicMatches(pattern: string, topic: string): boolean {
 /** Shared default client. */
 export const sim = new SimClient();
 export const sq = sim;
+
+// Backward-compatibility aliases
+export { SimClient as SqClient, SimError as SqError };
+export type { SimEvent as SqEvent };
