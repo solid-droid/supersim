@@ -1,0 +1,25 @@
+﻿[package]
+name = "sim-server"
+description = "sim-server: the local central hub — command API, WebSocket events, MCP endpoint, module host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+tokio.workspace = true
+futures.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+axum.workspace = true
+tower-http.workspace = true
+sim-core.workspace = true
+parking_lot.workspace = true
+sysinfo.workspace = true
+sim-ai.workspace = true
+
+[dev-dependencies]
+reqwest.workspace = true
+tempfile.workspace = true
+tokio-tungstenite = "0.27"

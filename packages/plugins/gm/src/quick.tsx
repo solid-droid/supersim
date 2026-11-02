@@ -1,4 +1,4 @@
-import { type Commands, type Eid, Transform, type World } from "@sq/sim-core";
+﻿import { type Commands, type Eid, Transform, type World } from "@sq/sim-core";
 import { Shape } from "@sq/sim-plugin-render";
 import { Minus, Plus } from "lucide-react";
 import { useEffect, useReducer } from "react";
@@ -247,10 +247,10 @@ export function QuickBar({
   };
   return (
     <div className="gm-quick">
-      <div className="sq-panel__sub">{current.label}</div>
+      <div className="sim-panel__sub">{current.label}</div>
       {height && (
         <div className="gm-quick__height">
-          <span className="sq-form__label">height</span>
+          <span className="sim-form__label">height</span>
           <button
             type="button"
             aria-label="Shorter"

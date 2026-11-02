@@ -1,25 +1,25 @@
-/* SuperSim floating UI kit: one visual language (plan §3.5) - round buttons, one panel, frosted workspace grid. */
+﻿/* SuperSim floating UI kit: one visual language (plan §3.5) - round buttons, one panel, frosted workspace grid. */
 
 :root {
-  --sq-surface: #ffffff;
-  --sq-border: rgb(0 0 0 / 18%);
-  --sq-text: #2c2c2a;
-  --sq-text-muted: rgb(0 0 0 / 45%);
-  --sq-accent: #185fa5;
-  --sq-accent-bg: #e6f1fb;
-  --sq-accent-border: #85b7eb;
-  --sq-button: 40px;
-  --sq-gap: 8px;
-  --sq-edge: 14px;
+  --sim-surface: #ffffff;
+  --sim-border: rgb(0 0 0 / 18%);
+  --sim-text: #2c2c2a;
+  --sim-text-muted: rgb(0 0 0 / 45%);
+  --sim-accent: #185fa5;
+  --sim-accent-bg: #e6f1fb;
+  --sim-accent-border: #85b7eb;
+  --sim-button: 40px;
+  --sim-gap: 8px;
+  --sim-edge: 14px;
 }
 
-.sq-fb {
-  width: var(--sq-button);
-  height: var(--sq-button);
+.sim-fb {
+  width: var(--sim-button);
+  height: var(--sim-button);
   border-radius: 50%;
-  border: 0.5px solid var(--sq-border);
-  background: var(--sq-surface);
-  color: var(--sq-text);
+  border: 0.5px solid var(--sim-border);
+  background: var(--sim-surface);
+  color: var(--sim-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -33,45 +33,45 @@
     color 0.15s,
     opacity 0.2s;
 }
-.sq-fb:hover {
+.sim-fb:hover {
   border-color: rgb(0 0 0 / 32%);
 }
-.sq-fb:focus-visible {
-  outline: 2px solid var(--sq-accent-border);
+.sim-fb:focus-visible {
+  outline: 2px solid var(--sim-accent-border);
   outline-offset: 2px;
 }
-.sq-fb--active {
-  background: var(--sq-accent-bg);
-  border-color: var(--sq-accent-border);
-  color: var(--sq-accent);
+.sim-fb--active {
+  background: var(--sim-accent-bg);
+  border-color: var(--sim-accent-border);
+  color: var(--sim-accent);
 }
-.sq-fb--dashed {
+.sim-fb--dashed {
   border-style: dashed;
   color: rgb(0 0 0 / 55%);
 }
-.sq-fb--small {
+.sim-fb--small {
   width: 34px;
   height: 34px;
   color: rgb(0 0 0 / 55%);
 }
-.sq-fb:disabled {
+.sim-fb:disabled {
   opacity: 0.35;
   cursor: default;
 }
 
 /* Rows and columns of buttons, floating over the world. */
-.sq-row,
-.sq-col {
+.sim-row,
+.sim-col {
   position: absolute;
   display: flex;
-  gap: var(--sq-gap);
+  gap: var(--sim-gap);
   align-items: center;
 }
-.sq-col {
+.sim-col {
   flex-direction: column;
 }
 
-.sq-panel {
+.sim-panel {
   position: absolute;
   box-sizing: border-box;
   overflow: auto;
@@ -84,17 +84,17 @@
   border-radius: 14px;
   padding: 10px 12px;
   font-size: 13px;
-  color: var(--sq-text);
+  color: var(--sim-text);
   pointer-events: auto;
 }
-.sq-panel__head {
+.sim-panel__head {
   display: flex;
   align-items: center;
   gap: 8px;
   margin-bottom: 8px;
   font-weight: 500;
 }
-.sq-panel__close {
+.sim-panel__close {
   margin-left: auto;
   display: grid;
   place-items: center;
@@ -104,20 +104,20 @@
   border: none;
   border-radius: 50%;
   background: transparent;
-  color: var(--sq-text-muted);
+  color: var(--sim-text-muted);
   cursor: pointer;
 }
-.sq-panel__close:hover {
+.sim-panel__close:hover {
   background: rgba(0, 0, 0, 0.06);
-  color: var(--sq-text);
+  color: var(--sim-text);
 }
-.sq-panel__sub {
+.sim-panel__sub {
   font-size: 11px;
-  color: var(--sq-text-muted);
+  color: var(--sim-text-muted);
   margin: 10px 0 4px;
 }
 
-.sq-form {
+.sim-form {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -126,49 +126,49 @@
   padding: 0;
   min-width: 0;
 }
-.sq-form__row {
+.sim-form__row {
   display: grid;
   grid-template-columns: minmax(80px, 38%) minmax(0, 1fr);
   align-items: center;
   gap: 10px;
   font-size: 12px;
 }
-.sq-form__label {
+.sim-form__label {
   color: rgb(0 0 0 / 60%);
 }
-.sq-form__slider {
+.sim-form__slider {
   display: flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
 }
-.sq-form__slider input {
+.sim-form__slider input {
   flex: 1;
   min-width: 0;
 }
-.sq-form__slider output {
+.sim-form__slider output {
   font-size: 11px;
-  color: var(--sq-text-muted);
+  color: var(--sim-text-muted);
   min-width: 44px;
   text-align: right;
 }
-.sq-form input[type="number"],
-.sq-form input[type="text"],
-.sq-form select {
+.sim-form input[type="number"],
+.sim-form input[type="text"],
+.sim-form select {
   font: inherit;
   min-width: 0;
-  border: 0.5px solid var(--sq-border);
+  border: 0.5px solid var(--sim-border);
   border-radius: 8px;
   padding: 3px 8px;
 }
-.sq-form__readonly {
+.sim-form__readonly {
   font-size: 11px;
-  color: var(--sq-text-muted);
+  color: var(--sim-text-muted);
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.sq-list__item {
+.sim-list__item {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -176,13 +176,13 @@
   font-size: 12px;
   border-bottom: 0.5px solid rgb(0 0 0 / 8%);
 }
-.sq-list__item small {
+.sim-list__item small {
   margin-left: auto;
-  color: var(--sq-text-muted);
+  color: var(--sim-text-muted);
 }
 
 /* The workspaces menu: frosted glass over the whole view (the only glass in the app). */
-.sq-glass {
+.sim-glass {
   position: absolute;
   inset: 0;
   background: rgb(255 255 255 / 55%);
@@ -193,14 +193,14 @@
   overflow: auto;
   pointer-events: auto;
 }
-.sq-glass__grid {
+.sim-glass__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
   gap: 22px 12px;
   max-width: 680px;
   margin: 0 auto;
 }
-.sq-glass__tile {
+.sim-glass__tile {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -209,56 +209,56 @@
   border: none;
   cursor: pointer;
   font: inherit;
-  color: var(--sq-text);
+  color: var(--sim-text);
 }
-.sq-glass__tile:disabled {
+.sim-glass__tile:disabled {
   opacity: 0.4;
   cursor: default;
 }
-.sq-glass__icon {
+.sim-glass__icon {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  border: 0.5px solid var(--sq-border);
-  background: var(--sq-surface);
+  border: 0.5px solid var(--sim-border);
+  background: var(--sim-surface);
   display: flex;
   align-items: center;
   justify-content: center;
 }
-.sq-glass__tile--active .sq-glass__icon {
-  background: var(--sq-accent-bg);
-  border: 1.5px solid var(--sq-accent-border);
-  color: var(--sq-accent);
+.sim-glass__tile--active .sim-glass__icon {
+  background: var(--sim-accent-bg);
+  border: 1.5px solid var(--sim-accent-border);
+  color: var(--sim-accent);
 }
-.sq-glass__name {
+.sim-glass__name {
   font-size: 12px;
 }
-.sq-glass__note {
+.sim-glass__note {
   font-size: 11px;
-  color: var(--sq-text-muted);
+  color: var(--sim-text-muted);
 }
-.sq-form__vector {
+.sim-form__vector {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
   min-width: 0;
 }
-.sq-form__vector input {
+.sim-form__vector input {
   font: inherit;
   min-width: 0;
-  border: 0.5px solid var(--sq-border);
+  border: 0.5px solid var(--sim-border);
   border-radius: 8px;
   padding: 3px 6px;
 }
 
 /* Colour dots (forms and the colour panel). */
-.sq-swatches {
+.sim-swatches {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
-.sq-swatches button,
-.sq-swatches input {
+.sim-swatches button,
+.sim-swatches input {
   width: 22px;
   height: 22px;
   padding: 0;
@@ -266,27 +266,27 @@
   border-radius: 50%;
   cursor: pointer;
 }
-.sq-swatches button[aria-pressed="true"],
-.sq-swatches__own--on {
-  outline: 2px solid var(--sq-text);
+.sim-swatches button[aria-pressed="true"],
+.sim-swatches__own--on {
+  outline: 2px solid var(--sim-text);
   outline-offset: 2px;
 }
-.sq-swatches input {
+.sim-swatches input {
   appearance: none;
   -webkit-appearance: none;
   overflow: hidden;
   background: conic-gradient(#e86a6a, #e8d06a, #7ad0a8, #7aa8e8, #c39af0, #e86a6a);
 }
-.sq-swatches input::-webkit-color-swatch-wrapper {
+.sim-swatches input::-webkit-color-swatch-wrapper {
   padding: 0;
 }
-.sq-swatches input::-webkit-color-swatch {
+.sim-swatches input::-webkit-color-swatch {
   border: 0;
   opacity: 0;
 }
 
 /* On/off switches: left-aligned in the value column, like every other control. */
-.sq-form input[role="switch"] {
+.sim-form input[role="switch"] {
   appearance: none;
   -webkit-appearance: none;
   justify-self: start;
@@ -299,7 +299,7 @@
   cursor: pointer;
   transition: background 0.15s;
 }
-.sq-form input[role="switch"]::after {
+.sim-form input[role="switch"]::after {
   content: "";
   position: absolute;
   top: 2px;
@@ -311,13 +311,13 @@
   box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
   transition: transform 0.15s;
 }
-.sq-form input[role="switch"]:checked {
-  background: var(--sq-accent);
+.sim-form input[role="switch"]:checked {
+  background: var(--sim-accent);
 }
-.sq-form input[role="switch"]:checked::after {
+.sim-form input[role="switch"]:checked::after {
   transform: translateX(14px);
 }
-fieldset.sq-swatches {
+fieldset.sim-swatches {
   margin: 0;
   padding: 0;
   border: 0;

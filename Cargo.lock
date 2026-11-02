@@ -3989,6 +3989,47 @@ dependencies = [
 ]
 
 [[package]]
+name = "sim-ai"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "axum",
+ "jsonschema",
+ "parking_lot",
+ "reqwest 0.12.28",
+ "serde",
+ "serde_json",
+ "sim-core",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "sim-core"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "async-trait",
+ "blake3",
+ "chrono",
+ "json5",
+ "jsonschema",
+ "notify",
+ "parking_lot",
+ "schemars 1.2.3",
+ "serde",
+ "serde_json",
+ "serde_yaml_ng",
+ "tempfile",
+ "thiserror 2.0.21",
+ "tokio",
+ "toml 0.9.12+spec-1.1.0",
+ "tracing",
+ "ulid",
+]
+
+[[package]]
 name = "sim-hub"
 version = "0.1.0"
 dependencies = [
@@ -4001,8 +4042,8 @@ dependencies = [
  "rusqlite",
  "serde",
  "serde_json",
- "sq-core",
- "sq-server",
+ "sim-core",
+ "sim-server",
  "tempfile",
  "tokio",
  "tracing",
@@ -4012,6 +4053,27 @@ dependencies = [
 [[package]]
 name = "sim-native"
 version = "0.1.0"
+
+[[package]]
+name = "sim-server"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "axum",
+ "futures",
+ "parking_lot",
+ "reqwest 0.12.28",
+ "serde",
+ "serde_json",
+ "sim-ai",
+ "sim-core",
+ "sysinfo",
+ "tempfile",
+ "tokio",
+ "tokio-tungstenite 0.27.0",
+ "tower-http",
+ "tracing",
+]
 
 [[package]]
 name = "simd-adler32"
@@ -4103,68 +4165,6 @@ checksum = "d91ed6c858b01f942cd56b37a94b3e0a1798290327d1236e4d9cf4eaca44d29d"
 dependencies = [
  "base64ct",
  "der",
-]
-
-[[package]]
-name = "sq-ai"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "async-trait",
- "axum",
- "jsonschema",
- "parking_lot",
- "reqwest 0.12.28",
- "serde",
- "serde_json",
- "sq-core",
- "tokio",
- "tracing",
-]
-
-[[package]]
-name = "sq-core"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "async-trait",
- "blake3",
- "chrono",
- "json5",
- "jsonschema",
- "notify",
- "parking_lot",
- "schemars 1.2.3",
- "serde",
- "serde_json",
- "serde_yaml_ng",
- "tempfile",
- "thiserror 2.0.21",
- "tokio",
- "toml 0.9.12+spec-1.1.0",
- "tracing",
- "ulid",
-]
-
-[[package]]
-name = "sq-server"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "axum",
- "futures",
- "parking_lot",
- "reqwest 0.12.28",
- "serde",
- "serde_json",
- "sq-ai",
- "sq-core",
- "sysinfo",
- "tempfile",
- "tokio",
- "tokio-tungstenite 0.27.0",
- "tower-http",
- "tracing",
 ]
 
 [[package]]

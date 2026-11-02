@@ -1,4 +1,4 @@
-# SuperSim (v2) architecture
+﻿# SuperSim (v2) architecture
 
 Status: living document, started 2026-10-29. It describes **how** SuperSim is built. The **what and why** live in
 [plan.md](plan.md); the **order of work** lives in [implementation.md](implementation.md).
@@ -93,7 +93,7 @@ Legacy, kept separate and never imported: `apps/supersimlegacy` (dev ports 1420/
 Notes:
 
 - `sim-core` and `sim-schema` have zero runtime dependencies except bitECS. They run in browsers, workers and Bun.
-- The existing hub crates (`sq-hub`, `sq-server`, `sq-store`) are reused where they fit; `sim-hub-ext` adds only
+- The existing hub crates (`sim-hub`, `sim-server`, `sim-store`) are reused where they fit; `sim-hub-ext` adds only
   SuperSim-specific services. To verify in phase 0 what they already provide.
 - Legacy (`apps/supersimlegacy`, `packages/sim-engine`) is never imported. Code is copied in deliberately, with
   tests, and a note in the decision log.

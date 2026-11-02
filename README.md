@@ -20,10 +20,11 @@ SuperSim provides an extensible entity-component simulation kernel with game-mas
   - `tokens/`: Shared styling tokens.
   - `plugins/`: 30 runtime simulation plugins (physics, lighting, terrain, mind, combat, zones, etc.).
 - **Backend Crates (`crates/`)**:
-  - `sim-hub/`: SuperSim embedded hub server.
-  - `sim-hub-ext/`: Accounts, sessions, roles, ledger, and persistence.
+  - `sim-hub/`: SuperSim embedded hub server with accounts, sessions, and player database.
   - `sim-native/`: Rust/WASM high-performance procedural generators.
-  - `sq-core/`, `sq-server/`, `sq-store/`, `sq-ai/`, `sq-scrape/`: Kernel services.
+  - `sim-core/`: Command bus, event bus, schema registry, workspace config.
+  - `sim-server/`: Axum HTTP and WebSocket local hub server.
+  - `sim-ai/`: Local AI router and offline model runner.
 - **Documentation (`docs/`)**: Architecture, engineering, brushes, performance, and implementation plans.
 
 ---

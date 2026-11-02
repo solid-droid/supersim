@@ -1,4 +1,4 @@
-/** The colour dots every colour choice offers first (Tiny Glade-like soft tones); "any colour" opens a picker. */
+﻿/** The colour dots every colour choice offers first (Tiny Glade-like soft tones); "any colour" opens a picker. */
 export const PALETTE = [
   "#d9c7b0",
   "#c0705a",
@@ -25,7 +25,7 @@ export function Swatches({
   const current = /^#[0-9a-f]{6}$/i.test(value) ? value.toLowerCase() : "#d9c7b0";
   const own = !PALETTE.some((swatch) => swatch === current);
   return (
-    <fieldset className="sq-swatches" aria-label={name}>
+    <fieldset className="sim-swatches" aria-label={name}>
       {PALETTE.map((swatch) => (
         <button
           key={swatch}
@@ -40,7 +40,7 @@ export function Swatches({
         type="color"
         aria-label={`${name}: any colour`}
         title="Any colour"
-        className={own ? "sq-swatches__own sq-swatches__own--on" : "sq-swatches__own"}
+        className={own ? "sim-swatches__own sim-swatches__own--on" : "sim-swatches__own"}
         style={own ? { background: current } : undefined}
         value={current}
         onChange={(event) => onChange(event.target.value)}

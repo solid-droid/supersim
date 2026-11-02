@@ -1,4 +1,4 @@
-import type { BuildService } from "@sq/sim-plugin-build";
+﻿import type { BuildService } from "@sq/sim-plugin-build";
 import { useEffect, useReducer, useState } from "react";
 import type { BrushesService, BrushInfo } from "./index.ts";
 
@@ -122,14 +122,14 @@ export function LibraryDetails({
   if (!brush) return <div className="files__note">Tap a row in the table to see a brush here.</div>;
   return (
     <>
-      <div className="sq-panel__sub">{brush.label}</div>
+      <div className="sim-panel__sub">{brush.label}</div>
       <div className="files__note">
         {brush.source === "built-in"
           ? "Built in: a read-only reference. Copy it to make your own."
           : "This project's brush: edit its files, the app reloads it when they're saved."}
       </div>
       <div className="files__note">{brush.folder}</div>
-      <div className="sq-history__actions">
+      <div className="sim-history__actions">
         <button type="button" onClick={() => open(`${brush.folder}/brush.ts`)}>
           open brush.ts
         </button>

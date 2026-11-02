@@ -1,4 +1,4 @@
-// Ladder rung 1 — design tokens (DTCG 2025.10 shape) resolved at runtime into CSS custom
+﻿// Ladder rung 1 — design tokens (DTCG 2025.10 shape) resolved at runtime into CSS custom
 // properties, so themes hot-reload from plain JSON files without a build step.
 
 import neon from "../themes/neon.tokens.json";
@@ -76,8 +76,8 @@ export function flatten(theme: TokenTree): Record<string, string> {
   return flat;
 }
 
-/** `color.bg` -> `--sq-color-bg` */
-export const cssVarName = (key: string) => `--sq-${key.replace(/\./g, "-")}`;
+/** `color.bg` -> `--sim-color-bg` */
+export const cssVarName = (key: string) => `--sim-${key.replace(/\./g, "-")}`;
 
 export function toCss(theme: TokenTree, selector = ":root"): string {
   const flat = flatten(resolveExtends(theme));

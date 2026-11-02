@@ -1,4 +1,4 @@
-// Framework-free client for sq-server (the local hub). Works in the browser, Tauri webviews,
+﻿// Framework-free client for sim-server (the local hub). Works in the browser, Tauri webviews,
 // Node/Bun and tests. Every app talks to the hub only through commands + events.
 
 import { AppProvider, type ProvidedSpec, type ProvideHandler, type ProviderOptions } from "./provider";
@@ -93,7 +93,7 @@ export class SqClient {
   async call<T = any>(id: string, args: Record<string, unknown> = {}): Promise<T> {
     const r = await this.fetchImpl(`${this.baseUrl}/api/commands/${encodeURIComponent(id)}`, {
       method: "POST",
-      headers: { "content-type": "application/json", "x-sq-caller": this.caller },
+      headers: { "content-type": "application/json", "x-sim-caller": this.caller },
       body: JSON.stringify(args),
     });
     const body = await r.json().catch(() => ({ error: `HTTP ${r.status}` }));

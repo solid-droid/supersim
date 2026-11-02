@@ -1,4 +1,4 @@
-import { invoke } from "@tauri-apps/api/core";
+﻿import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useState } from "react";
 import type { Running } from "../boot.ts";
 
@@ -56,7 +56,7 @@ export function GraphicsPanel({ running }: { readonly running: Running }) {
     <>
       <div className="files__note">Drawing on: {drawing}</div>
       {options.map((option) => (
-        <label key={option.id} className="sq-list__item graphics__option">
+        <label key={option.id} className="sim-list__item graphics__option">
           <input
             type="radio"
             name="graphics-chip"
@@ -67,7 +67,7 @@ export function GraphicsPanel({ running }: { readonly running: Running }) {
           <small>{option.note}</small>
         </label>
       ))}
-      <div className="sq-history__actions">
+      <div className="sim-history__actions">
         <button
           type="button"
           disabled={!changed}

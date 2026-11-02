@@ -1,4 +1,4 @@
-import { type LucideIcon, X } from "lucide-react";
+﻿import { type LucideIcon, X } from "lucide-react";
 import type { ReactNode } from "react";
 
 export interface PanelProps {
@@ -12,17 +12,17 @@ export interface PanelProps {
 /** The one settings panel: a rounded frosted-glass card, icon and title on top (plan §3.5). */
 export function Panel({ icon: Icon, title, children, onClose }: PanelProps) {
   return (
-    <section className="sq-panel" aria-label={title}>
-      <header className="sq-panel__head">
+    <section className="sim-panel" aria-label={title}>
+      <header className="sim-panel__head">
         <Icon size={16} strokeWidth={1.75} aria-hidden />
         {title}
         {onClose && (
-          <button type="button" className="sq-panel__close" aria-label={`Close ${title}`} onClick={onClose}>
+          <button type="button" className="sim-panel__close" aria-label={`Close ${title}`} onClick={onClose}>
             <X size={15} strokeWidth={1.75} aria-hidden />
           </button>
         )}
       </header>
-      <div className="sq-panel__body">{children}</div>
+      <div className="sim-panel__body">{children}</div>
     </section>
   );
 }
@@ -45,21 +45,21 @@ export function GlassGrid({
   onPick(id: string): void;
 }) {
   return (
-    <div className="sq-glass">
-      <div className="sq-glass__grid">
+    <div className="sim-glass">
+      <div className="sim-glass__grid">
         {tiles.map(({ id, icon: Icon, name, note, active, disabled }) => (
           <button
             key={id}
             type="button"
-            className={`sq-glass__tile${active ? " sq-glass__tile--active" : ""}`}
+            className={`sim-glass__tile${active ? " sim-glass__tile--active" : ""}`}
             disabled={disabled}
             onClick={() => onPick(id)}
           >
-            <span className="sq-glass__icon">
+            <span className="sim-glass__icon">
               <Icon size={24} strokeWidth={1.6} aria-hidden />
             </span>
-            <span className="sq-glass__name">{name}</span>
-            <span className="sq-glass__note">{note}</span>
+            <span className="sim-glass__name">{name}</span>
+            <span className="sim-glass__note">{note}</span>
           </button>
         ))}
       </div>

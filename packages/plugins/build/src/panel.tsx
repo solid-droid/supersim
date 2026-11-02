@@ -1,4 +1,4 @@
-import type { Commands, World } from "@sq/sim-core";
+﻿import type { Commands, World } from "@sq/sim-core";
 import { useEffect, useReducer } from "react";
 import { type BuildService, Stroke } from "./index.ts";
 
@@ -26,15 +26,15 @@ export function BuildPanel({
 
   return (
     <>
-      <div className="sq-panel__sub">
+      <div className="sim-panel__sub">
         {rows.length} stroke{rows.length === 1 ? "" : "s"}
         {pending > 0 ? ` · ${pending} rebuilding` : ""}
       </div>
-      <div className="sq-panel__sub">
+      <div className="sim-panel__sub">
         Pick a building tool, then drag on the ground to draw. Drag a handle to reshape.
       </div>
       {rows.map(({ uid, family, stroke }) => (
-        <div key={uid} className="sq-list__item">
+        <div key={uid} className="sim-list__item">
           <select
             aria-label="variant"
             value={stroke.variant}

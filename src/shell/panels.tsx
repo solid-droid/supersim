@@ -1,4 +1,4 @@
-import { readSection } from "@sq/sim-core";
+﻿import { readSection } from "@sq/sim-core";
 import type { Tier } from "@sq/sim-schema";
 import { humanize, SchemaForm } from "@sq/sim-ui";
 import { useEffect, useReducer, useState } from "react";
@@ -37,7 +37,7 @@ export function SettingsForms({
     <>
       {sections.map(({ id, schema }) => (
         <div key={id}>
-          {sections.length > 1 && <div className="sq-panel__sub">{humanize(id)}</div>}
+          {sections.length > 1 && <div className="sim-panel__sub">{humanize(id)}</div>}
           <SchemaForm
             schema={schema}
             value={readSection(kernel.active, id, schema).value}
@@ -71,7 +71,7 @@ export function HistoryList({ running }: { readonly running: Running }) {
   const steps = [...commands.history()].reverse();
   return (
     <>
-      <div className="sq-history__actions">
+      <div className="sim-history__actions">
         <button type="button" disabled={!commands.canUndo()} onClick={() => commands.undo()}>
           undo
         </button>
@@ -79,9 +79,9 @@ export function HistoryList({ running }: { readonly running: Running }) {
           redo
         </button>
       </div>
-      {steps.length === 0 && <div className="sq-panel__sub">Nothing yet. Changes you make show up here.</div>}
+      {steps.length === 0 && <div className="sim-panel__sub">Nothing yet. Changes you make show up here.</div>}
       {steps.map((step, index) => (
-        <div key={step.seq} className="sq-list__item">
+        <div key={step.seq} className="sim-list__item">
           {describeStep(step.command, step.args)}
           {index === 0 && <small>latest</small>}
         </div>
@@ -110,14 +110,14 @@ export function QualityChoice({ running }: { readonly running: Running }) {
   };
   return (
     <>
-      <div className="sq-history__actions">
+      <div className="sim-history__actions">
         {TIERS.map((option) => (
           <button key={option} type="button" aria-pressed={option === tier} onClick={() => choose(option)}>
             {option}
           </button>
         ))}
       </div>
-      <div className="sq-panel__sub">
+      <div className="sim-panel__sub">
         Each plugin's settings say what each tier means (render scale, antialiasing, …). Your own settings
         still win.
       </div>

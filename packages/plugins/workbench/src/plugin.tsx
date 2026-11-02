@@ -1,4 +1,4 @@
-import { definePlugin } from "@sq/sim-core";
+﻿import { definePlugin } from "@sq/sim-core";
 import type { BrushesService } from "@sq/sim-plugin-brushes";
 import type { BuildService } from "@sq/sim-plugin-build";
 import { s } from "@sq/sim-schema";
@@ -131,7 +131,7 @@ export const workbenchModule = definePlugin({
                 {brush.label} lives in {brush.folder}
                 {brush.source === "built-in" ? " (built in: read-only, copy it in the Library to edit)" : ""}.
               </div>
-              <div className="sq-history__actions">
+              <div className="sim-history__actions">
                 <button type="button" onClick={() => open(`${brush.folder}/brush.ts`)}>
                   brush.ts (how it builds)
                 </button>

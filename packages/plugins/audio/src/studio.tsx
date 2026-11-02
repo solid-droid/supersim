@@ -1,4 +1,4 @@
-import { s } from "@sq/sim-schema";
+﻿import { s } from "@sq/sim-schema";
 import { SchemaForm } from "@sq/sim-ui";
 import { useState } from "react";
 import { EVENTS, type SavedSound, SOUND_PRESETS } from "./sounds.ts";
@@ -44,7 +44,7 @@ export function SoundStudio(props: {
 
   return (
     <>
-      <div className="sq-panel__sub">start from</div>
+      <div className="sim-panel__sub">start from</div>
       <select
         aria-label="preset"
         onChange={(e) => {
@@ -64,7 +64,7 @@ export function SoundStudio(props: {
       </select>
       {recipe && layer && (
         <>
-          <div className="sq-history__actions">
+          <div className="sim-history__actions">
             <button type="button" onClick={() => props.play(recipe)}>
               ▶ play
             </button>
@@ -111,10 +111,10 @@ export function SoundStudio(props: {
           </div>
         </>
       )}
-      <div className="sq-panel__sub">what plays when</div>
+      <div className="sim-panel__sub">what plays when</div>
       {EVENTS.map((event) => (
-        <div key={event} className="sq-form__row">
-          <span className="sq-form__label">{event.replace(":", " ")}</span>
+        <div key={event} className="sim-form__row">
+          <span className="sim-form__label">{event.replace(":", " ")}</span>
           <select
             aria-label={`sound for ${event}`}
             value={links[event] ?? ""}

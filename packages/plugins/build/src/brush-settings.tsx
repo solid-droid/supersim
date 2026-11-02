@@ -1,4 +1,4 @@
-import type { Commands, Eid, World } from "@sq/sim-core";
+﻿import type { Commands, Eid, World } from "@sq/sim-core";
 import { SchemaForm, type SectionPanel } from "@sq/sim-ui";
 import { type BuildService, Piece, Stroke } from "./index.ts";
 
@@ -43,7 +43,7 @@ export function brushSettings(deps: BrushSettingsDeps, panel: SectionPanel) {
     };
     return (
       <>
-        <div className="sq-panel__sub">
+        <div className="sim-panel__sub">
           {family.label.toLowerCase()} {HEADINGS[panel]}
         </div>
         <SchemaForm
@@ -71,7 +71,7 @@ export function brushSettings(deps: BrushSettingsDeps, panel: SectionPanel) {
   };
   return (
     <>
-      <div className="sq-panel__sub">
+      <div className="sim-panel__sub">
         {family.label.toLowerCase()} {HEADINGS[panel]}: next strokes
       </div>
       <SchemaForm

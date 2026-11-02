@@ -3,8 +3,8 @@
 
 use crate::Players;
 use serde_json::{Value, json};
-use sq_core::{CommandSpec, SqError};
-use sq_server::{Hub, Module};
+use sim_core::{CommandSpec, SqError};
+use sim_server::{Hub, Module};
 use std::sync::Arc;
 use std::time::{SystemTime, UNIX_EPOCH};
 

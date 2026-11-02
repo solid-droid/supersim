@@ -1,4 +1,4 @@
-import type { ProjectService } from "@sq/sim-core";
+﻿import type { ProjectService } from "@sq/sim-core";
 import { useEffect, useReducer, useState } from "react";
 import { type FileProblem, type ProjectFiles, WORLD_FILE } from "./project-files.ts";
 
@@ -87,10 +87,10 @@ export function ProjectPanel({
 
   return (
     <>
-      <div className="sq-panel__sub">
+      <div className="sim-panel__sub">
         {project.name} · {project.location}
       </div>
-      <div className="sq-panel__sub">
+      <div className="sim-panel__sub">
         {unsaved > 0 ? `${unsaved} unsaved change${unsaved > 1 ? "s" : ""}` : "everything saved"}
       </div>
 
@@ -103,7 +103,7 @@ export function ProjectPanel({
       {state.conflict && (
         <div className="files__card">
           {state.conflict} changed on disk while you have unsaved changes here.
-          <div className="sq-history__actions">
+          <div className="sim-history__actions">
             <button
               type="button"
               onClick={async () => {
@@ -125,7 +125,7 @@ export function ProjectPanel({
         <div className="files__card">
           Save {changed.length ? changed.map((file) => file.file).join(", ") : "(nothing changed)"} to{" "}
           {project.location}?
-          <div className="sq-history__actions">
+          <div className="sim-history__actions">
             <button type="button" onClick={save}>
               save
             </button>
@@ -135,7 +135,7 @@ export function ProjectPanel({
           </div>
         </div>
       ) : (
-        <div className="sq-history__actions">
+        <div className="sim-history__actions">
           <button type="button" disabled={!project.onHub} onClick={() => setConfirming(true)}>
             save…
           </button>
@@ -162,7 +162,7 @@ export function ProjectPanel({
         </div>
       )}
 
-      <div className="sq-panel__sub">save a copy</div>
+      <div className="sim-panel__sub">save a copy</div>
       <div className="files__row">
         <input
           type="text"
@@ -176,7 +176,7 @@ export function ProjectPanel({
         </button>
       </div>
 
-      <div className="sq-panel__sub">projects</div>
+      <div className="sim-panel__sub">projects</div>
       {projects === undefined ? (
         <button
           type="button"
@@ -186,7 +186,7 @@ export function ProjectPanel({
           show projects
         </button>
       ) : (
-        <div className="sq-history__actions">
+        <div className="sim-history__actions">
           {projects.map((name) => (
             <button
               key={name}

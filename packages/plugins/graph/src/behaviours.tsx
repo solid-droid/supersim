@@ -1,4 +1,4 @@
-import type { BuildService } from "@sq/sim-plugin-build";
+﻿import type { BuildService } from "@sq/sim-plugin-build";
 import { useEffect, useReducer, useState } from "react";
 import type { Graph, NodeType } from "./graph.ts";
 import { GraphView } from "./view.tsx";
@@ -37,7 +37,7 @@ export function Behaviours({
 
   return (
     <>
-      <div className="sq-history__actions">
+      <div className="sim-history__actions">
         {presets.map((p) => (
           <button
             key={p.id}
@@ -55,7 +55,7 @@ export function Behaviours({
         ))}
       </div>
       {preset.builtIn && (
-        <div className="sq-history__actions">
+        <div className="sim-history__actions">
           <span className="files__note">Built-in: read-only.</span>
           <button
             type="button"

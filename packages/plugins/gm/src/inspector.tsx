@@ -1,4 +1,4 @@
-import { type Commands, type ComponentRegistry, type Eid, Name, Transform, type World } from "@sq/sim-core";
+﻿import { type Commands, type ComponentRegistry, type Eid, Name, Transform, type World } from "@sq/sim-core";
 import { Shape } from "@sq/sim-plugin-render";
 import { SchemaForm } from "@sq/sim-ui";
 import { useEffect, useReducer, useState } from "react";
@@ -59,7 +59,7 @@ export function Inspector(props: InspectorProps) {
   const selected = selection.get().filter((eid) => world.exists(eid));
   if (selected.length === 0) {
     return (
-      <div className="sq-panel__sub">
+      <div className="sim-panel__sub">
         Tap something in the world to select it. Shift-tap adds to the selection.
       </div>
     );
@@ -69,7 +69,7 @@ export function Inspector(props: InspectorProps) {
   const editable =
     selected.length === 1 && !part && !components.all().some((def) => def.transient && world.has(eid, def));
   const actions = (
-    <div className="sq-history__actions">
+    <div className="sim-history__actions">
       {editable &&
         MODES.map((entry) => (
           <button
@@ -95,7 +95,7 @@ export function Inspector(props: InspectorProps) {
     return (
       <>
         {actions}
-        <div className="sq-panel__sub">{selected.length} selected</div>
+        <div className="sim-panel__sub">{selected.length} selected</div>
       </>
     );
   }
@@ -103,7 +103,7 @@ export function Inspector(props: InspectorProps) {
     return (
       <>
         {actions}
-        <div className="sq-panel__sub">part of a {part.family}</div>
+        <div className="sim-panel__sub">part of a {part.family}</div>
         <div className="files__note">
           Generated from its stroke: drag the stroke's handles (with its tool picked) or switch its variant.
         </div>
@@ -150,7 +150,7 @@ export function Inspector(props: InspectorProps) {
       )}
       {world.has(eid, Shape) && (
         <>
-          <div className="sq-panel__sub">shape</div>
+          <div className="sim-panel__sub">shape</div>
           <SchemaForm
             schema={Shape.schema}
             value={world.get(eid, Shape)}
@@ -166,7 +166,7 @@ export function Inspector(props: InspectorProps) {
       )}
       {world.has(eid, Transform) && (
         <>
-          <div className="sq-panel__sub">transform</div>
+          <div className="sim-panel__sub">transform</div>
           <SchemaForm
             schema={Transform.schema}
             value={world.get(eid, Transform)}
@@ -182,7 +182,7 @@ export function Inspector(props: InspectorProps) {
       )}
       {others.map((def) => (
         <div key={def.name}>
-          <div className="sq-panel__sub">{def.name.toLowerCase()}</div>
+          <div className="sim-panel__sub">{def.name.toLowerCase()}</div>
           <SchemaForm
             schema={def.schema}
             value={world.get(eid, def)}

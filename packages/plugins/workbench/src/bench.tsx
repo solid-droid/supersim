@@ -1,4 +1,4 @@
-import type { BuildService } from "@sq/sim-plugin-build";
+﻿import type { BuildService } from "@sq/sim-plugin-build";
 import { SchemaForm } from "@sq/sim-ui";
 import { useEffect, useReducer, useState } from "react";
 import type { Stage } from "./stage.ts";
@@ -41,10 +41,10 @@ export function Bench({
 
   return (
     <>
-      <div className="sq-panel__sub">{family.label.toLowerCase()}</div>
+      <div className="sim-panel__sub">{family.label.toLowerCase()}</div>
       {part === "settings" && (
         <>
-          <div className="sq-history__actions">
+          <div className="sim-history__actions">
             {presets.map((p) => (
               <button
                 key={p.id}
@@ -105,7 +105,7 @@ export function Bench({
         </div>
       )}
       {part === "settings" && !preset.builtIn && (
-        <div className="sq-history__actions">
+        <div className="sim-history__actions">
           <button
             type="button"
             onClick={() => {
@@ -128,7 +128,7 @@ export function TestBench({ stage }: { readonly stage: Stage }) {
   const cost = stage.cost();
   return (
     <>
-      <div className="sq-history__actions">
+      <div className="sim-history__actions">
         <button type="button" onClick={() => stage.reseed()}>
           new random seeds
         </button>
@@ -136,7 +136,7 @@ export function TestBench({ stage }: { readonly stage: Stage }) {
           build again
         </button>
       </div>
-      <div className="sq-panel__sub">cost</div>
+      <div className="sim-panel__sub">cost</div>
       <div className="files__note">
         {cost.strokes} strokes · {cost.pieces} pieces · {cost.triangles.toLocaleString()} triangles · generate{" "}
         {cost.generateMs.toFixed(2)} ms

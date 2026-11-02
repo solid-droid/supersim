@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+﻿import { describe, expect, it } from "vitest";
 import { SqClient, SqError, topicMatches } from "./index";
 
 describe("topicMatches", () => {
@@ -15,7 +15,7 @@ describe("SqClient.call", () => {
   it("posts args and unwraps result", async () => {
     let seen: { url: string; body: string; caller: string | null } | null = null;
     const fake = (async (url: string, init?: RequestInit) => {
-      seen = { url, body: String(init?.body), caller: new Headers(init?.headers).get("x-sq-caller") };
+      seen = { url, body: String(init?.body), caller: new Headers(init?.headers).get("x-sim-caller") };
       return new Response(JSON.stringify({ result: 42 }), { status: 200 });
     }) as unknown as typeof fetch;
     const c = new SqClient("http://hub", "test", fake);

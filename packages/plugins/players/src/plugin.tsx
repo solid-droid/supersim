@@ -1,4 +1,4 @@
-import { definePlugin } from "@sq/sim-core";
+﻿import { definePlugin } from "@sq/sim-core";
 import type { UiRegistry } from "@sq/sim-ui";
 import { Users } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
@@ -50,7 +50,7 @@ function PlayerView({
   const [tab, setTab] = useState<(typeof TABS)[number]>("players");
   return (
     <>
-      <div className="sq-history__actions">
+      <div className="sim-history__actions">
         {TABS.map((t) => (
           <button key={t} type="button" aria-pressed={tab === t} onClick={() => setTab(t)}>
             {t}
@@ -101,14 +101,14 @@ function PlayerList({ desk, roles }: { desk: Desk; roles(): Roles }) {
   }, [load]);
   return (
     <>
-      <div className="sq-panel__sub">players ({accounts.length})</div>
+      <div className="sim-panel__sub">players ({accounts.length})</div>
       {error && <div className="files__note">{error}</div>}
       {accounts.length === 0 && !error && <div className="files__note">No accounts yet.</div>}
       {accounts.map((account) => (
         <div key={account.id}>
           <button
             type="button"
-            className="sq-list__item"
+            className="sim-list__item"
             aria-expanded={open === account.id}
             onClick={() => setOpen(open === account.id ? undefined : account.id)}
           >
@@ -167,8 +167,8 @@ function PlayerCard({
     />
   );
   return (
-    <div className="sq-form">
-      <div className="sq-history__actions">
+    <div className="sim-form">
+      <div className="sim-history__actions">
         {knownRoles.map((role) => {
           const has = account.roles.includes(role);
           return (
@@ -187,7 +187,7 @@ function PlayerCard({
         Items: {card?.inventory.map((i) => `${i.item} ×${i.count}`).join(", ") || "none"} · Grants:{" "}
         {card?.caps.join(", ") || "none"}
       </div>
-      <div className="sq-form__row">
+      <div className="sim-form__row">
         {field("title", "title")}
         <button
           type="button"
@@ -197,7 +197,7 @@ function PlayerCard({
           give title
         </button>
       </div>
-      <div className="sq-form__row">
+      <div className="sim-form__row">
         {field("item", "item (negative count takes)")}
         <span>
           {field("count", "count")}
@@ -210,7 +210,7 @@ function PlayerCard({
           </button>
         </span>
       </div>
-      <div className="sq-form__row">
+      <div className="sim-form__row">
         {field("cap", "capability, e.g. build.*")}
         <span>
           {field("days", "days (0: for good)")}
@@ -223,7 +223,7 @@ function PlayerCard({
           </button>
         </span>
       </div>
-      <div className="sq-form__row">
+      <div className="sim-form__row">
         {field("reason", "ban reason")}
         <button
           type="button"
@@ -261,10 +261,10 @@ function AuditLog({ desk }: { desk: Desk }) {
     });
   return (
     <>
-      <div className="sq-panel__sub">audit log (newest first)</div>
+      <div className="sim-panel__sub">audit log (newest first)</div>
       {error && <div className="files__note">{error}</div>}
       {entries.map((entry) => (
-        <div key={entry.id} className="sq-list__item">
+        <div key={entry.id} className="sim-list__item">
           <span style={entry.reverted ? { textDecoration: "line-through" } : {}}>
             {describeEntry(entry, names)}
           </span>
@@ -300,14 +300,14 @@ function RolesEditor({ roles, setRoles }: { roles(): Roles; setRoles(next: Roles
     );
   };
   return (
-    <div className="sq-form">
-      <div className="sq-panel__sub">roles and what they may do</div>
+    <div className="sim-form">
+      <div className="sim-panel__sub">roles and what they may do</div>
       <div className="files__note">
         Capabilities are patterns like build.*, magic.field or * (everything).
       </div>
       {draft.map((row, index) => (
-        <div key={row.role} className="sq-form__row">
-          <span className="sq-form__label">{row.role}</span>
+        <div key={row.role} className="sim-form__row">
+          <span className="sim-form__label">{row.role}</span>
           <input
             type="text"
             value={row.caps}
@@ -318,7 +318,7 @@ function RolesEditor({ roles, setRoles }: { roles(): Roles; setRoles(next: Roles
           />
         </div>
       ))}
-      <div className="sq-form__row">
+      <div className="sim-form__row">
         <input type="text" placeholder="new role" value={name} onChange={(e) => setName(e.target.value)} />
         <button
           type="button"

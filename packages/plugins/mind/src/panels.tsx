@@ -1,4 +1,4 @@
-import { s } from "@sq/sim-schema";
+﻿import { s } from "@sq/sim-schema";
 import { SchemaForm } from "@sq/sim-ui";
 import { useEffect, useReducer, useState } from "react";
 import type { MindService } from "./index.ts";
@@ -27,7 +27,7 @@ export function Talk({ service, nearest }: { readonly service: MindService; near
   const mind = service.state(uid);
   return (
     <>
-      <div className="sq-history__actions">
+      <div className="sim-history__actions">
         {minds.map((id) => (
           <button
             key={id}
@@ -50,7 +50,7 @@ export function Talk({ service, nearest }: { readonly service: MindService; near
           </div>
         ))}
       </div>
-      <div className="sq-history__actions">
+      <div className="sim-history__actions">
         {TOPICS.map((topic) => (
           <button
             key={topic}
@@ -127,7 +127,7 @@ export function Studio(props: {
       {!mind && <div className="files__note">Select a wall, a house or a shape, then give it a mind.</div>}
       {mind && uid && (
         <>
-          <div className="sq-history__actions">
+          <div className="sim-history__actions">
             {minds.map((id) => (
               <button
                 key={id}
@@ -142,7 +142,7 @@ export function Studio(props: {
               </button>
             ))}
           </div>
-          <div className="sq-panel__sub">personality</div>
+          <div className="sim-panel__sub">personality</div>
           <SchemaForm
             schema={TraitsSchema}
             value={mind.traits as unknown as Record<string, unknown>}
@@ -154,8 +154,8 @@ export function Studio(props: {
               })
             }
           />
-          <div className="sq-panel__sub">test stage</div>
-          <div className="sq-history__actions">
+          <div className="sim-panel__sub">test stage</div>
+          <div className="sim-history__actions">
             {EVENTS.map((event) => (
               <button
                 key={event.what}
@@ -166,7 +166,7 @@ export function Studio(props: {
               </button>
             ))}
           </div>
-          <div className="sq-panel__sub">how it's doing</div>
+          <div className="sim-panel__sub">how it's doing</div>
           <div className="files__note">
             company {mind.needs.company.toFixed(2)} · safety {mind.needs.safety.toFixed(2)} ·{" "}
             {Object.entries(mind.relations)
@@ -182,7 +182,7 @@ export function Studio(props: {
                 {Math.round(memory.strength * 100)}%)
               </div>
             ))}
-          <div className="sq-panel__sub">responses ({mind.responses.length})</div>
+          <div className="sim-panel__sub">responses ({mind.responses.length})</div>
           {mind.responses.slice(0, 8).map((response, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: responses are edited in place by position
             <div key={i} className="files__note">

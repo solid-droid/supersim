@@ -1,4 +1,4 @@
-import type { PlayerService } from "@sq/sim-plugin-player";
+﻿import type { PlayerService } from "@sq/sim-plugin-player";
 import {
   EVERY_WORKSPACE,
   FloatButton,
@@ -72,13 +72,13 @@ function AllTools({
   onUse(id: string): void;
   onStar(id: string): void;
 }) {
-  if (tools.length === 0) return <div className="sq-panel__sub">No tools installed yet.</div>;
+  if (tools.length === 0) return <div className="sim-panel__sub">No tools installed yet.</div>;
   const groups = [...new Set(tools.map((tool) => tool.group))];
   return (
     <>
       {groups.map((group) => (
         <div key={group}>
-          <div className="sq-panel__sub">{group}</div>
+          <div className="sim-panel__sub">{group}</div>
           <div className="shell__more">
             {tools
               .filter((tool) => tool.group === group)
@@ -257,7 +257,7 @@ export function Shell({ running }: { readonly running: Running }) {
         </div>
       )}
 
-      <div className="sq-row shell__top-left">
+      <div className="sim-row shell__top-left">
         <FloatButton
           icon={hidden ? EyeOff : Eye}
           label={hidden ? "Show buttons" : "Hide buttons"}
@@ -312,7 +312,7 @@ export function Shell({ running }: { readonly running: Running }) {
       {building && (
         <div className="shell__fade">
           {tools.length > 0 && (
-            <div className="sq-row shell__tools">
+            <div className="sim-row shell__tools">
               <FloatButton
                 icon={Ellipsis}
                 label="All tools"
@@ -332,7 +332,7 @@ export function Shell({ running }: { readonly running: Running }) {
               ))}
             </div>
           )}
-          <div className="sq-col shell__options">
+          <div className="sim-col shell__options">
             {pinnedOptions.map((option) => (
               <FloatButton
                 key={option.id}

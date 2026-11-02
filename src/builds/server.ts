@@ -1,6 +1,6 @@
 /**
  * The headless server build (P0.16): the kernel ticking a world with no renderer, under Bun or Node.
- *   bun src/builds/server.ts [--project data/supersim/main] [--hz 30] [--ticks N] [--port 7780]
+ *   bun src/builds/server.ts [--project <project-path>] [--hz 30] [--ticks N] [--port 7780]
  *     [--hub http://127.0.0.1:7700]
  * With --port it hosts the world as a region server (P7.3): clients connect over WebSocket, their commands run
  * here for real and they get delta snapshots at 20 Hz.
@@ -23,7 +23,7 @@ const option = (name: string): string | undefined => {
   return index >= 0 ? process.argv[index + 1] : undefined;
 };
 
-const project = option("project") ?? "data/supersim/main";
+const project = option("project") ?? "default";
 const hz = Number(option("hz") ?? 30);
 const ticks = option("ticks");
 const port = option("port");
@@ -34,7 +34,7 @@ async function hubPublicKey(): Promise<string | undefined> {
   try {
     const response = await fetch(`${hub}/api/commands/simhub.publicKey`, {
       method: "POST",
-      headers: { "content-type": "application/json", "x-sq-caller": "supersim-server" },
+      headers: { "content-type": "application/json", "x-sim-caller": "supersim-server" },
       body: "{}",
     });
     if (!response.ok) return undefined;

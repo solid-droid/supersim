@@ -1,4 +1,4 @@
-import { definePlugin, type ProjectFs } from "@sq/sim-core";
+﻿import { definePlugin, type ProjectFs } from "@sq/sim-core";
 import type { UiRegistry } from "@sq/sim-ui";
 import { Rocket } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
@@ -110,12 +110,12 @@ function Releases({
   const god = { name: "you", role: key ? "god" : "gm", privateKey: key ?? "" };
   return (
     <>
-      <div className="sq-panel__sub">{game.game}</div>
+      <div className="sim-panel__sub">{game.game}</div>
       <div className="files__note">
         Live: {live ? `version ${live.version} (${live.assets.length} files)` : "nothing yet"}
         {key ? "" : " · this device doesn't hold the game key, so it can't approve releases"}
       </div>
-      <div className="sq-history__actions">
+      <div className="sim-history__actions">
         <button
           type="button"
           onClick={() =>
@@ -143,7 +143,7 @@ function Releases({
         </button>
       </div>
       {beta.map((entry) => (
-        <div key={`${entry.pkg.manifest.id}@${entry.pkg.manifest.version}`} className="sq-list__item">
+        <div key={`${entry.pkg.manifest.id}@${entry.pkg.manifest.version}`} className="sim-list__item">
           <span>
             {entry.pkg.manifest.version} · {entry.pkg.manifest.files.length} files
           </span>

@@ -1,4 +1,4 @@
-import type { AgentService } from "@sq/sim-plugin-mcp";
+﻿import type { AgentService } from "@sq/sim-plugin-mcp";
 import { useState } from "react";
 import type { ChatMessage, ChatProvider } from "./index.ts";
 import { type ContextProvider, runTurn } from "./turn.ts";
@@ -80,7 +80,7 @@ export function ChatCard({ chat }: { readonly chat: AssistantChat }) {
   const current = chat.settings().provider;
   return (
     <>
-      <div className="sq-history__actions">
+      <div className="sim-history__actions">
         {CHOICES.map((choice) => (
           <button
             key={choice.id}
@@ -142,7 +142,7 @@ export function ChatCard({ chat }: { readonly chat: AssistantChat }) {
           send
         </button>
       </div>
-      <div className="sq-history__actions">
+      <div className="sim-history__actions">
         <button type="button" disabled={busy || messages.length === 0} onClick={() => show([])}>
           new chat
         </button>

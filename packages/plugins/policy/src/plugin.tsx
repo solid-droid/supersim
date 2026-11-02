@@ -1,4 +1,4 @@
-import { definePlugin } from "@sq/sim-core";
+﻿import { definePlugin } from "@sq/sim-core";
 import { s } from "@sq/sim-schema";
 import type { UiRegistry } from "@sq/sim-ui";
 import { ShieldCheck } from "lucide-react";
@@ -70,8 +70,8 @@ function Rules({ state, setMode }: { state(): PolicyState; setMode(mode: Mode): 
   const current = state();
   return (
     <>
-      <div className="sq-panel__sub">game mode</div>
-      <div className="sq-history__actions">
+      <div className="sim-panel__sub">game mode</div>
+      <div className="sim-history__actions">
         {MODES.map((mode) => (
           <button
             key={mode}

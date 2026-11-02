@@ -1,4 +1,4 @@
-import type { BrushesService } from "@sq/sim-plugin-brushes";
+﻿import type { BrushesService } from "@sq/sim-plugin-brushes";
 import { movedBrushData } from "@sq/sim-plugin-brushes";
 import { useEffect, useReducer, useRef, useState } from "react";
 
@@ -96,7 +96,7 @@ export function BrushCode({
         Your project's brushes, as code. Edits show at once and are saved to the brush's files only when you
         press save. To start from a built-in brush, copy it in the Brushes panel.
       </div>
-      <div className="sq-history__actions">
+      <div className="sim-history__actions">
         {mine.map((brush) => (
           <button
             key={brush.id}
@@ -134,7 +134,7 @@ export function BrushCode({
       {old.ids().length > 0 && (
         <div className="files__card">
           Code families from before brushes were files:
-          <div className="sq-history__actions">
+          <div className="sim-history__actions">
             {old.ids().map((id) => (
               <button
                 key={id}
@@ -160,7 +160,7 @@ export function BrushCode({
       {note && <div className="files__note">{note}</div>}
       {selected && current && (
         <>
-          <div className="sq-history__actions">
+          <div className="sim-history__actions">
             {Object.keys(files)
               .sort()
               .map((name) => (
@@ -175,7 +175,7 @@ export function BrushCode({
           ) : (
             <div className="files__note">Works. Pick its tool ({current.label}) and draw.</div>
           )}
-          <div className="sq-history__actions">
+          <div className="sim-history__actions">
             <button
               type="button"
               disabled={!unsaved}

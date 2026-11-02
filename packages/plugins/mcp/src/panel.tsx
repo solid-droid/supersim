@@ -1,4 +1,4 @@
-import { useEffect, useReducer } from "react";
+﻿import { useEffect, useReducer } from "react";
 import { type AgentService, HUB_PREFIX } from "./index.ts";
 
 const preview = (args: unknown) => {
@@ -19,7 +19,7 @@ export function AgentsPanel({ agent, online }: { readonly agent: AgentService; r
         <div key={call.id} className="files__card">
           <strong>{call.caller}</strong> wants to run <code>{call.tool}</code>
           <div className="files__note">{preview(call.args)}</div>
-          <div className="sq-history__actions">
+          <div className="sim-history__actions">
             <button type="button" onClick={() => agent.answer(call.id, true)}>
               allow
             </button>
@@ -29,14 +29,14 @@ export function AgentsPanel({ agent, online }: { readonly agent: AgentService; r
           </div>
         </div>
       ))}
-      <div className="sq-panel__sub">
+      <div className="sim-panel__sub">
         {online
           ? `Shared with MCP clients through the hub as ${HUB_PREFIX}*`
           : "Not shared: no hub running (or sharing is off in settings)."}
       </div>
-      <div className="sq-panel__sub">{tools.length} tools</div>
+      <div className="sim-panel__sub">{tools.length} tools</div>
       {tools.map((tool) => (
-        <div key={tool.name} className="sq-list__item">
+        <div key={tool.name} className="sim-list__item">
           <span>
             {tool.name} <small>{tool.mutates ? agent.permission(tool.name) : "read"}</small>
           </span>

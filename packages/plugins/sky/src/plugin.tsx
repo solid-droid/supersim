@@ -1,4 +1,4 @@
-import { definePlugin } from "@sq/sim-core";
+﻿import { definePlugin } from "@sq/sim-core";
 import type { RenderService } from "@sq/sim-plugin-render";
 import type { WorldLighting } from "@sq/sim-plugin-world";
 import { s } from "@sq/sim-schema";
@@ -181,7 +181,7 @@ function SkyPanel({ sky }: { readonly sky: SkyService }) {
   const minutes = Math.floor((sky.time - hours) * 60);
   return (
     <>
-      <div className="sq-panel__sub">
+      <div className="sim-panel__sub">
         {String(hours).padStart(2, "0")}:{String(minutes).padStart(2, "0")} ·{" "}
         {sky.night > 0.5 ? "night" : "day"}
       </div>
@@ -193,7 +193,7 @@ function SkyPanel({ sky }: { readonly sky: SkyService }) {
           refresh();
         }}
       />
-      <div className="sq-history__actions">
+      <div className="sim-history__actions">
         {[6, 9, 13, 18.5, 21, 0].map((hour) => (
           <button key={hour} type="button" onClick={() => sky.setTime(hour)}>
             {hour === 6

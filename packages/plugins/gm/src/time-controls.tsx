@@ -1,4 +1,4 @@
-import type { Scheduler } from "@sq/sim-core";
+﻿import type { Scheduler } from "@sq/sim-core";
 import { useReducer } from "react";
 
 const SPEEDS = [0.25, 0.5, 1, 2, 4] as const;
@@ -12,7 +12,7 @@ export function TimeControls({ scheduler }: { readonly scheduler: Scheduler }) {
   };
   return (
     <>
-      <div className="sq-history__actions">
+      <div className="sim-history__actions">
         <button
           type="button"
           aria-pressed={scheduler.paused}
@@ -24,7 +24,7 @@ export function TimeControls({ scheduler }: { readonly scheduler: Scheduler }) {
           step
         </button>
       </div>
-      <div className="sq-history__actions">
+      <div className="sim-history__actions">
         {SPEEDS.map((speed) => (
           <button
             key={speed}
@@ -36,7 +36,7 @@ export function TimeControls({ scheduler }: { readonly scheduler: Scheduler }) {
           </button>
         ))}
       </div>
-      <div className="sq-panel__sub">
+      <div className="sim-panel__sub">
         step {scheduler.steps.toLocaleString()} · {scheduler.time.toFixed(1)} s simulated
       </div>
     </>

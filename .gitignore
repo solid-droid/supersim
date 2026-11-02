@@ -20,8 +20,9 @@ src-tauri/gen/schemas/
 **/*.rs.bk
 
 # SuperSim Data & Cache
+.sim/
+*.simtmp
 .sq/
-data/.sq/
 *.sqtmp
 *.pid
 *.pid.lock

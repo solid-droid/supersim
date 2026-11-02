@@ -9,15 +9,15 @@ pub use players::{AuditEntry, Claims, Players, SESSION_MS, verify_with};
 pub use module::SimModule;
 
 /// Open a hub on `root` with the SuperSim module registered.
-pub fn open_hub(root: PathBuf) -> anyhow::Result<sq_server::Hub> {
-    let hub = sq_server::Hub::open(root)?;
+pub fn open_hub(root: PathBuf) -> anyhow::Result<sim_server::Hub> {
+    let hub = sim_server::Hub::open(root)?;
     hub.add_module(&SimModule);
     Ok(hub)
 }
 
-/// Default workspace for desktop apps: `$SQ_WORKSPACE`, else `~/SuperSim`.
+/// Default workspace for desktop apps: `$SIM_WORKSPACE`, `$SQ_WORKSPACE`, else `~/SuperSim`.
 pub fn default_workspace() -> PathBuf {
-    if let Ok(p) = std::env::var("SQ_WORKSPACE") {
+    if let Ok(p) = std::env::var("SIM_WORKSPACE").or_else(|_| std::env::var("SQ_WORKSPACE")) {
         return PathBuf::from(p);
     }
     let home = std::env::var("USERPROFILE").or_else(|_| std::env::var("HOME")).unwrap_or_else(|_| ".".into());
@@ -32,12 +32,12 @@ pub async fn ensure_hub(root: PathBuf, port: u16) -> anyhow::Result<String> {
     if tokio::net::TcpStream::connect(("127.0.0.1", port)).await.is_ok() {
         return Ok(url);
     }
-    if sq_core::config::find_any(&root, "superqvrn").is_none() && sq_core::config::find_any(&root, "supersim").is_none() {
+    if sim_core::config::find_any(&root, "supersim").is_none() && sim_core::config::find_any(&root, "superqvrn").is_none() {
         init_workspace(&root)?;
     }
     let hub = open_hub(root.clone())?;
-    let watch = sq_core::watch::watch(&root, hub.events.clone(), std::time::Duration::from_millis(250)).ok();
-    sq_server::spawn(hub, format!("127.0.0.1:{port}").parse()?).await?;
+    let watch = sim_core::watch::watch(&root, hub.events.clone(), std::time::Duration::from_millis(250)).ok();
+    sim_server::spawn(hub, format!("127.0.0.1:{port}").parse()?).await?;
     // keep the watcher alive for the process lifetime
     std::mem::forget(watch);
     Ok(url)

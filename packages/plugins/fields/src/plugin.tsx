@@ -1,4 +1,4 @@
-import { defineCommand, definePlugin, Name, Transform } from "@sq/sim-core";
+﻿import { defineCommand, definePlugin, Name, Transform } from "@sq/sim-core";
 import { Shape } from "@sq/sim-plugin-render";
 import { s } from "@sq/sim-schema";
 import type { UiRegistry } from "@sq/sim-ui";
@@ -104,8 +104,8 @@ function Places({ current, travel }: { current(): string; travel(id: string): vo
   const [, refresh] = useReducer((n: number) => n + 1, 0);
   return (
     <>
-      <div className="sq-panel__sub">travel to</div>
-      <div className="sq-history__actions">
+      <div className="sim-panel__sub">travel to</div>
+      <div className="sim-history__actions">
         {PLACES.map((p) => (
           <button
             key={p.id}

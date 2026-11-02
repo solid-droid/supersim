@@ -1,4 +1,4 @@
-# SuperSim (v2) implementation
+﻿# SuperSim (v2) implementation
 
 Status: draft, 2026-10-29. Nothing is coded yet. Building starts when the user says "plan is done, lets start
 building".
@@ -72,7 +72,7 @@ Goal: a clean place to build and answers to the three riskiest unknowns before w
 | P−1.6 | **Spike A: WebGPU on Android WebView.** three `WebGPURenderer` scene (10k instanced cubes + TSL material) in the Tauri Android app. | Report in arch §21: WebGPU yes/no per device, fps WebGPU vs WebGL2, decision for Low tier. |
 | P−1.7 | **Spike B: TSL + post on WebGPURenderer.** GTAO + fog + tilt-shift DOF + instanced wobble shader; measure Windows iGPU and phone. | Numbers recorded; confirm three version to pin. |
 | P−1.8 | **Spike C: workers + SharedArrayBuffer.** COOP/COEP in Vite dev, Tauri (Windows/Android) and hub; transfer 1 MB typed array round-trip timing. | Decision recorded: SAB available where, fallback to transferables. |
-| P−1.9 | Inventory hub crates (`sq-hub`, `sq-server`, `sq-store`): auth, storage, WebSocket, file serving available today. | Short note in arch §3 of what's reused vs new in `sim-hub-ext`. |
+| P−1.9 | Inventory hub crates (`sim-hub`, `sim-server`, `sim-store`): auth, storage, WebSocket, file serving available today. | Short note in arch §3 of what's reused vs new in `sim-hub-ext`. |
 
 Deps: P−1.2 → P−1.3 → P−1.4; spikes after P−1.4; P−1.9 independent.
 

@@ -80,16 +80,12 @@ supersim/
 │       ├── workbench/               # @sq/sim-plugin-workbench
 │       ├── world/                   # @sq/sim-plugin-world
 │       └── zones/                   # @sq/sim-plugin-zones
-├── crates/                          # Rust workspace crates
-│   ├── sim-hub/                     # Dedicated SuperSim Hub (Slimmed replacement for sq-hub)
-│   ├── sim-hub-ext/                 # SuperSim player DB, accounts, sessions & auth
-│   ├── sim-native/                  # WebAssembly physics/native hot generator
-│   ├── sq-core/                     # Event bus, command bus, schema registry
-│   ├── sq-expr/                     # ZEN & Rhai expression evaluator
-│   ├── sq-server/                   # Axum HTTP + WebSocket hub server
-│   ├── sq-store/                    # Document store & SQLite backing
-│   ├── sq-ai/                       # Local AI model runner & fallback
-│   └── sq-scrape/                   # Scraper & asset fetcher
+├── crates/                          # Rust workspace crates (5 lean crates)
+│   ├── sim-hub/                     # Dedicated SuperSim Hub (accounts, sessions & player database)
+│   ├── sim-native/                  # Procedural mesh generators (WASM & native)
+│   ├── sim-core/                    # Event bus, command bus, schema registry, workspace config
+│   ├── sim-server/                  # Axum HTTP + WebSocket hub server (fs asset I/O)
+│   └── sim-ai/                      # Local AI model router & offline runner
 ├── docs/                            # SuperSim Documentation
 │   ├── architecture.md
 │   ├── brushes.md
@@ -122,7 +118,7 @@ supersim/
 ## 3. Key Adaptations & Decoupling
 
 ### A. Dedicated `sim-hub` Crate
-In the monorepo, `sq-hub` bundled every application:
+In the monorepo, `sim-hub` bundled every application:
 - `hoop-core`
 - `note-core`
 - `krypt-core`
@@ -135,8 +131,8 @@ In this standalone repo, we create `crates/sim-hub` which:
 3. Handles `ensure_hub()` to allow reuse of an already-running hub on port 7700 or spawn an embedded one for SuperSim.
 4. Initializes workspace templates for SuperSim.
 
-### B. Slimming `sq-server`
-In `crates/sq-server/src/hub.rs`, references to `hoop_core::Hoop` and registration of hoop compositions are eliminated or stubbed out, completely freeing the Rust compilation pipeline from `hoop-core` and its transitive dependencies (`sq-script`, `sq-cli`, etc.).
+### B. Slimming `sim-server`
+In `crates/sim-server/src/hub.rs`, references to `hoop_core::Hoop` and registration of hoop compositions are eliminated or stubbed out, completely freeing the Rust compilation pipeline from `hoop-core` and its transitive dependencies (`sim-script`, `sim-cli`, etc.).
 
 ### C. Flattening TypeScript Workspaces
 - `packages/supersim/*` is flattened to `packages/*` (`packages/core`, `packages/schema`, `packages/ui`, etc.).
@@ -167,11 +163,11 @@ In `crates/sq-server/src/hub.rs`, references to `hoop_core::Hoop` and registrati
    - Copy scripts from `apps/supersim/scripts` -> `supersim/scripts`
    - Copy Tauri files from `apps/supersim/src-tauri` -> `supersim/src-tauri`
    - Copy all 7 core packages & 30 plugins from `packages/supersim/` and `packages/`
-   - Copy Rust crates: `sq-core`, `sq-expr`, `sq-server`, `sq-store`, `sq-ai`, `sq-scrape`, `sim-native`, `sim-hub-ext`
+   - Copy Rust crates: `sim-core`, `sim-expr`, `sim-server`, `sim-store`, `sim-ai`, `sim-scrape`, `sim-native`, `sim-hub-ext`
    - Copy docs from `docs/supersim` -> `supersim/docs`
    - Copy data from `data/supersim` -> `supersim/data`
 3. **Decouple & Create `sim-hub`**:
-   - Modify `crates/sq-server` to remove `hoop-core`
+   - Modify `crates/sim-server` to remove `hoop-core`
    - Create `crates/sim-hub` tailored for SuperSim
    - Update `src-tauri/Cargo.toml` and `src-tauri/src/lib.rs` to depend on `sim-hub`
 4. **Configuration Generation**:

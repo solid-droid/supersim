@@ -1,4 +1,4 @@
-import type { Fields, JsonSchema, Schema, StructSchema } from "@sq/sim-schema";
+﻿import type { Fields, JsonSchema, Schema, StructSchema } from "@sq/sim-schema";
 import { Swatches } from "./swatches.tsx";
 
 /** "growthPerSecond" → "growth per second". */
@@ -39,7 +39,7 @@ function FieldControl({ name, field, value, onChange }: FieldProps) {
       const text = integer ? String(shown) : String(Math.round(shown * 1000) / 1000);
       if (min !== undefined && max !== undefined) {
         return (
-          <span className="sq-form__slider">
+          <span className="sim-form__slider">
             <input
               type="range"
               aria-label={name}
@@ -97,7 +97,7 @@ function FieldControl({ name, field, value, onChange }: FieldProps) {
       const parts = Array.isArray(value) ? (value as number[]) : [];
       const axes = ["x", "y", "z"];
       return (
-        <span className="sq-form__vector">
+        <span className="sim-form__vector">
           {parts.map((part, index) => (
             <input
               key={axes[index]}
@@ -124,7 +124,7 @@ function FieldControl({ name, field, value, onChange }: FieldProps) {
         />
       );
     default:
-      return <code className="sq-form__readonly">{JSON.stringify(value)}</code>;
+      return <code className="sim-form__readonly">{JSON.stringify(value)}</code>;
   }
 }
 
@@ -147,12 +147,12 @@ export function SchemaForm<F extends Fields>({
   only,
 }: SchemaFormProps<F>) {
   return (
-    <fieldset className="sq-form" disabled={readOnly}>
+    <fieldset className="sim-form" disabled={readOnly}>
       {Object.entries(schema.fields)
         .filter(([key, field]) => !only || only(key, field as Schema<unknown>))
         .map(([key, field]) => (
-          <div key={key} className="sq-form__row">
-            <span className="sq-form__label">{humanize(key)}</span>
+          <div key={key} className="sim-form__row">
+            <span className="sim-form__label">{humanize(key)}</span>
             <FieldControl
               name={humanize(key)}
               field={field}

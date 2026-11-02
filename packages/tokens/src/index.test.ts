@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+﻿import { describe, expect, it } from "vitest";
 import { builtinThemes, cssVarName, flatten, resolveExtends, themeForMode, themeMode, toCss } from "./index";
 
 describe("tokens", () => {
@@ -15,8 +15,8 @@ describe("tokens", () => {
   });
 
   it("emits css variables", () => {
-    expect(cssVarName("color.bg-elev")).toBe("--sq-color-bg-elev");
-    expect(toCss(builtinThemes.neon)).toMatch(/^:root\{--sq-color-bg:#07090d;/);
+    expect(cssVarName("color.bg-elev")).toBe("--sim-color-bg-elev");
+    expect(toCss(builtinThemes.neon)).toMatch(/^:root\{--sim-color-bg:#07090d;/);
   });
 
   it("pairs light and dark themes", () => {

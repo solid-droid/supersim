@@ -1,0 +1,21 @@
+[package]
+name = "sim-ai"
+description = "Local-first AI layer: OpenAI-compatible local endpoints (llama-server, Ollama, LM Studio) + offline heuristic model, caching, JSON repair"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+async-trait.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+parking_lot.workspace = true
+reqwest.workspace = true
+tracing.workspace = true
+jsonschema.workspace = true
+sim-core.workspace = true
+
+[dev-dependencies]
+axum.workspace = true

@@ -1,4 +1,4 @@
-import type { LucideIcon } from "lucide-react";
+﻿import type { LucideIcon } from "lucide-react";
 
 export interface FloatButtonProps {
   readonly icon: LucideIcon;
@@ -25,10 +25,10 @@ export function FloatButton({
   disabled,
   onClick,
 }: FloatButtonProps) {
-  const classes = ["sq-fb"];
-  if (active) classes.push("sq-fb--active");
-  if (dashed) classes.push("sq-fb--dashed");
-  if (small) classes.push("sq-fb--small");
+  const classes = ["sim-fb"];
+  if (active) classes.push("sim-fb--active");
+  if (dashed) classes.push("sim-fb--dashed");
+  if (small) classes.push("sim-fb--small");
   return (
     <button
       type="button"

@@ -1,9 +1,9 @@
 [workspace]
 resolver = "3"
 members = [
-  "crates/sq-core",
-  "crates/sq-ai",
-  "crates/sq-server",
+  "crates/sim-core",
+  "crates/sim-ai",
+  "crates/sim-server",
   "crates/sim-native",
   "crates/sim-hub",
   "src-tauri",
@@ -19,9 +19,9 @@ authors = ["SuperSim contributors"]
 # SuperSim crates
 sim-hub = { path = "crates/sim-hub" }
 sim-native = { path = "crates/sim-native" }
-sq-core = { path = "crates/sq-core" }
-sq-ai = { path = "crates/sq-ai" }
-sq-server = { path = "crates/sq-server" }
+sim-core = { path = "crates/sim-core" }
+sim-ai = { path = "crates/sim-ai" }
+sim-server = { path = "crates/sim-server" }
 
 # Third party (free / open source only)
 anyhow = "1"
