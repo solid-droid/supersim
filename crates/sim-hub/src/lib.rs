@@ -2,10 +2,16 @@
 
 use std::path::{Path, PathBuf};
 
+pub mod players;
+pub mod module;
+
+pub use players::{AuditEntry, Claims, Players, SESSION_MS, verify_with};
+pub use module::SimModule;
+
 /// Open a hub on `root` with the SuperSim module registered.
 pub fn open_hub(root: PathBuf) -> anyhow::Result<sq_server::Hub> {
     let hub = sq_server::Hub::open(root)?;
-    hub.add_module(&sim_hub_ext::SimModule);
+    hub.add_module(&SimModule);
     Ok(hub)
 }
 
