@@ -1,4 +1,4 @@
-/* Perf overlay (P0.15): small, quiet, below the top-left buttons. */
+/* Perf overlay: small, quiet, below the top-left buttons. */
 .perf {
   position: absolute;
   top: 62px;

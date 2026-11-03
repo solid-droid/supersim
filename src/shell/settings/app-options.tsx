@@ -1,7 +1,6 @@
 import { Cpu, History, Monitor, SlidersHorizontal, Video } from "lucide-react";
-import type { Running } from "../boot.ts";
-import { GraphicsPanel, inDesktopApp } from "./graphics-panel.tsx";
-import { HistoryList, QualityChoice, SettingsForms } from "./panels.tsx";
+import type { Running } from "../../boot.ts";
+import { GraphicsPanel, HistoryList, inDesktopApp, QualityChoice, SettingsForms } from "./panels.tsx";
 
 /**
  * The app's own options, added through the same "ui" registry plugins use (one code path for every option).

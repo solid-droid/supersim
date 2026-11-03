@@ -1,9 +1,9 @@
 import { GlassGrid, Panel, WORLD, type OptionDef, type ToolDef } from "@sim/ui";
 import { Ellipsis, EllipsisVertical, Settings } from "lucide-react";
 import type { Running } from "../../boot.ts";
-import { SettingsForms } from "../panels.tsx";
-import { PerfOverlay } from "../perf-overlay.tsx";
-import type { Workspace } from "../workspaces.ts";
+import { SettingsForms } from "../settings/index.ts";
+import type { Workspace } from "../workspaces/index.ts";
+import { PerfOverlay } from "./components/perf-overlay.tsx";
 import { AllToolsGrid } from "./components/tools.tsx";
 import { AllSettingsGrid } from "./components/toolSettings.tsx";
 

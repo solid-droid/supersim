@@ -1,9 +1,10 @@
 import { EVERY_WORKSPACE, inWorkspace, WORLD } from "@sim/ui";
 import { type MouseEvent, useEffect, useReducer, useState } from "react";
 import type { Running } from "../../boot.ts";
-import { registerAppOptions } from "../app-options.tsx";
-import { WORKSPACES } from "../workspaces.ts";
+import { registerAppOptions } from "../settings/index.ts";
+import { WORKSPACES } from "../workspaces/index.ts";
 import { ToolSettings } from "./components/toolSettings.tsx";
+import { isEraseTool, isInspectTool, MAX_FAVOURITE_TOOLS } from "./components/tools.tsx";
 import { Container } from "./container.tsx";
 import { Content, type OpenView } from "./content.tsx";
 import { Footer } from "./footer.tsx";
@@ -50,12 +51,36 @@ export function Layout({ running }: LayoutProps) {
   const [building, setBuilding] = useState(false);
   const [openView, setOpenView] = useState<OpenView>();
   const [perf, setPerf] = useState(() => new URLSearchParams(window.location.search).has("perf"));
-  const [toolFavourites, setToolFavourites] = useState<ReadonlySet<string>>(new Set());
+  const [toolFavourites, setToolFavourites] = useState<ReadonlySet<string>>(() => {
+    const initial = new Set<string>();
+    for (const t of ui.tools()) {
+      if (t.favourite && !isInspectTool(t) && !isEraseTool(t)) {
+        initial.add(t.id);
+      }
+    }
+    return initial;
+  });
   const [settingFavourites, setSettingFavourites] = useState<ReadonlySet<string>>(new Set());
+  const [swappedToolId, setSwappedToolId] = useState<string>();
   const [back, setBack] = useState(WORLD);
 
   useRegistry(running);
   useUndoKeys(running);
+
+  // Keep default favourites in sync if new favourite tools register dynamically
+  useEffect(() => {
+    setToolFavourites((prev) => {
+      let changed = false;
+      const next = new Set(prev);
+      for (const t of ui.tools()) {
+        if (t.favourite && !isInspectTool(t) && !isEraseTool(t) && !next.has(t.id) && prev.size === 0) {
+          next.add(t.id);
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+  }, [ui]);
 
   // 1. Dynamic Workspace configuration (World Builder / Settings)
   const workspace = ui.workspace;
@@ -100,15 +125,27 @@ export function Layout({ running }: LayoutProps) {
   const activeTool = workspaceTools.find((tool) => tool.id === ui.activeTool);
   const openOption = openView?.kind === "option" ? options.find((opt) => opt.id === openView.id) : undefined;
 
-  const pickTool = (id: string) => {
+  const pickHeaderTool = (id: string) => {
     ui.setActiveTool(ui.activeTool === id ? undefined : id);
+  };
+
+  const pickToolFromMore = (id: string) => {
+    ui.setActiveTool(id);
+    setSwappedToolId(id);
   };
 
   const toggleToolStar = (id: string) => {
     setToolFavourites((prev) => {
       const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
+      if (next.has(id)) {
+        next.delete(id);
+      } else {
+        if (next.size >= MAX_FAVOURITE_TOOLS) {
+          const [first] = next;
+          if (first) next.delete(first);
+        }
+        next.add(id);
+      }
       return next;
     });
   };
@@ -192,10 +229,11 @@ export function Layout({ running }: LayoutProps) {
         activeTool={ui.activeTool}
         favourites={toolFavourites}
         isToolsOpen={openView?.kind === "tools"}
+        swappedToolId={swappedToolId}
         onToggleHidden={() => setHidden(!hidden)}
         onToggleGlass={() => setGlass(!glass)}
         onToggleBuilding={() => setBuildMode(!building)}
-        onPickTool={pickTool}
+        onPickTool={pickHeaderTool}
         onToggleMoreTools={toggleMoreTools}
       />
 
@@ -237,7 +275,7 @@ export function Layout({ running }: LayoutProps) {
           setGlass(false);
           switchTo(id);
         }}
-        onPickTool={pickTool}
+        onPickTool={pickToolFromMore}
         onToggleToolStar={toggleToolStar}
         onSelectOption={toggleOption}
         onToggleSettingStar={toggleSettingStar}

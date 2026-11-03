@@ -1,0 +1,9 @@
+{
+  "defaultSwappableTool": "gm.shape.cylinder",
+  "defaultFavourites": [
+    "gm.shape.box",
+    "gm.shape.sphere",
+    "gm.shape.plane",
+    "gm.shape.cone"
+  ]
+}

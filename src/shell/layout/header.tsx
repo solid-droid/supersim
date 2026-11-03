@@ -1,7 +1,7 @@
 import { FloatButton, WORLD, type ToolDef } from "@sim/ui";
 import { CircleDot, Eye, EyeOff, Hammer } from "lucide-react";
 import type { Running } from "../../boot.ts";
-import type { Workspace } from "../workspaces.ts";
+import type { Workspace } from "../workspaces/index.ts";
 import { Tools } from "./components/tools.tsx";
 
 export interface HeaderProps {
@@ -15,6 +15,7 @@ export interface HeaderProps {
   readonly activeTool?: string | undefined;
   readonly favourites: ReadonlySet<string>;
   readonly isToolsOpen: boolean;
+  readonly swappedToolId?: string | undefined;
   onToggleHidden(): void;
   onToggleGlass(): void;
   onToggleBuilding(): void;
@@ -37,6 +38,7 @@ export function Header({
   activeTool,
   favourites,
   isToolsOpen,
+  swappedToolId,
   onToggleHidden,
   onToggleGlass,
   onToggleBuilding,
@@ -90,6 +92,7 @@ export function Header({
             activeTool={activeTool}
             favourites={favourites}
             isToolsOpen={isToolsOpen}
+            swappedToolId={swappedToolId}
             onPickTool={onPickTool}
             onToggleMoreTools={onToggleMoreTools}
           />

@@ -1,18 +1,18 @@
 import { useEffect, useState } from "react";
-import type { Running } from "../boot.ts";
+import type { Running } from "../../../boot.ts";
 import {
   type EnginePerfSnapshot,
   INTEL_HINT,
   createSamplerState,
   sampleEnginePerformance,
-} from "../engine/index.ts";
+} from "../../../engine/index.ts";
 import "./perf-overlay.css";
 
 export { INTEL_HINT };
 
 /**
- * The perf overlay (P0.15): fps, frame time, the slowest systems with budget overruns, draw calls. It turns system
- * timing on only while it is open, so normal frames stay allocation-free.
+ * The perf overlay: fps, frame time, the slowest systems with budget overruns, draw calls.
+ * It turns system timing on only while it is open, so normal frames stay allocation-free.
  */
 export function PerfOverlay({ running }: { readonly running: Running }) {
   const [snapshot, setSnapshot] = useState<EnginePerfSnapshot>();

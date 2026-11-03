@@ -3,9 +3,8 @@ import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "./app.css";
 import { boot, type Running } from "./boot.ts";
-import { type BenchRow, runBench } from "./engine/index.ts";
-import { INTEL_HINT } from "./shell/perf-overlay.tsx";
-import { Shell } from "./shell/shell.tsx";
+import { type BenchRow, INTEL_HINT, runBench } from "./engine/index.ts";
+import { Layout } from "./shell/layout/layout.tsx";
 
 /** In-app benchmark results (active with ?bench). */
 function Bench({ running }: { readonly running: Running }) {
@@ -51,7 +50,7 @@ export function App({ running }: { readonly running: Running }) {
   const [bench] = useState(() => new URLSearchParams(window.location.search).has("bench"));
   return (
     <>
-      <Shell running={running} />
+      <Layout running={running} />
       {bench && <Bench running={running} />}
     </>
   );
