@@ -1,0 +1,89 @@
+{
+  "label": "Flowers",
+  "icon": "flower-2",
+  "group": "nature",
+  "shape": "polyline",
+  "spacing": 0.6,
+  "material": "plant",
+  "settings": [
+    {
+      "Group": "Transform",
+      "Description": "Transform settings for the flowers",
+      "options": [
+        {
+          "data": ["radius"]
+        }
+      ]
+    },
+    {
+      "Group": "Palette",
+      "Description": "Colour palette for the flowers",
+      "options": [
+        {
+          "data": ["colourA", "colourB", "colourC"]
+        }
+      ]
+    },
+    {
+      "Group": "Appearance",
+      "Description": "Appearance settings for the flowers",
+      "options": [
+        {
+          "data": ["density"]
+        }
+      ]
+    }
+  ],
+  "tunables": {
+    "radius": {
+      "type": "float",
+      "default": 1.2,
+      "min": 0.3,
+      "max": 6,
+      "unit": "m"
+    },
+    "density": {
+      "type": "float",
+      "default": 6,
+      "min": 0.5,
+      "max": 30
+    },
+    "colourA": {
+      "type": "color",
+      "default": "#e98aa6"
+    },
+    "colourB": {
+      "type": "color",
+      "default": "#f3d26b"
+    },
+    "colourC": {
+      "type": "color",
+      "default": "#ffffff"
+    }
+  },
+  "presets": [
+    {
+      "id": "meadow",
+      "label": "Meadow",
+      "values": {}
+    },
+    {
+      "id": "lavender",
+      "label": "Lavender",
+      "values": {
+        "colourA": "#9a7fd1",
+        "colourB": "#b59ce0",
+        "colourC": "#8a6cc4"
+      }
+    },
+    {
+      "id": "poppies",
+      "label": "Poppies",
+      "values": {
+        "colourA": "#e0503a",
+        "colourB": "#e86a50",
+        "colourC": "#f2e6c8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "label": "Mud road",
+  "icon": "footprints",
+  "group": "ground",
+  "shape": "polyline",
+  "spacing": 1.5,
+  "material": "earth",
+  "settings": [
+    {
+      "Group": "Transform",
+      "Description": "Transform settings for the road",
+      "options": [
+        {
+          "data": ["width"]
+        }
+      ]
+    },
+    {
+      "Group": "Appearance",
+      "Description": "Appearance settings for the road",
+      "options": [
+        {
+          "data": ["softness"]
+        }
+      ]
+    }
+  ],
+  "tunables": {
+    "width": {
+      "type": "float",
+      "default": 3,
+      "min": 0.5,
+      "max": 12,
+      "unit": "m"
+    },
+    "softness": {
+      "type": "float",
+      "default": 1.5,
+      "min": 0,
+      "max": 6,
+      "unit": "m"
+    }
+  },
+  "presets": [
+    {
+      "id": "mud",
+      "label": "Mud",
+      "values": {}
+    }
+  ]
+}

@@ -1,11 +1,13 @@
-import { GlassGrid, Panel, WORLD, type OptionDef, type ToolDef } from "@sim/ui";
-import { Ellipsis, EllipsisVertical, Settings } from "lucide-react";
+import { GlassGrid, Panel, WORLD, type OptionDef, type ToolDef, type UiRegistry } from "@sim/ui";
+import { EllipsisVertical, Paintbrush, Settings } from "lucide-react";
+import { useState } from "react";
 import type { Running } from "../../boot.ts";
 import { SettingsForms } from "../settings/index.ts";
 import type { Workspace } from "../workspaces/index.ts";
 import { PerfOverlay } from "./components/perf-overlay.tsx";
-import { AllToolsGrid } from "./components/tools.tsx";
 import { AllSettingsGrid } from "./components/toolSettings.tsx";
+import { createLibrarySelection, LibraryTable, type BrushesService } from "@sim/plugin-brushes";
+import type { BuildService } from "@sim/plugin-build";
 
 export type OpenView =
   | { readonly kind: "option"; readonly id: string }
@@ -24,7 +26,6 @@ export interface ContentProps {
   readonly openOption?: OptionDef | undefined;
   readonly tools: readonly ToolDef[];
   readonly activeTool?: string | undefined;
-  readonly toolFavourites: ReadonlySet<string>;
   readonly settings: readonly OptionDef[];
   readonly settingFavourites: ReadonlySet<string>;
   readonly perf: boolean;
@@ -32,7 +33,6 @@ export interface ContentProps {
   onClosePanel(): void;
   onPickWorkspace(id: string): void;
   onPickTool(id: string): void;
-  onToggleToolStar(id: string): void;
   onSelectOption(id: string): void;
   onToggleSettingStar(id: string): void;
 }
@@ -43,7 +43,7 @@ export interface ContentProps {
  * - Glass settings menu
  * - Workspace main page panels
  * - Active tool settings / options panel
- * - More tools drawer
+ * - Brushes drawer
  * - More settings drawer
  * - Performance metrics overlay
  */
@@ -59,7 +59,6 @@ export function Content({
   openOption,
   tools,
   activeTool,
-  toolFavourites,
   settings,
   settingFavourites,
   perf,
@@ -67,10 +66,12 @@ export function Content({
   onClosePanel,
   onPickWorkspace,
   onPickTool,
-  onToggleToolStar,
   onSelectOption,
   onToggleSettingStar,
 }: ContentProps) {
+  const [librarySelection] = useState(() => createLibrarySelection());
+  const brushes = running.use<BrushesService>("brushes");
+
   return (
     <>
       {/* Overlapping Page / Glass Panels */}
@@ -112,17 +113,25 @@ export function Content({
           )}
 
           {openView.kind === "tools" && (
-            <Panel icon={Ellipsis} title="All tools" onClose={onClosePanel}>
-              <AllToolsGrid
-                tools={tools}
-                activeTool={activeTool}
-                favourites={toolFavourites}
-                onPickTool={(id) => {
-                  onPickTool(id);
-                  onClosePanel();
-                }}
-                onToggleStar={onToggleToolStar}
-              />
+            <Panel icon={Paintbrush} title="Brushes" onClose={onClosePanel}>
+              {brushes ? (
+                <LibraryTable
+                  service={brushes}
+                  selection={librarySelection}
+                  build={() => running.use<BuildService>("build")}
+                  filter={() => activeTool}
+                  subscribeUi={(listener) =>
+                    running.use<UiRegistry>("ui")?.subscribe(listener) ?? (() => {})
+                  }
+                  tools={tools}
+                  onPickTool={(id) => {
+                    onPickTool(id);
+                    onClosePanel();
+                  }}
+                />
+              ) : (
+                <div className="sim-panel__sub">No brushes installed yet.</div>
+              )}
             </Panel>
           )}
 

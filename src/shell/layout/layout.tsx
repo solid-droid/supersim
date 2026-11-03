@@ -1,10 +1,12 @@
+import type { Eid } from "@sim/core";
+import type { BuildService } from "@sim/plugin-build";
 import { EVERY_WORKSPACE, inWorkspace, WORLD } from "@sim/ui";
 import { type MouseEvent, useEffect, useReducer, useState } from "react";
 import type { Running } from "../../boot.ts";
 import { registerAppOptions } from "../settings/index.ts";
 import { WORKSPACES } from "../workspaces/index.ts";
 import { MAX_FAVOURITE_SETTINGS, ToolSettings, getVisibleSettings } from "./components/toolSettings.tsx";
-import { isEraseTool, isInspectTool, MAX_FAVOURITE_TOOLS } from "./components/tools.tsx";
+import { isEraseTool, isInspectTool } from "./components/tools.tsx";
 import { Container } from "./container.tsx";
 import { Content, type OpenView } from "./content.tsx";
 import { Footer } from "./footer.tsx";
@@ -48,6 +50,7 @@ export function Layout({ running }: LayoutProps) {
   const { ui } = running;
   const [hidden, setHidden] = useState(false);
   const [glass, setGlass] = useState(false);
+  const [building, setBuilding] = useState(true);
   const [openView, setOpenView] = useState<OpenView>();
   const [perf] = useState(() => new URLSearchParams(window.location.search).has("perf"));
   const [toolFavourites, setToolFavourites] = useState<ReadonlySet<string>>(() => {
@@ -132,8 +135,26 @@ export function Layout({ running }: LayoutProps) {
     }
   }, [ui.activeTool]);
 
+  const build = running.use<BuildService>("build");
+  const selection = running.use<{ get(): readonly Eid[] }>("selection");
+  const selectedEids = selection?.get();
+
+  const { availableToolSettings } = getVisibleSettings(
+    workspaceOptions,
+    ui.activeTool,
+    settingFavourites,
+    swappedSettingId,
+    build,
+    running.kernel.world,
+    running.kernel.commands,
+    selectedEids,
+  );
+
   const activeTool = workspaceTools.find((tool) => tool.id === ui.activeTool);
-  const openOption = openView?.kind === "option" ? options.find((opt) => opt.id === openView.id) : undefined;
+  const openOption = openView?.kind === "option"
+    ? (availableToolSettings.find((opt) => opt.id === openView.id) ??
+       workspaceOptions.find((opt) => opt.id === openView.id))
+    : undefined;
 
   const handleToolChange = (newToolId: string | undefined) => {
     // 1. Auto-deselect any selected entity/stroke in the 3D scene
@@ -149,14 +170,18 @@ export function Layout({ running }: LayoutProps) {
       return;
     }
 
-    const { availableToolSettings } = getVisibleSettings(
+    const { availableToolSettings: nextSettings } = getVisibleSettings(
       workspaceOptions,
       newToolId,
       settingFavourites,
       swappedSettingId,
+      build,
+      running.kernel.world,
+      running.kernel.commands,
+      selectedEids,
     );
 
-    if (availableToolSettings.length === 0) {
+    if (nextSettings.length === 0) {
       // Tool has no settings (e.g. Erase): auto-deselect popup
       setOpenView((curr) => (curr?.kind === "option" && curr.id === "app.history" ? curr : undefined));
     } else {
@@ -167,13 +192,12 @@ export function Layout({ running }: LayoutProps) {
           return curr;
         }
         // If an option is already open and is supported by the new tool, keep that setting open
-        if (curr?.kind === "option" && availableToolSettings.some((opt) => opt.id === curr.id)) {
+        if (curr?.kind === "option" && nextSettings.some((opt) => opt.id === curr.id)) {
           return curr;
         }
         // Otherwise, update to the new tool's primary setting (prefer gm.toolSettings, else first available)
         const primary =
-          availableToolSettings.find((opt) => opt.id === "gm.toolSettings") ??
-          availableToolSettings[0];
+          nextSettings[0];
         return primary ? { kind: "option", id: primary.id } : undefined;
       });
     }
@@ -187,22 +211,6 @@ export function Layout({ running }: LayoutProps) {
   const pickToolFromMore = (id: string) => {
     setSwappedToolId(id);
     handleToolChange(id);
-  };
-
-  const toggleToolStar = (id: string) => {
-    setToolFavourites((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) {
-        next.delete(id);
-      } else {
-        if (next.size >= MAX_FAVOURITE_TOOLS) {
-          const [first] = next;
-          if (first) next.delete(first);
-        }
-        next.add(id);
-      }
-      return next;
-    });
   };
 
   const toggleSettingStar = (id: string) => {
@@ -251,6 +259,16 @@ export function Layout({ running }: LayoutProps) {
     }
   };
 
+  const toggleBuilding = () => {
+    setBuilding((curr) => {
+      const next = !curr;
+      if (!next) {
+        setOpenView(undefined);
+      }
+      return next;
+    });
+  };
+
   const tiles = WORKSPACES.map(({ main: mainId, ...tile }) => ({
     ...tile,
     active: tile.id === workspace,
@@ -276,37 +294,45 @@ export function Layout({ running }: LayoutProps) {
         customContent={custom?.render()}
       />
 
-      {/* 2. Header: Eye button, Workspaces, Header Tools */}
+      {/* 2. Header: Eye button, Workspaces, Header Tools, History, Hammer */}
       <Header
         running={running}
         hidden={hidden}
         glass={glass}
-        workspace={workspace}
-        space={space}
+        building={building}
         tools={workspaceTools}
         activeTool={ui.activeTool}
         favourites={toolFavourites}
         isToolsOpen={openView?.kind === "tools"}
+        isHistoryOpen={openView?.kind === "option" && openView.id === "app.history"}
         swappedToolId={swappedToolId}
         onToggleHidden={() => setHidden(!hidden)}
         onToggleGlass={() => setGlass(!glass)}
+        onToggleBuilding={toggleBuilding}
         onPickTool={pickHeaderTool}
         onToggleMoreTools={toggleMoreTools}
+        onToggleHistory={() => toggleOption("app.history")}
       />
 
       {/* 3. Right Pane Tool Settings */}
-      <div className="shell__fade">
-        <ToolSettings
-          options={workspaceOptions}
-          activeOptionId={openView?.kind === "option" ? openView.id : undefined}
-          activeTool={activeTool?.id}
-          favourites={settingFavourites}
-          isMoreOpen={openView?.kind === "settings"}
-          swappedSettingId={swappedSettingId}
-          onSelectOption={toggleOption}
-          onToggleMore={toggleMoreSettings}
-        />
-      </div>
+      {building && (
+        <div className="shell__fade">
+          <ToolSettings
+            options={workspaceOptions}
+            activeOptionId={openView?.kind === "option" ? openView.id : undefined}
+            activeTool={activeTool?.id}
+            favourites={settingFavourites}
+            isMoreOpen={openView?.kind === "settings"}
+            swappedSettingId={swappedSettingId}
+            build={build}
+            world={running.kernel.world}
+            commands={running.kernel.commands}
+            selected={selectedEids}
+            onSelectOption={toggleOption}
+            onToggleMore={toggleMoreSettings}
+          />
+        </div>
+      )}
 
       {/* 4. Content: Overlays (Settings Menu, Floating Panels, Perf HUD) */}
       <Content
@@ -317,12 +343,11 @@ export function Layout({ running }: LayoutProps) {
         mainOption={main}
         glass={glass}
         tiles={tiles}
-        openView={openView}
+        openView={building ? openView : undefined}
         openOption={openOption}
         tools={workspaceTools}
         activeTool={ui.activeTool}
-        toolFavourites={toolFavourites}
-        settings={workspaceOptions}
+        settings={availableToolSettings.length > 0 ? availableToolSettings : workspaceOptions}
         settingFavourites={settingFavourites}
         perf={perf}
         onCloseSettings={leaveSettings}
@@ -332,7 +357,6 @@ export function Layout({ running }: LayoutProps) {
           switchTo(id);
         }}
         onPickTool={pickToolFromMore}
-        onToggleToolStar={toggleToolStar}
         onSelectOption={selectSettingFromMore}
         onToggleSettingStar={toggleSettingStar}
       />

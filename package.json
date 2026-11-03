@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "supersim",
   "private": true,
   "version": "0.1.0",
@@ -24,7 +24,6 @@
   "dependencies": {
     "@sim/brush-kit": "workspace:*",
     "@sim/client": "workspace:*",
-    "@sim/brushes": "workspace:*",
     "@sim/core": "workspace:*",
     "@sim/plugin-age": "workspace:*",
     "@sim/plugin-assistant": "workspace:*",

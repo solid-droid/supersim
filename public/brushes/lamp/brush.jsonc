@@ -1,0 +1,67 @@
+{
+  "label": "Lamp posts",
+  "icon": "lamp",
+  "group": "props",
+  "shape": "polyline",
+  "spacing": 1,
+  "material": "wood",
+  "settings": [
+    {
+      "Group": "Transform",
+      "Description": "Transform settings for the lamp posts",
+      "options": [
+        {
+          "data": ["height", "spacing"]
+        }
+      ]
+    },
+    {
+      "Group": "Palette",
+      "Description": "Colour palette for the lamp posts",
+      "options": [
+        {
+          "data": ["post", "lantern"]
+        }
+      ]
+    }
+  ],
+  "tunables": {
+    "spacing": {
+      "type": "float",
+      "default": 8,
+      "min": 2,
+      "max": 30,
+      "unit": "m"
+    },
+    "height": {
+      "type": "float",
+      "default": 2.8,
+      "min": 1,
+      "max": 6,
+      "unit": "m"
+    },
+    "post": {
+      "type": "color",
+      "default": "#3b3a38"
+    },
+    "lantern": {
+      "type": "color",
+      "default": "#ffe0a0"
+    }
+  },
+  "presets": [
+    {
+      "id": "iron",
+      "label": "Iron",
+      "values": {}
+    },
+    {
+      "id": "wood",
+      "label": "Wood",
+      "values": {
+        "post": "#6b4f37",
+        "height": 2.4
+      }
+    }
+  ]
+}

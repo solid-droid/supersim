@@ -1,5 +1,4 @@
 import * as kit from "@sim/brush-kit";
-import { BUILT_IN_BRUSHES, builtInSources } from "@sim/brushes";
 import { definePlugin, err, ok, type ProjectService } from "@sim/core";
 import type { BuildService } from "@sim/plugin-build";
 import type { UiRegistry } from "@sim/ui";
@@ -31,6 +30,14 @@ const TSCONFIG = `{
 }
 `;
 
+interface LoadedBuiltIn {
+  readonly id: string;
+  readonly data: string;
+  readonly module: kit.BrushModule;
+  readonly folder: string;
+  readonly files: Record<string, string>;
+}
+
 export const brushesModule = definePlugin({
   setup(ctx) {
     const build = ctx.use<BuildService>("build");
@@ -42,9 +49,10 @@ export const brushesModule = definePlugin({
       for (const listener of listeners) listener();
     };
 
-    const builtIns = new Map(BUILT_IN_BRUSHES.map((brush) => [brush.id, brush]));
+    const builtIns = new Map<string, LoadedBuiltIn>();
     const infos = new Map<string, BrushInfo>();
     const registered = new Map<string, () => void>();
+
     const register = (
       id: string,
       data: string,
@@ -72,11 +80,11 @@ export const brushesModule = definePlugin({
       registered.set(id, build.addFamily(family.value));
       infos.set(id, { ...info, label: family.value.label });
     };
+
     const registerBuiltIn = (id: string) => {
       const brush = builtIns.get(id);
       if (brush) register(id, brush.data, brush.module, { id, source: "built-in", folder: brush.folder });
     };
-    for (const id of builtIns.keys()) registerBuiltIn(id);
 
     // The project's own brushes: game master builds compile them (player builds get them compiled, published).
     const loader =
@@ -86,6 +94,7 @@ export const brushesModule = definePlugin({
     const projectFolder = (id: string) =>
       `${project?.location.startsWith("data/") ? `${project.location}/` : ""}${BRUSHES_FOLDER}/${id}`;
     const projectIds = new Set<string>();
+
     const reload = async () => {
       if (!loader) return;
       const loaded = await loader.loadAll();
@@ -109,6 +118,7 @@ export const brushesModule = definePlugin({
       for (const id of edits.keys()) await previewEdits(id);
       changed();
     };
+
     /** Unsaved edits per brush (file name → text): previewed live, written only by save. */
     const edits = new Map<string, Record<string, string>>();
     const previewEdits = async (id: string) => {
@@ -121,10 +131,12 @@ export const brushesModule = definePlugin({
       projectIds.add(id);
       changed();
     };
-    /** A brush's files as text: unsaved edits over the project's files, or a built-in's sources. */
+
+    /** A brush's files as text: unsaved edits over the project's files, or catalog brush sources. */
     const filesOf = async (id: string): Promise<Record<string, string>> => {
       const files: Record<string, string> = {};
-      if (infos.get(id)?.source === "built-in") Object.assign(files, await builtInSources(id));
+      const builtIn = builtIns.get(id);
+      if (builtIn?.files) Object.assign(files, builtIn.files);
       else {
         const listed = await fs.list(`${BRUSHES_FOLDER}/${id}`);
         if (listed.ok)
@@ -135,6 +147,7 @@ export const brushesModule = definePlugin({
       }
       return { ...files, ...edits.get(id) };
     };
+
     const freeId = (name: string) => {
       const slug =
         name
@@ -146,7 +159,77 @@ export const brushesModule = definePlugin({
       for (let n = 2; infos.has(id); n++) id = `${slug}-${n}`;
       return id;
     };
+
+    /** Loads external catalog brushes dynamically via HTTP fetch without bundling them into JS. */
+    const loadCatalog = async () => {
+      if (!loader || typeof fetch === "undefined") return;
+      try {
+        const res = await fetch("./brushes/catalog.json");
+        if (!res.ok) return;
+        const catalog: Array<{ id: string; label: string; group: string; files: string[] }> = await res.json();
+        for (const item of catalog) {
+          try {
+            const jsoncRes = await fetch(`./brushes/${item.id}/brush.jsonc`);
+            if (!jsoncRes.ok) continue;
+            const dataText = await jsoncRes.text();
+            const files: Record<string, string> = { "brush.jsonc": dataText };
+            for (const f of item.files) {
+              if (f === "brush.jsonc") continue;
+              const fRes = await fetch(`./brushes/${item.id}/${f}`);
+              if (fRes.ok) files[f] = await fRes.text();
+            }
+            const loaded = await loader.preview(item.id, files);
+            if (loaded.module && loaded.data) {
+              builtIns.set(item.id, {
+                id: item.id,
+                data: loaded.data,
+                module: loaded.module,
+                folder: `brushes/${item.id}`,
+                files,
+              });
+              register(item.id, loaded.data, loaded.module, {
+                id: item.id,
+                source: "built-in",
+                folder: `brushes/${item.id}`,
+              });
+            }
+          } catch (err) {
+            console.warn(`Could not load catalog brush ${item.id}:`, err);
+          }
+        }
+        changed();
+      } catch {
+        // Fetch not available or running outside web host
+      }
+    };
+
+    /** Imports a brush directly into the project from in-app files (.jsonc, .ts). */
+    const importBrush = async (
+      files: Record<string, string>,
+    ): Promise<{ ok: true; value: string } | { ok: false; error: string }> => {
+      const dataText = files["brush.jsonc"];
+      if (!dataText) return err("brush.jsonc is missing from imported files");
+      if (!files["brush.ts"]) return err("brush.ts is missing from imported files");
+
+      const parsed = parseBrushData(dataText);
+      const name = parsed.ok ? parsed.value.label : "imported-brush";
+      const id = freeId(name);
+
+      for (const [filename, content] of Object.entries(files)) {
+        const written = await fs.write(`${BRUSHES_FOLDER}/${id}/${filename}`, content);
+        if (!written.ok) return written;
+      }
+      if (!(await fs.read(`${BRUSHES_FOLDER}/tsconfig.json`)).ok) {
+        await fs.write(`${BRUSHES_FOLDER}/tsconfig.json`, TSCONFIG);
+      }
+
+      await reload();
+      return ok(id);
+    };
+
     void reload();
+    void loadCatalog();
+
     // Saved in VS Code (or anywhere): the brush reloads and its strokes rebuild.
     const stopWatching = fs.watch?.((changes) => {
       if (changes.some((change) => change.path.startsWith(`${BRUSHES_FOLDER}/`))) void reload();
@@ -202,7 +285,8 @@ export const brushesModule = definePlugin({
         const source = infos.get(from);
         if (!source) return err(`there is no brush "${from}"`);
         let files: Record<string, string> = {};
-        if (source.source === "built-in") files = await builtInSources(from);
+        const builtIn = builtIns.get(from);
+        if (builtIn?.files) files = { ...builtIn.files };
         else {
           const listed = await fs.list(`${BRUSHES_FOLDER}/${from}`);
           if (!listed.ok) return err(listed.error);
@@ -235,6 +319,8 @@ export const brushesModule = definePlugin({
         listeners.add(listener);
         return () => listeners.delete(listener);
       },
+      importBrush,
+      loadCatalog,
     };
     ctx.provide("brushes", service);
 
@@ -257,6 +343,13 @@ export const brushesModule = definePlugin({
               id: "brushes.files",
               workspace: LIBRARY,
               label: "Library",
+              icon: Paintbrush,
+              order: 45,
+              body: () => <LibraryTable {...deps} />,
+            }),
+            ui.addOption({
+              id: "brushes.library",
+              label: "Brushes",
               icon: Paintbrush,
               order: 45,
               body: () => <LibraryTable {...deps} />,

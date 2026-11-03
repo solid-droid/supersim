@@ -1,6 +1,36 @@
-﻿import { generateWall } from "@sim/brushes/wall";
+import { createRequire } from "node:module";
 import type { StrokeView } from "@sim/plugin-build";
 import { describe, expect, it } from "vitest";
+
+const req = createRequire(import.meta.url);
+const fs = req("node:fs") as typeof import("node:fs");
+const path = req("node:path") as typeof import("node:path");
+const sucrase = req("sucrase") as typeof import("sucrase");
+
+function loadWallBrush() {
+  const file = path.resolve(process.cwd(), "public/brushes/wall/brush.ts");
+  const code = fs.readFileSync(file, "utf8");
+  const js = sucrase.transform(code, { transforms: ["typescript", "imports"] }).code;
+  const exports: Record<string, unknown> = {};
+  new Function("exports", "require", js)(exports, (s: string) => {
+    if (s.endsWith("/steps.ts") || s.endsWith("./steps.ts")) {
+      const stepsCode = fs.readFileSync(path.resolve(process.cwd(), "public/brushes/road/steps.ts"), "utf8");
+      const stepsJs = sucrase.transform(stepsCode, { transforms: ["typescript", "imports"] }).code;
+      const stepsExp: Record<string, unknown> = {};
+      new Function("exports", "require", stepsJs)(stepsExp, () => ({}));
+      return stepsExp;
+    }
+    return {};
+  });
+  return exports as {
+    generateWall: (
+      stroke: StrokeView,
+      heightAt: (x: number, z: number) => number,
+      crossings?: readonly unknown[],
+      native?: unknown,
+    ) => Array<{ key: string; colour: string; position: readonly [number, number, number]; scale?: readonly [number, number, number] }>;
+  };
+}
 
 const stroke = (points: StrokeView["points"], params = {}): StrokeView => ({
   uid: "w",
@@ -14,6 +44,7 @@ const stroke = (points: StrokeView["points"], params = {}): StrokeView => ({
 
 describe("native (WASM) stones", () => {
   it("lays exactly the stones the TypeScript generator lays, and says how much faster it is", async () => {
+    const { generateWall } = loadWallBrush();
     const { readFileSync } = await import("node:fs");
     const { loadNative } = await import("./native.ts");
     const native = await loadNative(readFileSync(new URL("../native/sim_native.wasm", import.meta.url)));

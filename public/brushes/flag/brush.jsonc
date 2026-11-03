@@ -1,0 +1,62 @@
+{
+  "label": "Flags",
+  "icon": "flag",
+  "group": "props",
+  "shape": "polyline",
+  "spacing": 1,
+  "material": "cloth",
+  "settings": [
+    {
+      "Group": "Transform",
+      "Description": "Transform settings for the flags",
+      "options": [
+        {
+          "data": ["height"]
+        }
+      ]
+    },
+    {
+      "Group": "Palette",
+      "Description": "Colour palette for the flags",
+      "options": [
+        {
+          "data": ["cloth"]
+        }
+      ]
+    }
+  ],
+  "tunables": {
+    "height": {
+      "type": "float",
+      "default": 5,
+      "min": 2,
+      "max": 12,
+      "unit": "m"
+    },
+    "cloth": {
+      "type": "color",
+      "default": "#b8433a"
+    }
+  },
+  "presets": [
+    {
+      "id": "red",
+      "label": "Red",
+      "values": {}
+    },
+    {
+      "id": "blue",
+      "label": "Blue",
+      "values": {
+        "cloth": "#3a5fb8"
+      }
+    },
+    {
+      "id": "gold",
+      "label": "Gold",
+      "values": {
+        "cloth": "#d9a73a"
+      }
+    }
+  ]
+}

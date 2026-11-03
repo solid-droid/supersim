@@ -123,19 +123,17 @@ export function Tools({
 }: ToolsProps) {
   if (tools.length === 0) return null;
 
-  const { displayTools, hasMore } = getVisibleTools(tools, favourites, swappedToolId);
+  const { displayTools } = getVisibleTools(tools, favourites, swappedToolId);
 
   return (
     <div className="sim-row shell__tools">
-      {hasMore && (
-        <FloatButton
-          icon={Ellipsis}
-          label="All tools"
-          dashed
-          active={isToolsOpen}
-          onClick={onToggleMoreTools}
-        />
-      )}
+      <FloatButton
+        icon={Ellipsis}
+        label="Brushes"
+        dashed
+        active={isToolsOpen}
+        onClick={onToggleMoreTools}
+      />
       {displayTools.map((tool) => (
         <FloatButton
           key={tool.id}

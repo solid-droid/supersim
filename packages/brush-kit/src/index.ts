@@ -1,4 +1,4 @@
-﻿/**
+/**
  * The brush kit: what a brush's `brush.ts` imports (docs/supersim/brushes.md). Types for strokes, pieces and the
  * context, and small helpers every brush may share. Kept free of engine internals so brushes stay plain files.
  */
@@ -113,6 +113,22 @@ export interface TunableData {
   readonly description?: string;
 }
 
+/** One option inside a setting group in brush.jsonc. */
+export interface BrushSettingOption {
+  readonly label?: string;
+  readonly data: readonly string[];
+}
+
+/** One setting group in brush.jsonc (e.g. Transform, Palette, Appearance). */
+export interface BrushSettingGroup {
+  readonly Group?: string;
+  readonly group?: string;
+  readonly icon?: string;
+  readonly Description?: string;
+  readonly description?: string;
+  readonly options?: readonly BrushSettingOption[];
+}
+
 /** brush.jsonc */
 export interface BrushData {
   readonly label: string;
@@ -126,6 +142,7 @@ export interface BrushData {
   readonly spacing?: number;
   readonly material?: string;
   readonly reactions?: readonly { readonly with: string; readonly make: string }[];
+  readonly settings?: readonly BrushSettingGroup[];
   readonly tunables?: Readonly<Record<string, TunableData>>;
   readonly presets?: readonly {
     readonly id: string;

@@ -1,0 +1,157 @@
+[
+  {
+    "id": "building",
+    "label": "Building",
+    "group": "structure",
+    "files": [
+      "brush.jsonc",
+      "brush.ts",
+      "footprint.ts"
+    ]
+  },
+  {
+    "id": "door",
+    "label": "Doors",
+    "group": "structure",
+    "files": [
+      "brush.jsonc",
+      "brush.ts"
+    ]
+  },
+  {
+    "id": "flag",
+    "label": "Flags",
+    "group": "props",
+    "files": [
+      "brush.jsonc",
+      "brush.ts"
+    ]
+  },
+  {
+    "id": "flowers",
+    "label": "Flowers",
+    "group": "nature",
+    "files": [
+      "brush.jsonc",
+      "brush.ts"
+    ]
+  },
+  {
+    "id": "herd",
+    "label": "Animals",
+    "group": "life",
+    "files": [
+      "brush.jsonc",
+      "brush.ts"
+    ]
+  },
+  {
+    "id": "lamp",
+    "label": "Lamp posts",
+    "group": "props",
+    "files": [
+      "brush.jsonc",
+      "brush.ts"
+    ]
+  },
+  {
+    "id": "line",
+    "label": "Fence line",
+    "group": "structure",
+    "files": [
+      "brush.jsonc",
+      "brush.ts"
+    ]
+  },
+  {
+    "id": "pond",
+    "label": "Pond",
+    "group": "ground",
+    "files": [
+      "brush.jsonc",
+      "brush.ts"
+    ]
+  },
+  {
+    "id": "road",
+    "label": "Mud road",
+    "group": "ground",
+    "files": [
+      "brush.jsonc",
+      "brush.ts",
+      "steps.ts"
+    ]
+  },
+  {
+    "id": "sculpt.flatten",
+    "label": "Flatten ground",
+    "group": "ground",
+    "files": [
+      "brush.jsonc",
+      "brush.ts"
+    ]
+  },
+  {
+    "id": "sculpt.lower",
+    "label": "Lower ground",
+    "group": "ground",
+    "files": [
+      "brush.jsonc",
+      "brush.ts"
+    ]
+  },
+  {
+    "id": "sculpt.raise",
+    "label": "Raise ground",
+    "group": "ground",
+    "files": [
+      "brush.jsonc",
+      "brush.ts"
+    ]
+  },
+  {
+    "id": "sculpt.smooth",
+    "label": "Smooth ground",
+    "group": "ground",
+    "files": [
+      "brush.jsonc",
+      "brush.ts"
+    ]
+  },
+  {
+    "id": "tree",
+    "label": "Trees",
+    "group": "nature",
+    "files": [
+      "brush.jsonc",
+      "brush.ts"
+    ]
+  },
+  {
+    "id": "wall",
+    "label": "Stone wall",
+    "group": "structure",
+    "files": [
+      "brush.jsonc",
+      "brush.ts"
+    ]
+  },
+  {
+    "id": "window",
+    "label": "Windows",
+    "group": "structure",
+    "files": [
+      "brush.jsonc",
+      "brush.ts"
+    ]
+  },
+  {
+    "id": "zone",
+    "label": "Zone",
+    "group": "world",
+    "files": [
+      "brush.jsonc",
+      "brush.ts"
+    ]
+  }
+]

@@ -1,4 +1,4 @@
-﻿import { defineComponent, defineEvent, type PluginEntry, type Result } from "@sim/core";
+import { defineComponent, defineEvent, type PluginEntry, type Result } from "@sim/core";
 import type { ShapeKind } from "@sim/plugin-render";
 import { type Fields, type Infer, type StructSchema, s } from "@sim/schema";
 import type { LucideIcon } from "lucide-react";
@@ -132,6 +132,7 @@ export interface Family {
   readonly icon?: LucideIcon;
   readonly group?: string;
   readonly shape: StrokeShape;
+  readonly settings?: readonly import("@sim/brush-kit").BrushSettingGroup[];
   /** What can be tuned (in the Work Bench) and its defaults; generators read the values from `stroke.params`. */
   readonly tunables?: StructSchema<Fields>;
   /** Built-in presets (read-only references; the first is the default). A stroke's variant names its preset. */

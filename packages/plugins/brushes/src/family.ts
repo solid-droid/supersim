@@ -81,7 +81,7 @@ export function familyFrom(id: string, dataText: string, module: BrushModule): R
   }
   const tunables = Object.keys(fields).length > 0 ? s.struct(fields as Fields) : undefined;
   const defaults = (tunables?.default() ?? {}) as Record<string, unknown>;
-  const { label, group, spacing, material, reactions, presets } = data.value;
+  const { label, group, spacing, material, reactions, presets, settings } = data.value;
   const ground: GroundOp | undefined = module.ground;
   const family: Family = {
     id,
@@ -93,6 +93,7 @@ export function familyFrom(id: string, dataText: string, module: BrushModule): R
     ...(spacing !== undefined ? { spacing } : {}),
     ...(material !== undefined ? { material } : {}),
     ...(reactions !== undefined ? { reactions } : {}),
+    ...(settings !== undefined ? { settings } : {}),
     ...(tunables ? { tunables } : {}),
     ...(presets !== undefined ? { presets } : {}),
     ...(module.initialParams ? { initialParams: module.initialParams } : {}),

@@ -1,43 +1,48 @@
 import { FloatButton, type ToolDef } from "@sim/ui";
-import { CircleDot, Eye, EyeOff } from "lucide-react";
+import { CircleDot, Eye, EyeOff, Hammer, History } from "lucide-react";
 import type { Running } from "../../boot.ts";
-import type { Workspace } from "../workspaces/index.ts";
 import { Tools } from "./components/tools.tsx";
 
 export interface HeaderProps {
   readonly running: Running;
   readonly hidden: boolean;
   readonly glass: boolean;
-  readonly workspace: string;
-  readonly space?: Workspace | undefined;
+  readonly building: boolean;
   readonly tools: readonly ToolDef[];
   readonly activeTool?: string | undefined;
   readonly favourites: ReadonlySet<string>;
   readonly isToolsOpen: boolean;
+  readonly isHistoryOpen: boolean;
   readonly swappedToolId?: string | undefined;
   onToggleHidden(): void;
   onToggleGlass(): void;
+  onToggleBuilding(): void;
   onPickTool(id: string): void;
   onToggleMoreTools(): void;
+  onToggleHistory(): void;
 }
 
 /**
  * Top header row:
- * - Left: Eye button (show/hide tools), Workspaces button (switch World Builder / Settings).
- * - Right: Dynamic tools row (up to 7 tools on desktop).
+ * - Left: Eye button (show/hide buttons), Workspaces button.
+ * - Right: History button + Build hammer button (hide/show tools), plus dynamic tools row.
  */
 export function Header({
   hidden,
   glass,
+  building,
   tools,
   activeTool,
   favourites,
   isToolsOpen,
+  isHistoryOpen,
   swappedToolId,
   onToggleHidden,
   onToggleGlass,
+  onToggleBuilding,
   onPickTool,
   onToggleMoreTools,
+  onToggleHistory,
 }: HeaderProps) {
   return (
     <>
@@ -59,8 +64,26 @@ export function Header({
         </span>
       </div>
 
+      {/* Top Right Controls: History (before Hammer) + Build Hammer Toggle */}
+      <div className="shell__fade shell__top-right">
+        {building && (
+          <FloatButton
+            icon={History}
+            label="History"
+            active={isHistoryOpen}
+            onClick={onToggleHistory}
+          />
+        )}
+        <FloatButton
+          icon={Hammer}
+          label={building ? "Hide tools and settings" : "Show tools and settings"}
+          active={building}
+          onClick={onToggleBuilding}
+        />
+      </div>
+
       {/* Dynamic Tools in Header (desktop right side buttons) */}
-      {tools.length > 0 && (
+      {building && tools.length > 0 && (
         <div className="shell__fade">
           <Tools
             tools={tools}

@@ -1,0 +1,29 @@
+{
+  "label": "Flatten ground",
+  "icon": "minus",
+  "group": "ground",
+  "shape": "polyline",
+  "spacing": 1,
+  "material": "earth",
+  "settings": [
+    {
+      "Group": "Transform",
+      "Description": "Transform settings for flattening ground",
+      "options": [
+        {
+          "data": ["radius"]
+        }
+      ]
+    }
+  ],
+  "tunables": {
+    "radius": {
+      "type": "float",
+      "default": 5,
+      "min": 0.5,
+      "max": 40,
+      "unit": "m",
+      "description": "How far from the line the ground changes"
+    }
+  }
+}
