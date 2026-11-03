@@ -2,7 +2,7 @@ import { definePlugin, type PluginEntry, type ProjectService } from "@sim/core";
 import type { HubCall } from "@sim/plugin-assistant";
 import type { AgentBridge } from "@sim/plugin-mcp";
 import { createUiRegistry, type UiRegistry } from "@sim/ui";
-import { createViewHost } from "./engine/view-host.ts";
+import { createViewHost } from "../engine/view-host.ts";
 
 export interface Host {
   readonly entry: PluginEntry;

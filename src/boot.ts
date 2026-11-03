@@ -1,11 +1,14 @@
 import { type Counter, createKernel, loadWorld, parseJsonc, type SimKernel } from "@sim/core";
 import type { UiRegistry } from "@sim/ui";
-import { createAgentBridge } from "./agent-bridge.ts";
 import { CLIENT_BUILD, clientPlugins } from "./builds/client.ts";
 import { getRendererBackend, startFrameLoop } from "./engine/index.ts";
-import { createHost } from "./host.ts";
-import { createBrowserPlatform, guessTier } from "./platform/browser.ts";
-import { connectProject } from "./project.ts";
+import {
+  connectProject,
+  createAgentBridge,
+  createBrowserPlatform,
+  createHost,
+  guessTier,
+} from "./platform/index.ts";
 
 export interface Running {
   readonly kernel: SimKernel;
@@ -20,9 +23,8 @@ export interface Running {
   stop(): void;
 }
 
-/** Starts the client build (game master or player) on a canvas and runs the frame loop until `stop()`. */
+/** Starts the client build on a canvas and runs the frame loop until `stop()`. */
 export async function boot(canvas: HTMLCanvasElement): Promise<Running> {
-  // System timing starts off (it allocates a little per run in V8); the perf overlay turns it on while open.
   const project = await connectProject();
   const platform = createBrowserPlatform(project.fs);
   const kernel = createKernel({ build: CLIENT_BUILD, platform, author: "local", profile: false });
@@ -43,7 +45,6 @@ export async function boot(canvas: HTMLCanvasElement): Promise<Running> {
       console.error(`plugin ${status.id} ${status.state}: ${status.reason ?? ""}`);
   }
   kernel.setTier(guessTier(platform));
-  // The player build has no file tools: it reads the game's settings and world once, read-only (P7.11).
   if (CLIENT_BUILD === "player") await loadGame(kernel);
 
   const frames = kernel.profiler.counter("app.frames");
@@ -66,7 +67,7 @@ export async function boot(canvas: HTMLCanvasElement): Promise<Running> {
   };
 }
 
-/** Reads settings.jsonc and world.jsonc of the game into the kernel (player builds; game masters use the files plugin). */
+/** Reads settings.jsonc and world.jsonc into the kernel. */
 async function loadGame(kernel: SimKernel): Promise<void> {
   const read = async (file: string) => {
     const text = await kernel.platform.fs.read(file);

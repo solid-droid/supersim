@@ -1,11 +1,9 @@
-﻿import type { Build, PluginEntry } from "@sim/core";
+import type { Build, PluginEntry } from "@sim/core";
 import { agePlugin } from "@sim/plugin-age";
 import { assistantPlugin } from "@sim/plugin-assistant";
-import { audioPlugin } from "@sim/plugin-audio";
 import { brushesPlugin } from "@sim/plugin-brushes";
 import { buildPlugin } from "@sim/plugin-build";
 import { cameraPlugin } from "@sim/plugin-camera";
-
 import { combatPlugin } from "@sim/plugin-combat";
 import { fieldsPlugin } from "@sim/plugin-fields";
 import { filesPlugin } from "@sim/plugin-files";
@@ -30,7 +28,7 @@ import { workbenchPlugin } from "@sim/plugin-workbench";
 import { worldPlugin } from "@sim/plugin-world";
 import { zonesPlugin } from "@sim/plugin-zones";
 
-/** Plugins in the game master build: everything, including the game master tools. */
+/** Plugins in the game master build: everything, including the game master tools (sound removed). */
 const GM: readonly PluginEntry[] = [
   renderPlugin,
   worldPlugin,
@@ -53,7 +51,6 @@ const GM: readonly PluginEntry[] = [
   fieldsPlugin,
   zonesPlugin,
   groundPlugin,
-  audioPlugin,
   gmPlugin,
   playersPlugin,
   publishPlugin,
@@ -63,7 +60,7 @@ const GM: readonly PluginEntry[] = [
   workbenchPlugin,
 ];
 
-/** Plugins in the player build: no `gmOnly` plugins, so builder code isn't shipped to players. */
+/** Plugins in the player build: no `gmOnly` plugins, so builder code isn't shipped to players (sound removed). */
 const PLAYER: readonly PluginEntry[] = [
   renderPlugin,
   worldPlugin,
@@ -86,7 +83,6 @@ const PLAYER: readonly PluginEntry[] = [
   fieldsPlugin,
   zonesPlugin,
   groundPlugin,
-  audioPlugin,
 ];
 
 /** Which client build this bundle is (set at build time with VITE_SIM_BUILD; development defaults to gm). */

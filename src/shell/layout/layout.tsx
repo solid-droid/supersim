@@ -1,4 +1,3 @@
-import type { PlayerService } from "@sim/plugin-player";
 import { EVERY_WORKSPACE, inWorkspace, WORLD } from "@sim/ui";
 import { type MouseEvent, useEffect, useReducer, useState } from "react";
 import type { Running } from "../../boot.ts";
@@ -37,25 +36,19 @@ export interface LayoutProps {
 }
 
 /**
- * The unified shell layout:
- * - Dynamically loads tools and settings based on current workspace.
- * - Dynamically updates tool-settings based on the selected active tool.
- * - Enforces max 7 tools visible in the header, hiding remainder in "More".
- * - Enforces max 4 settings visible in the right pane, hiding remainder in "More".
- * - Uses Header, Container, Content, and Footer components.
+ * Clean Shell Layout:
+ * - World Builder and tools/settings associated with it
+ * - Rendering logic & optimizations
+ * - Brushes, brush kits and settings for World Builder
+ * - Settings menu
+ * - Eye button to show/hide tools
  */
 export function Layout({ running }: LayoutProps) {
   const { ui } = running;
   const [hidden, setHidden] = useState(false);
   const [glass, setGlass] = useState(false);
-  const player = running.use<PlayerService>("player");
-  const [playing, setPlaying] = useState(player?.playing ?? false);
-
-  useEffect(() => player?.subscribe(() => setPlaying(player.playing)), [player]);
-
   const [building, setBuilding] = useState(false);
   const [openView, setOpenView] = useState<OpenView>();
-  const [assistant, setAssistant] = useState(false);
   const [perf, setPerf] = useState(() => new URLSearchParams(window.location.search).has("perf"));
   const [toolFavourites, setToolFavourites] = useState<ReadonlySet<string>>(new Set());
   const [settingFavourites, setSettingFavourites] = useState<ReadonlySet<string>>(new Set());
@@ -64,13 +57,13 @@ export function Layout({ running }: LayoutProps) {
   useRegistry(running);
   useUndoKeys(running);
 
-  // 1. Dynamic Workspace configuration resolution
+  // 1. Dynamic Workspace configuration (World Builder / Settings)
   const workspace = ui.workspace;
   const space = WORKSPACES.find((tile) => tile.id === workspace);
   const options = ui.options();
   const main = space?.main ? options.find((option) => option.id === space.main) : undefined;
 
-  // 2. Dynamically pull tools for the current workspace
+  // 2. Dynamically pull tools for World Builder
   const workspaceTools = ui.tools().filter((tool) => inWorkspace(tool, workspace));
 
   // 3. Dynamically pull settings/options for current workspace
@@ -106,7 +99,6 @@ export function Layout({ running }: LayoutProps) {
 
   const activeTool = workspaceTools.find((tool) => tool.id === ui.activeTool);
   const openOption = openView?.kind === "option" ? options.find((opt) => opt.id === openView.id) : undefined;
-  const assistantOption = options.find((opt) => opt.id === "assistant.chat");
 
   const pickTool = (id: string) => {
     ui.setActiveTool(ui.activeTool === id ? undefined : id);
@@ -176,8 +168,6 @@ export function Layout({ running }: LayoutProps) {
       ),
   }));
 
-  const libraryOn = tiles.some((tile) => tile.id === "library" && !tile.disabled);
-
   return (
     <div
       className={`shell${hidden ? " shell--hidden" : ""}`}
@@ -190,15 +180,13 @@ export function Layout({ running }: LayoutProps) {
         customContent={custom?.render()}
       />
 
-      {/* 2. Header: Nav Bar + Right-side Tools */}
+      {/* 2. Header: Eye button, Workspaces, Build Mode, Header Tools */}
       <Header
         running={running}
         hidden={hidden}
         glass={glass}
         workspace={workspace}
         space={space}
-        libraryEnabled={libraryOn}
-        playing={playing}
         building={building}
         tools={workspaceTools}
         activeTool={ui.activeTool}
@@ -206,22 +194,12 @@ export function Layout({ running }: LayoutProps) {
         isToolsOpen={openView?.kind === "tools"}
         onToggleHidden={() => setHidden(!hidden)}
         onToggleGlass={() => setGlass(!glass)}
-        onSwitchWorkspace={switchTo}
-        onTogglePlayer={() => {
-          if (playing) player?.stop();
-          else {
-            switchTo(WORLD);
-            player?.start();
-          }
-          if (!player) setPlaying(!playing);
-          if (!playing) setBuildMode(false);
-        }}
         onToggleBuilding={() => setBuildMode(!building)}
         onPickTool={pickTool}
         onToggleMoreTools={toggleMoreTools}
       />
 
-      {/* 3. Right Pane Tool Settings (dynamically updated by active tool & workspace) */}
+      {/* 3. Right Pane Tool Settings */}
       {building && (
         <div className="shell__fade">
           <ToolSettings
@@ -236,7 +214,7 @@ export function Layout({ running }: LayoutProps) {
         </div>
       )}
 
-      {/* 4. Content: Overlapping Overlays (Glass, Floating Panels, Perf) */}
+      {/* 4. Content: Overlays (Settings Menu, Floating Panels, Perf HUD) */}
       <Content
         running={running}
         workspace={workspace}
@@ -266,15 +244,8 @@ export function Layout({ running }: LayoutProps) {
         onTogglePerf={() => setPerf(!perf)}
       />
 
-      {/* 5. Footer: Status Line + Floating Assistant */}
-      <Footer
-        running={running}
-        assistantOption={assistantOption}
-        isAssistantOpen={assistant}
-        showAssistant={Boolean(assistantOption && workspace !== "assistant")}
-        onToggleAssistant={() => setAssistant(!assistant)}
-        onCloseAssistant={() => setAssistant(false)}
-      />
+      {/* 5. Footer: Minimal Status Readout */}
+      <Footer running={running} />
     </div>
   );
 }

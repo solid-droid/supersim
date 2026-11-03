@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useEffect } from "react";
 import type { Running } from "../../boot.ts";
+import { setRendererPaused } from "../../engine/index.ts";
 
 export interface ContainerProps {
   readonly running: Running;
@@ -21,9 +22,7 @@ export function Container({
 }: ContainerProps) {
   // Pause world drawing when covered by another view
   useEffect(() => {
-    running
-      .use<{ setPaused(paused: boolean): void }>("render")
-      ?.setPaused(canvasType === "own" || canvasType === "page");
+    setRendererPaused(running, canvasType === "own" || canvasType === "page");
   }, [running, canvasType]);
 
   if (canvasType === "world") {

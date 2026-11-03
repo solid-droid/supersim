@@ -40,19 +40,16 @@
 
 /* Soft light scrollbar for dark / high-contrast containers */
 .perf,
-.workbench__code,
 textarea {
   scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
 }
 
 .perf::-webkit-scrollbar-thumb,
-.workbench__code::-webkit-scrollbar-thumb,
 textarea::-webkit-scrollbar-thumb {
   background-color: rgba(255, 255, 255, 0.2);
 }
 
 .perf::-webkit-scrollbar-thumb:hover,
-.workbench__code::-webkit-scrollbar-thumb:hover,
 textarea::-webkit-scrollbar-thumb:hover {
   background-color: rgba(255, 255, 255, 0.4);
 }
@@ -126,74 +123,6 @@ body {
   border-radius: 999px;
   padding: 2px 12px;
   cursor: pointer;
-}
-
-/* Assistant chat card (assistant plugin) */
-.assistant__log {
-  max-height: 320px;
-  overflow-y: auto;
-  margin: 6px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.assistant__user,
-.assistant__reply {
-  font-size: 12px;
-  padding: 6px 9px;
-  border-radius: 10px;
-  max-width: 90%;
-  white-space: pre-wrap;
-}
-.assistant__user {
-  align-self: flex-end;
-  background: rgb(47 111 159 / 12%);
-}
-.assistant__reply {
-  align-self: flex-start;
-  background: rgb(0 0 0 / 5%);
-}
-
-/* Library: brush table view */
-.library__search {
-  font: inherit;
-  width: 100%;
-  box-sizing: border-box;
-  margin: 2px 0 10px;
-  padding: 6px 14px;
-  border: 0.5px solid rgb(0 0 0 / 18%);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 70%);
-}
-.library__table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12.5px;
-}
-.library__table th {
-  text-align: left;
-  font-weight: 500;
-  font-size: 11px;
-  color: var(--sim-text-muted);
-  padding: 4px 8px;
-  border-bottom: 0.5px solid rgb(0 0 0 / 15%);
-}
-.library__table td {
-  padding: 7px 8px;
-  border-bottom: 0.5px solid rgb(0 0 0 / 7%);
-}
-.library__table tbody tr {
-  cursor: pointer;
-}
-.library__table tbody tr:hover {
-  background: rgb(255 255 255 / 45%);
-}
-.library__table tr[aria-selected="true"] {
-  background: var(--sim-accent-bg);
-}
-.library__folder {
-  color: var(--sim-text-muted);
-  font-size: 11px;
 }
 
 .graphics__option {

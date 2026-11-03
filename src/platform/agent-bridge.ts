@@ -1,4 +1,4 @@
-﻿import type { SqClient } from "@sim/client";
+import type { SqClient } from "@sim/client";
 import type { AgentBridge } from "@sim/plugin-mcp";
 
 /** The hub side of the "agent.bridge" service: tools registered as this app's commands, listed to MCP clients. */

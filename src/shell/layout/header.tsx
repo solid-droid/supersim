@@ -1,7 +1,6 @@
 import { FloatButton, WORLD, type ToolDef } from "@sim/ui";
-import { CircleDot, Eye, EyeOff, Folders, Hammer, Pause, Play } from "lucide-react";
+import { CircleDot, Eye, EyeOff, Hammer } from "lucide-react";
 import type { Running } from "../../boot.ts";
-import { SoundControl } from "../sound-control.tsx";
 import type { Workspace } from "../workspaces.ts";
 import { Tools } from "./components/tools.tsx";
 
@@ -11,8 +10,6 @@ export interface HeaderProps {
   readonly glass: boolean;
   readonly workspace: string;
   readonly space?: Workspace | undefined;
-  readonly libraryEnabled: boolean;
-  readonly playing: boolean;
   readonly building: boolean;
   readonly tools: readonly ToolDef[];
   readonly activeTool?: string | undefined;
@@ -20,8 +17,6 @@ export interface HeaderProps {
   readonly isToolsOpen: boolean;
   onToggleHidden(): void;
   onToggleGlass(): void;
-  onSwitchWorkspace(id: string): void;
-  onTogglePlayer(): void;
   onToggleBuilding(): void;
   onPickTool(id: string): void;
   onToggleMoreTools(): void;
@@ -29,17 +24,14 @@ export interface HeaderProps {
 
 /**
  * Top header row:
- * - Left: visibility toggle, workspace picker, library button, player mode, sound control.
- * - Right: build mode toggle, plus dynamic tools row (up to 7 tools on desktop).
+ * - Left: Eye button (show/hide tools), Workspaces button (switch World Builder / Settings).
+ * - Right: Build mode toggle, plus dynamic tools row (up to 7 tools on desktop).
  */
 export function Header({
-  running,
   hidden,
   glass,
   workspace,
   space,
-  libraryEnabled,
-  playing,
   building,
   tools,
   activeTool,
@@ -47,8 +39,6 @@ export function Header({
   isToolsOpen,
   onToggleHidden,
   onToggleGlass,
-  onSwitchWorkspace,
-  onTogglePlayer,
   onToggleBuilding,
   onPickTool,
   onToggleMoreTools,
@@ -70,20 +60,6 @@ export function Header({
             active={glass}
             onClick={onToggleGlass}
           />
-          <FloatButton
-            icon={Folders}
-            label={libraryEnabled ? "Library" : "Library (coming)"}
-            disabled={!libraryEnabled}
-            active={workspace === "library"}
-            onClick={() => onSwitchWorkspace(workspace === "library" ? WORLD : "library")}
-          />
-          <FloatButton
-            icon={playing ? Pause : Play}
-            label={playing ? "Leave player mode" : "Player mode"}
-            active={playing}
-            onClick={onTogglePlayer}
-          />
-          <SoundControl running={running} />
         </span>
       </div>
 
