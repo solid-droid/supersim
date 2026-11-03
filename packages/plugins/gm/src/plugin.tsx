@@ -1,4 +1,4 @@
-﻿import { createUlidSource, definePlugin, type Eid, Transform } from "@sim/core";
+import { createUlidSource, definePlugin, type Eid, Transform } from "@sim/core";
 import type { CameraService } from "@sim/plugin-camera";
 import { type RenderService, SHAPE_KINDS, Shape, type ShapeKind, type ViewHost } from "@sim/plugin-render";
 import type { UiRegistry } from "@sim/ui";
@@ -10,12 +10,12 @@ import {
   Eraser,
   type LucideIcon,
   MousePointerClick,
+  Move3d,
   Palette,
   Pyramid,
-  SlidersHorizontal,
   Timer,
-  ToggleRight,
   Triangle,
+  Wrench,
 } from "lucide-react";
 import { EntityState, GM_COMMANDS, readState } from "./commands.ts";
 import { createGizmo, type GizmoMode } from "./gizmo.ts";
@@ -29,9 +29,9 @@ import { ToolSettings } from "./tool-settings.tsx";
 export const TOOL_SETTINGS = "gm.toolSettings";
 const INSPECT = "gm.inspect";
 const PANELS = [
-  { panel: "tool", label: "Tool settings", icon: SlidersHorizontal, order: 0 },
-  { panel: "colour", label: "Colour", icon: Palette, order: 10 },
-  { panel: "utilities", label: "Utilities", icon: ToggleRight, order: 11 },
+  { panel: "tool", label: "Transform", icon: Move3d, order: 0 },
+  { panel: "colour", label: "Palette", icon: Palette, order: 10 },
+  { panel: "utilities", label: "Utils", icon: Wrench, order: 20 },
 ] as const;
 const ERASE = "gm.erase";
 
@@ -146,7 +146,12 @@ export const gmModule = definePlugin({
     };
 
     // What the next hand-placed shape gets: picked in the palette panel while a shape tool is picked (else a soft colour).
-    const nextShape: { colour: string | undefined; height: number } = { colour: undefined, height: 1 };
+    const nextShape = {
+      colour: undefined as string | undefined,
+      height: 1,
+      scale: 1,
+      rotation: 0,
+    };
     const place = (kind: ShapeKind, x: number, z: number) => {
       const uid = newUid();
       const colour = nextShape.colour ?? PALETTE[Math.floor(ctx.random.next() * 7)] ?? PALETTE[0];
@@ -156,7 +161,8 @@ export const gmModule = definePlugin({
         kind,
         colour,
         position: [x, 0, z] as const,
-        scale: [1, nextShape.height, 1] as const,
+        rotation: [0, nextShape.rotation, 0] as const,
+        scale: [nextShape.scale, nextShape.height, nextShape.scale] as const,
       };
       if (commands.issue("gm.spawn", { entities: [entity] }).ok) selection.set([world.eidOf(uid) ?? -1]);
     };

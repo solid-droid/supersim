@@ -14,7 +14,7 @@ export function registerAppOptions(running: Running): () => void {
       icon: History,
       pinned: true,
       order: 90,
-      body: () => <HistoryList running={running} />,
+      body: () => <HistoryList running={running} activeTool={running.ui.activeTool} />,
     }),
     running.ui.addOption({
       id: "app.camera",

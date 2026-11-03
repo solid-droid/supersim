@@ -1,10 +1,10 @@
-﻿import type { SectionPanel, UiRegistry } from "@sim/ui";
+import type { SectionPanel, UiRegistry } from "@sim/ui";
 import { Fragment, useEffect, useReducer } from "react";
 
 const EMPTY: Readonly<Record<SectionPanel, string>> = {
-  tool: "Pick a tool to set it up before you draw, or pick Inspect and tap something to change it.",
-  colour: "Pick a tool, or inspect something, to choose its colours here.",
-  utilities: "Pick a tool, or inspect something, to switch its extras (chimneys, clutter…) on or off here.",
+  tool: "Pick a tool to adjust its transform (position, scale, rotation, dimensions) before you draw.",
+  colour: "Pick a tool to choose its palette (color, theme, material) here.",
+  utilities: "Pick a building tool to configure its utils (floors, building type, extras) here.",
 };
 
 /**

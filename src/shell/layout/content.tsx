@@ -35,7 +35,6 @@ export interface ContentProps {
   onToggleToolStar(id: string): void;
   onSelectOption(id: string): void;
   onToggleSettingStar(id: string): void;
-  onTogglePerf(): void;
 }
 
 /**
@@ -71,7 +70,6 @@ export function Content({
   onToggleToolStar,
   onSelectOption,
   onToggleSettingStar,
-  onTogglePerf,
 }: ContentProps) {
   return (
     <>
@@ -103,7 +101,12 @@ export function Content({
       {openView && (
         <div className="shell__fade shell__panel">
           {openOption && (
-            <Panel icon={openOption.icon} title={openOption.label} onClose={onClosePanel}>
+            <Panel
+              key={`${openOption.id}-${activeTool ?? "none"}`}
+              icon={openOption.icon}
+              title={openOption.label}
+              onClose={onClosePanel}
+            >
               {openOption.body()}
             </Panel>
           )}
@@ -127,14 +130,12 @@ export function Content({
             <Panel icon={EllipsisVertical} title="More settings" onClose={onClosePanel}>
               <AllSettingsGrid
                 options={settings}
+                activeTool={activeTool}
                 favourites={settingFavourites}
-                showPerfOption={workspace === WORLD}
-                perfActive={perf}
                 onSelectOption={(id) => {
                   onSelectOption(id);
                 }}
                 onToggleStar={onToggleSettingStar}
-                onTogglePerf={onTogglePerf}
               />
             </Panel>
           )}

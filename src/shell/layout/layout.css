@@ -60,7 +60,7 @@
 .shell__tools {
   top: 15px;
   left: 120px;
-  right: 64px;
+  right: 14px;
   justify-content: flex-end;
 }
 .shell__options {

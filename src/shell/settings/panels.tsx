@@ -73,11 +73,130 @@ function describeStep(command: string, args: unknown): string {
   return command;
 }
 
-/** Every undo step, newest first, with undo and redo. */
-export function HistoryList({ running }: { readonly running: Running }) {
+/** Determines if a command step belongs to or was issued by the given tool */
+function matchesTool(step: { command: string; args: unknown }, toolId: string | undefined): boolean {
+  if (!toolId) return true;
+  const toolLower = toolId.toLowerCase();
+  const rawText = `${step.command} ${JSON.stringify(step.args ?? {})}`.toLowerCase();
+
+  // 1. Direct match with tool ID
+  if (rawText.includes(toolLower)) return true;
+
+  // 2. Extract base tool identifier (e.g. "gm.shape.box" -> "box", "build.wall@stone" -> "wall", "stone")
+  const segments = toolLower.split(/[._\-@]/).filter(Boolean);
+  const baseName = segments[segments.length - 1];
+  const familyName = segments[1] ?? baseName;
+
+  if (baseName && baseName.length >= 3 && rawText.includes(baseName)) {
+    return true;
+  }
+  if (familyName && familyName.length >= 3 && rawText.includes(familyName)) {
+    return true;
+  }
+
+  // 3. Inspect actions
+  if (toolLower.includes("inspect")) {
+    if (
+      step.command.startsWith("gm.set") ||
+      step.command === "gm.rename" ||
+      step.command === "build.setParams" ||
+      step.command.includes("inspect") ||
+      rawText.includes("inspect")
+    ) {
+      return true;
+    }
+  }
+
+  // 4. Erase actions
+  if (toolLower.includes("erase")) {
+    if (
+      step.command === "gm.delete" ||
+      step.command === "build.removeStroke" ||
+      rawText.includes("erase") ||
+      rawText.includes("delete")
+    ) {
+      return true;
+    }
+  }
+
+  // 5. Build/Stroke brush actions
+  if (step.command.startsWith("build.")) {
+    const args = step.args as {
+      family?: string;
+      preset?: string;
+      strokes?: { family?: string; variant?: string }[];
+    } | undefined;
+
+    if (
+      args?.family &&
+      (args.family === toolId || args.family === familyName || args.family === baseName)
+    ) {
+      return true;
+    }
+    if (
+      args?.preset &&
+      (args.preset === toolId || args.preset === familyName || args.preset === baseName)
+    ) {
+      return true;
+    }
+    if (
+      args?.strokes?.some(
+        (s) =>
+          s.family === toolId ||
+          s.family === familyName ||
+          s.family === baseName ||
+          s.variant === toolId ||
+          s.variant === baseName,
+      )
+    ) {
+      return true;
+    }
+    // Any build stroke command if active tool is a build tool
+    if (toolLower.startsWith("build.") || toolLower.includes("brush") || toolLower.includes("wall")) {
+      return true;
+    }
+  }
+
+  // 6. GM spawn actions
+  if (step.command === "gm.spawn") {
+    const args = step.args as { entities?: { kind?: string }[] } | undefined;
+    if (args?.entities?.some((e) => e.kind && (e.kind === baseName || toolLower.includes(e.kind)))) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+/** Every undo step, newest first, with undo/redo and tool-level vs global history tabs. */
+export function HistoryList({
+  running,
+  activeTool,
+}: {
+  readonly running: Running;
+  readonly activeTool?: string | undefined;
+}) {
+  const [, bump] = useReducer((n: number) => n + 1, 0);
+  useEffect(() => running.ui.subscribe(bump), [running]);
   useTicker(400);
+
+  const currentTool = activeTool ?? running.ui.activeTool;
+  const [tab, setTab] = useState<"tool" | "global">(() => (currentTool ? "tool" : "global"));
+
+  useEffect(() => {
+    if (currentTool) setTab("tool");
+    else setTab("global");
+  }, [currentTool]);
+
   const { commands } = running.kernel;
-  const steps = [...commands.history()].reverse();
+  const allSteps = [...commands.history()].reverse();
+
+  const toolSteps = currentTool
+    ? allSteps.filter((step) => matchesTool(step, currentTool))
+    : allSteps;
+
+  const steps = tab === "tool" && currentTool ? toolSteps : allSteps;
+
   return (
     <>
       <div className="sim-history__actions">
@@ -87,8 +206,32 @@ export function HistoryList({ running }: { readonly running: Running }) {
         <button type="button" disabled={!commands.canRedo()} onClick={() => commands.redo()}>
           redo
         </button>
+        {currentTool && (
+          <span style={{ marginLeft: "auto", display: "inline-flex", gap: "4px" }}>
+            <button
+              type="button"
+              aria-pressed={tab === "tool"}
+              onClick={() => setTab("tool")}
+            >
+              Tool
+            </button>
+            <button
+              type="button"
+              aria-pressed={tab === "global"}
+              onClick={() => setTab("global")}
+            >
+              Global
+            </button>
+          </span>
+        )}
       </div>
-      {steps.length === 0 && <div className="sim-panel__sub">Nothing yet. Changes you make show up here.</div>}
+      {steps.length === 0 && (
+        <div className="sim-panel__sub">
+          {tab === "tool" && currentTool
+            ? `No actions recorded yet for ${currentTool}.`
+            : "Nothing yet. Changes you make show up here."}
+        </div>
+      )}
       {steps.map((step, index) => (
         <div key={step.seq} className="sim-list__item">
           {describeStep(step.command, step.args)}

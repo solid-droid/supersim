@@ -1,4 +1,4 @@
-﻿import { type Commands, type Eid, Transform, type World } from "@sim/core";
+import { type Commands, type Eid, Transform, type World } from "@sim/core";
 import { Shape } from "@sim/plugin-render";
 import { Minus, Plus } from "lucide-react";
 import { useEffect, useReducer } from "react";
@@ -27,6 +27,20 @@ export interface QuickTarget {
     readonly min: number;
     readonly max: number;
     readonly unit: string;
+    set(value: number): void;
+  };
+  readonly scale?: {
+    readonly value: number;
+    readonly step: number;
+    readonly min: number;
+    readonly max: number;
+    set(value: number): void;
+  };
+  readonly rotation?: {
+    readonly value: number;
+    readonly step: number;
+    readonly min: number;
+    readonly max: number;
     set(value: number): void;
   };
   readonly colour?: { readonly value: string; set(colour: string): void };
@@ -89,7 +103,7 @@ export interface QuickDeps {
   build(): BuildLike | undefined;
   activeTool(): string | undefined;
   /** What the next hand-placed shape gets (a shape tool is picked). */
-  readonly nextShape: { colour: string | undefined; height: number };
+  readonly nextShape: { colour: string | undefined; height: number; scale?: number; rotation?: number };
   isShapeTool(tool: string): boolean;
 }
 
@@ -100,10 +114,11 @@ export function quickTarget(deps: QuickDeps): QuickTarget | undefined {
   const shapes = eids.filter(deps.editable);
   if (shapes.length > 0) {
     const first = shapes[0] as Eid;
+    const t = world.get(first, Transform);
     return {
       label: shapes.length > 1 ? `the ${shapes.length} selected shapes` : "the selected shape",
       height: {
-        value: world.get(first, Transform).scale[1] ?? 1,
+        value: t.scale[1] ?? 1,
         step: 0.25,
         min: 0.1,
         max: 40,
@@ -111,11 +126,45 @@ export function quickTarget(deps: QuickDeps): QuickTarget | undefined {
         set(value) {
           for (const eid of shapes) {
             const uid = world.uidOf(eid);
-            const t = world.get(eid, Transform);
+            const tr = world.get(eid, Transform);
             commands.issue(
               "gm.transform",
-              { uid, position: t.position, rotation: t.rotation, scale: [t.scale[0], value, t.scale[2]] },
+              { uid, position: tr.position, rotation: tr.rotation, scale: [tr.scale[0], value, tr.scale[2]] },
               { group: `quick:height:${uid}` },
+            );
+          }
+        },
+      },
+      scale: {
+        value: Math.max(t.scale[0], t.scale[2]),
+        step: 0.25,
+        min: 0.1,
+        max: 20,
+        set(value) {
+          for (const eid of shapes) {
+            const uid = world.uidOf(eid);
+            const tr = world.get(eid, Transform);
+            commands.issue(
+              "gm.transform",
+              { uid, position: tr.position, rotation: tr.rotation, scale: [value, tr.scale[1], value] },
+              { group: `quick:scale:${uid}` },
+            );
+          }
+        },
+      },
+      rotation: {
+        value: t.rotation[1] ?? 0,
+        step: Math.PI / 12,
+        min: -Math.PI * 2,
+        max: Math.PI * 2,
+        set(value) {
+          for (const eid of shapes) {
+            const uid = world.uidOf(eid);
+            const tr = world.get(eid, Transform);
+            commands.issue(
+              "gm.transform",
+              { uid, position: tr.position, rotation: [tr.rotation[0], value, tr.rotation[2]], scale: tr.scale },
+              { group: `quick:rot:${uid}` },
             );
           }
         },
@@ -164,6 +213,24 @@ export function quickTarget(deps: QuickDeps): QuickTarget | undefined {
         unit: "m",
         set(v) {
           next.height = v;
+        },
+      },
+      scale: {
+        value: next.scale ?? 1,
+        step: 0.25,
+        min: 0.1,
+        max: 20,
+        set(v) {
+          next.scale = v;
+        },
+      },
+      rotation: {
+        value: next.rotation ?? 0,
+        step: Math.PI / 12,
+        min: -Math.PI * 2,
+        max: Math.PI * 2,
+        set(v) {
+          next.rotation = v;
         },
       },
       colour: {
@@ -230,13 +297,15 @@ export function QuickBar({
   }, []);
   const current = target();
   const height = part === "height" ? current?.height : undefined;
+  const scale = part === "height" ? current?.scale : undefined;
+  const rotation = part === "height" ? current?.rotation : undefined;
   const colour = part === "colour" ? current?.colour : undefined;
-  if (!current || (!height && !colour))
+  if (!current || (!height && !scale && !rotation && !colour))
     return (
       <div className="files__note">
         {current
-          ? `${current.label} has no ${part} to change.`
-          : `Inspect something, or pick a tool, to choose its ${part} here.`}
+          ? `${current.label} has no ${part === "height" ? "transform" : "palette"} settings to change.`
+          : `Inspect something, or pick a tool, to choose its settings here.`}
       </div>
     );
   const nudge = (direction: 1 | -1) => {
@@ -268,6 +337,66 @@ export function QuickBar({
             aria-label="Taller"
             onClick={() => nudge(1)}
             disabled={height.value >= height.max}
+          >
+            <Plus size={16} />
+          </button>
+        </div>
+      )}
+      {scale && (
+        <div className="gm-quick__height">
+          <span className="sim-form__label">scale</span>
+          <button
+            type="button"
+            aria-label="Smaller"
+            onClick={() => {
+              const next = Math.round((scale.value - scale.step) / scale.step) * scale.step;
+              scale.set(Math.min(scale.max, Math.max(scale.min, Number(next.toFixed(3)))));
+              bump();
+            }}
+            disabled={scale.value <= scale.min}
+          >
+            <Minus size={16} />
+          </button>
+          <span className="gm-quick__value">{Number(scale.value.toFixed(2))}x</span>
+          <button
+            type="button"
+            aria-label="Larger"
+            onClick={() => {
+              const next = Math.round((scale.value + scale.step) / scale.step) * scale.step;
+              scale.set(Math.min(scale.max, Math.max(scale.min, Number(next.toFixed(3)))));
+              bump();
+            }}
+            disabled={scale.value >= scale.max}
+          >
+            <Plus size={16} />
+          </button>
+        </div>
+      )}
+      {rotation && (
+        <div className="gm-quick__height">
+          <span className="sim-form__label">rotation</span>
+          <button
+            type="button"
+            aria-label="Rotate left"
+            onClick={() => {
+              const next = rotation.value - rotation.step;
+              rotation.set(next);
+              bump();
+            }}
+          >
+            <Minus size={16} />
+          </button>
+          <span className="gm-quick__value">
+            {Math.round(((rotation.value * 180) / Math.PI) % 360)}°
+          </span>
+          <button
+            type="button"
+            aria-label="Rotate right"
+            onClick={() => {
+              const next = rotation.value + rotation.step;
+              rotation.set(next);
+              bump();
+            }}
           >
             <Plus size={16} />
           </button>
