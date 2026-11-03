@@ -1,0 +1,15 @@
+[
+  { "name": "everything on" },
+  { "name": "no post-processing", "settings": { "look.post": false } },
+  { "name": "no ambient occlusion", "settings": { "look.ambientOcclusion": false } },
+  { "name": "no bloom", "settings": { "look.bloom": false } },
+  { "name": "no grass", "settings": { "ground.showGrass": false } },
+  { "name": "no lamp lights", "lights": false },
+  { "name": "no shadows", "shadows": false },
+  { "name": "smoothing: smaa", "settings": { "look.antialiasing": "smaa" } },
+  { "name": "smoothing: fxaa", "settings": { "look.antialiasing": "fxaa" } },
+  { "name": "no smoothing", "settings": { "look.antialiasing": "off" } },
+  { "name": "no sharpening", "settings": { "look.sharpen": 0 } },
+  { "name": "screen resolution, fixed", "settings": { "render.dynamicResolution": false } },
+  { "name": "supersample 1.5x", "settings": { "render.supersample": 1.5, "render.dynamicResolution": false } }
+]

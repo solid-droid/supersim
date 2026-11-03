@@ -1,0 +1,62 @@
+[
+  {
+    "id": "tpl-npc-villager",
+    "name": "Village Resident",
+    "category": "npc",
+    "rig": {
+      "hasRig": true,
+      "skeletonType": "humanoid"
+    },
+    "physicsEnabled": true,
+    "mass": 70,
+    "isPublished": false
+  },
+  {
+    "id": "tpl-prop-crate",
+    "name": "Wooden Supply Crate",
+    "category": "prop",
+    "rig": {
+      "hasRig": false,
+      "skeletonType": "prop"
+    },
+    "physicsEnabled": true,
+    "mass": 15,
+    "isPublished": false
+  },
+  {
+    "id": "tpl-env-tree",
+    "name": "Pine Tree",
+    "category": "environment",
+    "rig": {
+      "hasRig": false,
+      "skeletonType": "prop"
+    },
+    "physicsEnabled": false,
+    "mass": 500,
+    "isPublished": false
+  },
+  {
+    "id": "tpl-structure-cottage",
+    "name": "Small Stone Cottage",
+    "category": "structure",
+    "rig": {
+      "hasRig": false,
+      "skeletonType": "prop"
+    },
+    "physicsEnabled": false,
+    "mass": 2500,
+    "isPublished": false
+  },
+  {
+    "id": "tpl-weapon-sword",
+    "name": "Iron Longsword",
+    "category": "weapon",
+    "rig": {
+      "hasRig": true,
+      "skeletonType": "prop"
+    },
+    "physicsEnabled": true,
+    "mass": 2.5,
+    "isPublished": false
+  }
+]

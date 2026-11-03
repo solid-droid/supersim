@@ -1,8 +1,8 @@
-﻿import { definePlugin, type PluginEntry, type ProjectService } from "@sim/core";
+import { definePlugin, type PluginEntry, type ProjectService } from "@sim/core";
 import type { HubCall } from "@sim/plugin-assistant";
 import type { AgentBridge } from "@sim/plugin-mcp";
-import type { ViewHost } from "@sim/plugin-render";
 import { createUiRegistry, type UiRegistry } from "@sim/ui";
+import { createViewHost } from "./engine/view-host.ts";
 
 export interface Host {
   readonly entry: PluginEntry;
@@ -18,16 +18,7 @@ export function createHost(
   project: ProjectService,
   hub: { bridge: AgentBridge; call: HubCall; workspace(): Promise<string> } | undefined,
 ): Host {
-  const view: ViewHost = {
-    canvas,
-    pixelRatio: () => window.devicePixelRatio || 1,
-    onResize(listener) {
-      const observer = new ResizeObserver(() => listener());
-      observer.observe(canvas);
-      listener();
-      return () => observer.disconnect();
-    },
-  };
+  const view = createViewHost(canvas);
   const ui = createUiRegistry();
   const lookup: { use: <T>(name: string) => T | undefined } = { use: () => undefined };
   const module = definePlugin({

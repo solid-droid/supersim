@@ -1,4 +1,64 @@
-﻿html,
+/* ==========================================================================
+   Base App Styles & Minimal Seamless Scrollbars
+   ========================================================================== */
+
+/* Minimal, seamless scrollbars across all modern engines */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.18) transparent;
+}
+
+/* WebKit / Chromium (Chrome, Edge, Safari, Tauri WebView2) */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.16);
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  transition: background-color 0.15s ease-in-out;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Soft light scrollbar for dark / high-contrast containers */
+.perf,
+.workbench__code,
+textarea {
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.perf::-webkit-scrollbar-thumb,
+.workbench__code::-webkit-scrollbar-thumb,
+textarea::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.perf::-webkit-scrollbar-thumb:hover,
+.workbench__code::-webkit-scrollbar-thumb:hover,
+textarea::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Base HTML / View Layout */
+html,
 body {
   height: 100%;
   margin: 0;
@@ -20,279 +80,14 @@ body {
   outline: none;
 }
 
-/* The chrome layer passes clicks through to the world except on its own controls. */
+/* The chrome layer passes clicks through to the world except on its own controls */
 #root {
   position: fixed;
   inset: 0;
   pointer-events: none;
 }
 
-.status {
-  position: absolute;
-  left: 14px;
-  bottom: 6px;
-  font-size: 11px;
-  color: rgb(0 0 0 / 40%);
-  user-select: none;
-}
-
-/* Shell layout (plan §3.5): where each group of floating buttons sits. */
-.shell {
-  position: absolute;
-  inset: 0;
-}
-.shell__fade {
-  transition: opacity 0.2s;
-}
-
-/* A workspace's canvas in place of the world: its own (Work Bench stage), a plain page, or glass (Settings). */
-.shell__canvas {
-  position: absolute;
-  inset: 0;
-  pointer-events: auto;
-}
-.shell__canvas--page,
-.shell__canvas--own {
-  background: #e9eeeb;
-}
-.shell__canvas--glass {
-  background: rgba(255, 255, 255, 0.3);
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-}
-.shell__page {
-  position: absolute;
-  top: 62px;
-  bottom: 24px;
-  left: 14px;
-  right: 64px;
-}
-.shell__page .sim-panel {
-  position: static;
-  height: 100%;
-  width: 100%;
-}
-.workbench__stage-host,
-.workbench__stage {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  touch-action: none;
-}
-.shell--hidden .shell__fade {
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.2s,
-    visibility 0s 0.2s;
-}
-.shell__top-left {
-  top: 14px;
-  left: 14px;
-  z-index: 6;
-}
-.shell__inline {
-  display: flex;
-  gap: var(--sim-gap);
-}
-.shell__sound {
-  position: relative;
-  display: inline-flex;
-}
-.shell__sound-panel {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(18px) saturate(1.3);
-  -webkit-backdrop-filter: blur(18px) saturate(1.3);
-  border: 0.5px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
-  border-radius: 14px;
-  font-size: 13px;
-  white-space: nowrap;
-  /* #root lets clicks through to the view; the popup has to take them back. */
-  pointer-events: auto;
-}
-.shell__sound-panel input[type="range"] {
-  width: 120px;
-}
-.shell__mute {
-  font: inherit;
-  border: 0.5px solid var(--sim-border);
-  border-radius: 999px;
-  padding: 3px 10px;
-  background: transparent;
-  color: var(--sim-text);
-  cursor: pointer;
-}
-.shell__mute[aria-pressed="true"] {
-  background: var(--sim-text);
-  color: var(--sim-surface);
-}
-.shell__top-right {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-}
-.shell__tools {
-  top: 15px;
-  left: 202px;
-  right: 64px;
-  justify-content: flex-end;
-}
-.shell__options {
-  top: 62px;
-  right: 15px;
-}
-.shell__panel .sim-panel {
-  top: 62px;
-  right: 64px;
-  width: min(320px, calc(100% - 90px));
-  max-height: calc(100% - 150px);
-}
-.shell__glass {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-}
-.shell__assistant {
-  position: absolute;
-  right: 14px;
-  bottom: 18px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--sim-gap);
-}
-.shell__assistant .sim-panel {
-  position: static;
-  width: min(320px, calc(100vw - 40px));
-}
-.shell__more {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
-  gap: 10px;
-}
-.shell__more-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  font-size: 11px;
-  color: rgb(0 0 0 / 50%);
-}
-.sim-history__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 6px;
-}
-.sim-history__actions button {
-  font: inherit;
-  font-size: 12px;
-  border: 0.5px solid rgb(0 0 0 / 18%);
-  background: #fff;
-  border-radius: 999px;
-  padding: 2px 12px;
-  cursor: pointer;
-}
-.sim-history__actions button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-
-/* Portrait phones: favourite tools move to a bottom row (plan §3.5). */
-@media (orientation: portrait) and (max-width: 700px) {
-  .shell__tools {
-    top: auto;
-    bottom: 22px;
-    left: 14px;
-    right: 64px;
-    justify-content: flex-start;
-  }
-  .shell__panel .sim-panel {
-    top: auto;
-    left: 14px;
-    right: 64px;
-    bottom: 72px;
-    width: auto;
-    max-height: 44%;
-  }
-}
-
-/* Perf overlay (P0.15): small, quiet, below the top-left buttons. */
-.perf {
-  position: absolute;
-  top: 62px;
-  left: 14px;
-  width: 270px;
-  padding: 8px 10px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.6);
-  backdrop-filter: blur(18px) saturate(1.3);
-  -webkit-backdrop-filter: blur(18px) saturate(1.3);
-  border: 0.5px solid rgba(255, 255, 255, 0.7);
-  font-size: 11px;
-  color: rgb(0 0 0 / 65%);
-  font-variant-numeric: tabular-nums;
-  pointer-events: none;
-}
-.perf__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  color: #2c2c2a;
-}
-.perf__line {
-  margin: 2px 0 6px;
-}
-.perf__systems {
-  width: 100%;
-  border-collapse: collapse;
-}
-.perf__systems td {
-  padding: 1px 0;
-}
-.perf__systems td:nth-child(2),
-.perf__systems td:nth-child(3) {
-  text-align: right;
-  white-space: nowrap;
-  padding-left: 8px;
-}
-.perf__failed {
-  color: #a32d2d;
-}
-.sim-history__actions button[aria-pressed="true"] {
-  background: #e6f1fb;
-  border-color: #85b7eb;
-  color: #185fa5;
-}
-.shell__more-item {
-  position: relative;
-}
-.shell__star {
-  position: absolute;
-  top: -4px;
-  right: calc(50% - 26px);
-  border: none;
-  background: none;
-  padding: 0;
-  color: rgb(0 0 0 / 30%);
-  cursor: pointer;
-  pointer-events: auto;
-}
-.shell__star--on {
-  color: #ba7517;
-}
-
-/* Project panel (files plugin). */
+/* Project panel (files plugin) */
 .files__card {
   border: 0.5px solid rgb(0 0 0 / 15%);
   border-radius: 10px;
@@ -333,7 +128,7 @@ body {
   cursor: pointer;
 }
 
-/* Assistant chat card (assistant plugin). */
+/* Assistant chat card (assistant plugin) */
 .assistant__log {
   max-height: 320px;
   overflow-y: auto;
@@ -359,123 +154,7 @@ body {
   background: rgb(0 0 0 / 5%);
 }
 
-/* Work Bench code editor (workbench plugin). */
-.workbench__code {
-  height: 280px;
-  overflow: auto;
-  margin: 6px 0;
-  border: 0.5px solid rgb(0 0 0 / 15%);
-  border-radius: 8px;
-  font-size: 11.5px;
-  background: rgb(255 255 255 / 70%);
-}
-.workbench__code .cm-editor {
-  height: 100%;
-}
-
-/* Graph editor (graph plugin). */
-.graph__frame {
-  overflow: auto;
-  max-height: 320px;
-  border: 0.5px solid rgb(0 0 0 / 12%);
-  border-radius: 8px;
-  background: rgb(255 255 255 / 55%);
-}
-.graph__node {
-  fill: #fff;
-  stroke: rgb(0 0 0 / 25%);
-  cursor: grab;
-}
-.graph__title {
-  font-size: 11px;
-  font-weight: 600;
-  pointer-events: none;
-}
-.graph__port {
-  fill: #85b7eb;
-  stroke: #2f6f9f;
-  cursor: pointer;
-}
-.graph__port--active {
-  fill: #ba7517;
-}
-.graph__port-name {
-  font-size: 10px;
-  pointer-events: none;
-}
-.graph__wire {
-  fill: none;
-  stroke: #2f6f9f;
-  stroke-width: 2;
-  cursor: pointer;
-}
-.graph__param {
-  width: 100%;
-  font-size: 10px;
-}
-
-/* The palette panel: colour and height of what is inspected or about to be placed. */
-.gm-quick__height {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-.gm-quick__height .sim-form__label {
-  margin-right: auto;
-}
-.gm-quick__height button {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 28px;
-  border: 0.5px solid var(--sim-border);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--sim-text);
-  cursor: pointer;
-}
-.gm-quick__height button:disabled {
-  opacity: 0.3;
-}
-.gm-quick__value {
-  min-width: 52px;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-.gm-quick__palette {
-  display: grid;
-  grid-template-columns: repeat(6, 28px);
-  gap: 8px;
-}
-.gm-quick__palette button,
-.gm-quick__palette input {
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 0.5px solid rgb(0 0 0 / 20%);
-  border-radius: 50%;
-  cursor: pointer;
-}
-.gm-quick__palette button[aria-pressed="true"] {
-  outline: 2px solid var(--sim-text);
-  outline-offset: 2px;
-}
-.gm-quick__palette input {
-  background: conic-gradient(#e86a6a, #e8d06a, #7ad0a8, #7aa8e8, #c39af0, #e86a6a);
-  appearance: none;
-  -webkit-appearance: none;
-  overflow: hidden;
-}
-.gm-quick__palette input::-webkit-color-swatch-wrapper {
-  padding: 0;
-}
-.gm-quick__palette input::-webkit-color-swatch {
-  border: 0;
-  opacity: 0;
-}
-
-/* Library: every brush as a table, full width. */
+/* Library: brush table view */
 .library__search {
   font: inherit;
   width: 100%;
@@ -516,13 +195,7 @@ body {
   color: var(--sim-text-muted);
   font-size: 11px;
 }
-.bench {
-  left: auto;
-  right: 64px;
-  top: auto;
-  bottom: 24px;
-  width: 380px;
-}
+
 .graphics__option {
   cursor: pointer;
 }

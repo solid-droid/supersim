@@ -1,0 +1,211 @@
+/* Shell layout (plan §3.5): where each group of floating buttons sits */
+.shell {
+  position: absolute;
+  inset: 0;
+}
+.shell__fade {
+  transition: opacity 0.2s;
+}
+
+/* A workspace's canvas in place of the world: its own (Work Bench stage), a plain page, or glass (Settings). */
+.shell__canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+}
+.shell__canvas--page,
+.shell__canvas--own {
+  background: #e9eeeb;
+}
+.shell__canvas--glass {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+.shell__page {
+  position: absolute;
+  top: 62px;
+  bottom: 24px;
+  left: 14px;
+  right: 64px;
+}
+.shell__page .sim-panel {
+  position: static;
+  height: 100%;
+  width: 100%;
+}
+
+.shell--hidden .shell__fade {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s,
+    visibility 0s 0.2s;
+}
+.shell__top-left {
+  top: 14px;
+  left: 14px;
+  z-index: 6;
+}
+.shell__inline {
+  display: flex;
+  gap: var(--sim-gap);
+}
+.shell__sound {
+  position: relative;
+  display: inline-flex;
+}
+.shell__sound-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border: 0.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+.shell__sound-panel input[type="range"] {
+  width: 120px;
+}
+.shell__mute {
+  font: inherit;
+  border: 0.5px solid var(--sim-border);
+  border-radius: 999px;
+  padding: 3px 10px;
+  background: transparent;
+  color: var(--sim-text);
+  cursor: pointer;
+}
+.shell__mute[aria-pressed="true"] {
+  background: var(--sim-text);
+  color: var(--sim-surface);
+}
+.shell__top-right {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+.shell__tools {
+  top: 15px;
+  left: 202px;
+  right: 64px;
+  justify-content: flex-end;
+}
+.shell__options {
+  top: 62px;
+  right: 15px;
+}
+.shell__panel .sim-panel {
+  top: 62px;
+  right: 64px;
+  width: min(375px, calc(100% - 90px));
+  max-height: calc(100% - 378px);
+}
+.shell__glass {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+.shell__assistant {
+  position: absolute;
+  right: 14px;
+  bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--sim-gap);
+}
+.shell__assistant .sim-panel {
+  position: static;
+  width: min(320px, calc(100vw - 40px));
+}
+.shell__more {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 10px;
+}
+.shell__more-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: rgb(0 0 0 / 50%);
+}
+.shell__star {
+  position: absolute;
+  top: -4px;
+  right: calc(50% - 26px);
+  border: none;
+  background: none;
+  padding: 0;
+  color: rgb(0 0 0 / 30%);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.shell__star--on {
+  color: #ba7517;
+}
+
+.sim-history__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.sim-history__actions button {
+  font: inherit;
+  font-size: 12px;
+  border: 0.5px solid rgb(0 0 0 / 18%);
+  background: #fff;
+  border-radius: 999px;
+  padding: 2px 12px;
+  cursor: pointer;
+}
+.sim-history__actions button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.sim-history__actions button[aria-pressed="true"] {
+  background: #e6f1fb;
+  border-color: #85b7eb;
+  color: #185fa5;
+}
+
+.status {
+  position: absolute;
+  left: 14px;
+  bottom: 6px;
+  font-size: 11px;
+  color: rgb(0 0 0 / 40%);
+  user-select: none;
+}
+
+/* Portrait phones: favourite tools move to a bottom row (plan §3.5) */
+@media (orientation: portrait) and (max-width: 700px) {
+  .shell__tools {
+    top: auto;
+    bottom: 22px;
+    left: 14px;
+    right: 64px;
+    justify-content: flex-start;
+  }
+  .shell__panel .sim-panel {
+    top: auto;
+    left: 14px;
+    right: 64px;
+    bottom: 72px;
+    width: auto;
+    max-height: 44%;
+  }
+}

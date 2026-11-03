@@ -1,0 +1,60 @@
+/* World Builder workspace styles */
+.gm-quick__height {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.gm-quick__height .sim-form__label {
+  margin-right: auto;
+}
+.gm-quick__height button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  border: 0.5px solid var(--sim-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--sim-text);
+  cursor: pointer;
+}
+.gm-quick__height button:disabled {
+  opacity: 0.3;
+}
+.gm-quick__value {
+  min-width: 52px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.gm-quick__palette {
+  display: grid;
+  grid-template-columns: repeat(6, 28px);
+  gap: 8px;
+}
+.gm-quick__palette button,
+.gm-quick__palette input {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0.5px solid rgb(0 0 0 / 20%);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.gm-quick__palette button[aria-pressed="true"] {
+  outline: 2px solid var(--sim-text);
+  outline-offset: 2px;
+}
+.gm-quick__palette input {
+  background: conic-gradient(#e86a6a, #e8d06a, #7ad0a8, #7aa8e8, #c39af0, #e86a6a);
+  appearance: none;
+  -webkit-appearance: none;
+  overflow: hidden;
+}
+.gm-quick__palette input::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.gm-quick__palette input::-webkit-color-swatch {
+  border: 0;
+  opacity: 0;
+}

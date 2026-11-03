@@ -4,23 +4,6 @@ import type { Running } from "./boot.ts";
 import { INTEL_HINT } from "./shell/perf-overlay.tsx";
 import { Shell } from "./shell/shell.tsx";
 
-/** The faint footer line: mode, GPU backend and fps, refreshed twice a second (never per frame). */
-function useStatus(running: Running): string {
-  const [status, setStatus] = useState("starting…");
-  useEffect(() => {
-    const last = { frames: running.frames.value, time: performance.now() };
-    const timer = setInterval(() => {
-      const now = performance.now();
-      const fps = Math.round(((running.frames.value - last.frames) * 1000) / (now - last.time));
-      last.frames = running.frames.value;
-      last.time = now;
-      setStatus(`${running.ui.workspace} · ${running.backend()} · ${running.kernel.tier} · ${fps} fps`);
-    }, 500);
-    return () => clearInterval(timer);
-  }, [running]);
-  return status;
-}
-
 /** The benchmark's results while it runs (only with ?bench). */
 function Bench({ running }: { readonly running: Running }) {
   const [state, setState] = useState<{ rows: readonly BenchRow[]; note: string }>({ rows: [], note: "" });
@@ -60,15 +43,13 @@ function Bench({ running }: { readonly running: Running }) {
   );
 }
 
-/** The chrome over the world: the floating shell and the footer line. */
+/** The chrome over the world: the floating shell layout. */
 export function App({ running }: { readonly running: Running }) {
-  const status = useStatus(running);
   const [bench] = useState(() => new URLSearchParams(window.location.search).has("bench"));
   return (
     <>
       <Shell running={running} />
       {bench && <Bench running={running} />}
-      <footer className="status">{status}</footer>
     </>
   );
 }

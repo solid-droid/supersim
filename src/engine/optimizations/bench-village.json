@@ -1,0 +1,71 @@
+[
+  {
+    "family": "building",
+    "variant": "cottage",
+    "shape": "area",
+    "points": [
+      [-8, 0, -4],
+      [0, 0, -4],
+      [0, 0, 3],
+      [-8, 0, 3]
+    ]
+  },
+  {
+    "family": "building",
+    "variant": "cottage",
+    "shape": "area",
+    "points": [
+      [6, 0, -6],
+      [14, 0, -6],
+      [14, 0, 1],
+      [6, 0, 1]
+    ]
+  },
+  {
+    "family": "wall",
+    "variant": "",
+    "shape": "polyline",
+    "points": [
+      [-20, 0, 12],
+      [0, 0, 14],
+      [20, 0, 12]
+    ]
+  },
+  {
+    "family": "road",
+    "variant": "",
+    "shape": "polyline",
+    "points": [
+      [-25, 0, 6],
+      [25, 0, 7]
+    ]
+  },
+  {
+    "family": "tree",
+    "variant": "",
+    "shape": "polyline",
+    "points": [
+      [-22, 0, -14],
+      [-6, 0, -18],
+      [12, 0, -16]
+    ]
+  },
+  {
+    "family": "herd",
+    "variant": "",
+    "shape": "polyline",
+    "points": [
+      [18, 0, 18],
+      [26, 0, 22]
+    ]
+  },
+  {
+    "family": "lamp",
+    "variant": "",
+    "shape": "polyline",
+    "points": [
+      [-20, 0, 8],
+      [20, 0, 9]
+    ]
+  }
+]

@@ -1,8 +1,8 @@
-﻿import { type Counter, createKernel, loadWorld, parseJsonc, type SimKernel } from "@sim/core";
-import type { RenderService } from "@sim/plugin-render";
+import { type Counter, createKernel, loadWorld, parseJsonc, type SimKernel } from "@sim/core";
 import type { UiRegistry } from "@sim/ui";
 import { createAgentBridge } from "./agent-bridge.ts";
 import { CLIENT_BUILD, clientPlugins } from "./builds/client.ts";
+import { getRendererBackend, startFrameLoop } from "./engine/index.ts";
 import { createHost } from "./host.ts";
 import { createBrowserPlatform, guessTier } from "./platform/browser.ts";
 import { connectProject } from "./project.ts";
@@ -19,9 +19,6 @@ export interface Running {
   readonly ui: UiRegistry;
   stop(): void;
 }
-
-/** Longest frame step fed to the kernel; after a pause (tab hidden) time resumes instead of jumping. */
-const MAX_FRAME_SECONDS = 0.25;
 
 /** Starts the client build (game master or player) on a canvas and runs the frame loop until `stop()`. */
 export async function boot(canvas: HTMLCanvasElement): Promise<Running> {
@@ -50,23 +47,19 @@ export async function boot(canvas: HTMLCanvasElement): Promise<Running> {
   if (CLIENT_BUILD === "player") await loadGame(kernel);
 
   const frames = kernel.profiler.counter("app.frames");
-  const loop = { handle: 0, last: performance.now() };
-  const step = (time: number) => {
-    kernel.frame(Math.min(MAX_FRAME_SECONDS, (time - loop.last) / 1000));
-    loop.last = time;
+  const frameLoop = startFrameLoop((deltaSeconds) => {
+    kernel.frame(deltaSeconds);
     frames.value++;
-    loop.handle = requestAnimationFrame(step);
-  };
-  loop.handle = requestAnimationFrame(step);
+  });
 
   return {
     kernel,
     frames,
-    backend: () => host.use<RenderService>("render")?.backend ?? "starting",
+    backend: () => getRendererBackend(host),
     use: (name) => host.use(name),
     ui: host.ui,
     stop() {
-      cancelAnimationFrame(loop.handle);
+      frameLoop.stop();
       for (const plugin of [...plugins].reverse()) kernel.plugins.stop(plugin.manifest.id);
       kernel.dispose();
     },

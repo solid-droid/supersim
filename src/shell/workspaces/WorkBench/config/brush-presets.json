@@ -1,0 +1,62 @@
+[
+  {
+    "id": "brush-terrain",
+    "name": "Grass & Earth Terrain",
+    "size": 16,
+    "color": "#4ade80",
+    "textureUrl": "",
+    "blendMode": "normal",
+    "layers": 1,
+    "physics": {
+      "enabled": false,
+      "gravity": 9.8,
+      "friction": 0.6,
+      "restitution": 0.1
+    }
+  },
+  {
+    "id": "brush-stone",
+    "name": "Cobblestone Path",
+    "size": 10,
+    "color": "#94a3b8",
+    "textureUrl": "",
+    "blendMode": "overlay",
+    "layers": 2,
+    "physics": {
+      "enabled": true,
+      "gravity": 0,
+      "friction": 0.8,
+      "restitution": 0.05
+    }
+  },
+  {
+    "id": "brush-water",
+    "name": "Flowing Water",
+    "size": 24,
+    "color": "#38bdf8",
+    "textureUrl": "",
+    "blendMode": "additive",
+    "layers": 3,
+    "physics": {
+      "enabled": true,
+      "gravity": 9.8,
+      "friction": 0.1,
+      "restitution": 0.5
+    }
+  },
+  {
+    "id": "brush-foliage",
+    "name": "Dense Foliage Cluster",
+    "size": 14,
+    "color": "#16a34a",
+    "textureUrl": "",
+    "blendMode": "normal",
+    "layers": 2,
+    "physics": {
+      "enabled": false,
+      "gravity": 0,
+      "friction": 0.4,
+      "restitution": 0.1
+    }
+  }
+]
