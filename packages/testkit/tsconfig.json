@@ -1,5 +1,0 @@
-{
-  "extends": "../../tsconfig.sim-kernel.json",
-  "compilerOptions": { "types": ["node"] },
-  "include": ["src", "vitest.config.ts"]
-}

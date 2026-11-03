@@ -1,4 +1,0 @@
-{
-  "extends": "../../tsconfig.sim-kernel.json",
-  "include": ["src"]
-}

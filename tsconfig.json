@@ -1,7 +1,23 @@
 {
   "extends": "./tsconfig.sim.json",
   "compilerOptions": {
+    "paths": {
+      "@sim/core": ["./src/core/index.ts"],
+      "@sim/core/*": ["./src/core/*"],
+      "@sim/schema": ["./src/schema/index.ts"],
+      "@sim/schema/*": ["./src/schema/*"],
+      "@sim/ui": ["./src/ui/index.ts"],
+      "@sim/ui/*": ["./src/ui/*"],
+      "@sim/brush-kit": ["./src/brush-kit/index.ts"],
+      "@sim/brush-kit/*": ["./src/brush-kit/*"],
+      "@sim/client": ["./src/client/index.ts"],
+      "@sim/client/*": ["./src/client/*"],
+      "@sim/testkit": ["./src/testkit/index.ts"],
+      "@sim/testkit/*": ["./src/testkit/*"],
+      "@sim/brushes/*": ["./public/brushes/*/brush.ts", "./public/brushes/*"],
+      "@sim/plugin-*": ["./src/plugins/*/index.ts", "./src/plugins/*"]
+    },
     "types": ["vite/client", "node"]
   },
-  "include": ["src", "vite.config.ts"]
+  "include": ["src", "vite.config.ts", "public/brushes"]
 }

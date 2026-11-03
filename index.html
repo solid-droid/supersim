@@ -4,11 +4,60 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>SuperSim</title>
+    <script>
+      function showError(title, msg, stack) {
+        var r = document.getElementById("root") || document.body;
+        if (r) {
+          r.style.pointerEvents = "auto";
+          var el = document.getElementById("supersim-crash-box");
+          if (!el) {
+            el = document.createElement("div");
+            el.id = "supersim-crash-box";
+            el.style = "position:fixed;inset:0;padding:24px;background:#fcebeb;color:#900;z-index:9999999;font-family:sans-serif;white-space:pre-wrap;overflow:auto;";
+            document.body.appendChild(el);
+          }
+          el.innerHTML = '<h2 style="margin:0 0 12px">' + title + '</h2>' +
+            '<p style="font-weight:bold">' + (msg || "Unknown error") + '</p>' +
+            (stack ? '<pre style="background:#fff;padding:12px;border:1px solid #e0b4b4;border-radius:6px;overflow:auto;">' + stack + '</pre>' : '') +
+            '<button onclick="location.reload()" style="margin-top:12px;padding:8px 16px;cursor:pointer;border-radius:4px;border:1px solid #999;background:#fff;font-weight:bold;">Reload Page (F5)</button>';
+        }
+      }
+
+      window.addEventListener("error", function (e) {
+        console.error("Global error:", e);
+        var target = e.target;
+        if (target && target.tagName === "SCRIPT") {
+          showError("Script Failed to Load", "Could not load script: " + (target.src || target.outerHTML), "");
+          return;
+        }
+        showError("Script Error", (e.message || "Unknown error") + "\nSource: " + (e.filename || "") + ":" + (e.lineno || "") + ":" + (e.colno || ""), e.error ? (e.error.stack || e.error.message) : "");
+      }, true);
+
+      window.addEventListener("unhandledrejection", function (e) {
+        console.error("Unhandled promise rejection:", e);
+        var msg = e.reason ? (e.reason.stack || e.reason.message || String(e.reason)) : String(e);
+        showError("Unhandled Promise Rejection", msg, e.reason && e.reason.stack ? e.reason.stack : "");
+      });
+
+      // Enable F5 / Ctrl+R / Ctrl+Shift+R reload in WebView2
+      window.addEventListener("keydown", function (e) {
+        if (e.key === "F5" || ((e.ctrlKey || e.metaKey) && (e.key === "r" || e.key === "R"))) {
+          e.preventDefault();
+          location.reload();
+        }
+      });
+    </script>
   </head>
   <body>
     <!-- The engine draws here; React only draws the floating chrome on top (#root). -->
     <canvas id="view"></canvas>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="root">
+      <div id="boot-status" style="position:fixed;top:16px;left:16px;padding:8px 16px;background:rgba(255,255,255,0.9);color:#333;border-radius:8px;font-family:system-ui,sans-serif;font-size:13px;box-shadow:0 4px 16px rgba(0,0,0,0.1);z-index:9999;pointer-events:none;display:flex;align-items:center;gap:8px;">
+        <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#4b96ff;animation:pulse 1s infinite alternate;"></span>
+        Starting SuperSim...
+      </div>
+      <style>@keyframes pulse { from { opacity: 0.4; transform: scale(0.9); } to { opacity: 1; transform: scale(1.1); } }</style>
+    </div>
+    <script type="module" src="/src/main.tsx" onerror="showError('Script Load Failure', 'Failed to load /src/main.tsx')"></script>
   </body>
 </html>

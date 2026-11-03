@@ -43,11 +43,13 @@ pub fn run() {
             // after reading which chip to use.
             let dir = app.path().app_config_dir()?;
             let args = graphics::browser_args(&graphics::load(&dir));
-            WebviewWindowBuilder::new(app, "main", WebviewUrl::default())
+            let window = WebviewWindowBuilder::new(app, "main", WebviewUrl::default())
                 .title("SuperSim")
                 .inner_size(1360.0, 860.0)
                 .additional_browser_args(&args)
                 .build()?;
+            #[cfg(debug_assertions)]
+            window.open_devtools();
             tauri::async_runtime::spawn(async {
                 // Reuses a hub that already answers (yours, or another running hub); starts one otherwise.
                 if let Err(e) = sim_hub::ensure_hub(sim_hub::default_workspace(), 7700).await {

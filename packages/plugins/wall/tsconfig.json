@@ -1,5 +1,0 @@
-{
-  "extends": "../../../tsconfig.sim.json",
-  "compilerOptions": { "types": ["node"] },
-  "include": ["src"]
-}
