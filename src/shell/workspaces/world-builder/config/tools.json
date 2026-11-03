@@ -3,7 +3,7 @@
   "defaultFavourites": [
     "gm.shape.box",
     "gm.shape.sphere",
-    "gm.shape.plane",
+    "gm.shape.pyramid",
     "gm.shape.cone"
   ]
 }

@@ -1,5 +1,5 @@
 import type { GlassTile } from "@sim/ui";
-import { Globe, Settings, type LucideIcon } from "lucide-react";
+import { FlaskConical, Globe, Settings, type LucideIcon } from "lucide-react";
 import workspacesConfig from "./workspaces.json";
 
 /**
@@ -21,9 +21,10 @@ export interface WorkspaceConfigEntry {
 const ICON_MAP: Record<string, LucideIcon> = {
   Globe,
   Settings,
+  FlaskConical,
 };
 
-/** The active workspaces (World Builder and Settings). */
+/** The active workspaces (World Builder, Settings, Workbench). */
 export const WORKSPACES: readonly Workspace[] = (
   workspacesConfig as readonly WorkspaceConfigEntry[]
 ).map((entry) => ({

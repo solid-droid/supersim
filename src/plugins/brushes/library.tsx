@@ -1,5 +1,5 @@
 import type { BuildService } from "@sim/plugin-build";
-import { AlertTriangle, Check, Lock, Paintbrush, Search, Upload } from "lucide-react";
+import { AlertTriangle, Check, Lock, Paintbrush, Search, Star, Upload } from "lucide-react";
 import { useEffect, useReducer, useRef, useState } from "react";
 import type { BrushesService, BrushInfo } from "./index.ts";
 
@@ -36,6 +36,8 @@ export interface Deps {
   filter(): string | undefined;
   subscribeUi(listener: () => void): () => void;
   readonly tools?: readonly { readonly id: string; readonly label: string }[];
+  readonly favourites?: ReadonlySet<string>;
+  onToggleFavourite?(toolId: string): void;
   onPickTool?(toolId: string): void;
 }
 
@@ -49,7 +51,19 @@ function useLive(deps: Deps): void {
   }, [deps]);
 }
 
-/** Clean, modern brushes list (non-clickable rows, clear badges, direct import). */
+const CATEGORY_ORDER = ["structure", "ground", "nature", "life", "props", "filler", "zones", "brush"];
+const CATEGORY_NAMES: Record<string, string> = {
+  structure: "Structure",
+  ground: "Ground",
+  nature: "Nature",
+  life: "Life",
+  props: "Props",
+  filler: "Filler",
+  zones: "Zones",
+  brush: "Other Brushes",
+};
+
+/** Clean, modern brushes list grouped by category with search, favourite star button, and import. */
 export function LibraryTable(deps: Deps) {
   useLive(deps);
   const [search, setSearch] = useState("");
@@ -59,7 +73,19 @@ export function LibraryTable(deps: Deps) {
   const keep =
     filter && filter in LIBRARY_FILTERS ? LIBRARY_FILTERS[filter as keyof typeof LIBRARY_FILTERS] : undefined;
   const words = search.toLowerCase().split(/\s+/).filter(Boolean);
-  const kindOf = (id: string) => deps.build()?.family(id)?.group ?? "brush";
+
+  const kindOf = (id: string): string => {
+    const family = deps.build()?.family(id);
+    if (family?.group) return family.group.toLowerCase();
+    if (id.startsWith("sculpt.") || id === "road" || id === "pond") return "ground";
+    if (id === "building" || id === "wall" || id === "door" || id === "window") return "structure";
+    if (id === "herd") return "life";
+    if (id === "flowers") return "nature";
+    if (id === "lamp" || id === "flag") return "props";
+    if (id === "line") return "filler";
+    return "brush";
+  };
+
   const iconOf = (id: string) => deps.build()?.family(id)?.icon ?? Paintbrush;
 
   const rows = deps.service
@@ -101,6 +127,24 @@ export function LibraryTable(deps: Deps) {
     }
     return `build.${brushId}`;
   };
+
+  // Group filtered brushes by category
+  const grouped = new Map<string, typeof rows>();
+  for (const row of rows) {
+    const k = kindOf(row.id);
+    const list = grouped.get(k) ?? [];
+    list.push(row);
+    grouped.set(k, list);
+  }
+
+  const sortedCategories = [...grouped.keys()].sort((a, b) => {
+    const indexA = CATEGORY_ORDER.indexOf(a);
+    const indexB = CATEGORY_ORDER.indexOf(b);
+    if (indexA !== -1 && indexB !== -1) return indexA - indexB;
+    if (indexA !== -1) return -1;
+    if (indexB !== -1) return 1;
+    return a.localeCompare(b);
+  });
 
   return (
     <div className="library" style={{ display: "flex", flexDirection: "column", height: "100%", minHeight: 0, overflow: "hidden" }}>
@@ -197,175 +241,235 @@ export function LibraryTable(deps: Deps) {
           }}
         >
           <span>{rows.length} {rows.length === 1 ? "brush" : "brushes"}</span>
-          <span>Loaded in session</span>
+          <span>Grouped by category</span>
         </div>
       </div>
 
       {/* ONLY the brushes list scrolls */}
-      <div className="library__list" style={{ flex: 1, minHeight: 0, overflowY: "auto", display: "flex", flexDirection: "column", gap: "6px", paddingRight: "4px" }}>
-        {rows.map((brush) => {
-          const Icon = iconOf(brush.id);
-          const kind = kindOf(brush.id);
-          const isCatalog = brush.source === "built-in";
-          const hasError = Boolean(brush.error);
-          const toolId = resolveToolId(brush.id);
-          const isActive = deps.filter() === toolId;
-          const isClickable = Boolean(deps.onPickTool);
+      <div
+        className="library__list"
+        style={{
+          flex: 1,
+          minHeight: 0,
+          overflowY: "auto",
+          display: "flex",
+          flexDirection: "column",
+          gap: "10px",
+          paddingRight: "4px",
+        }}
+      >
+        {sortedCategories.map((category) => {
+          const items = grouped.get(category) ?? [];
+          const categoryTitle =
+            CATEGORY_NAMES[category] ??
+            (category.length > 0 ? category.charAt(0).toUpperCase() + category.slice(1) : "Other");
 
           return (
-            <div
-              key={brush.id}
-              className={`library__row${isClickable ? " library__row--clickable" : ""}${
-                isActive ? " library__row--active" : ""
-              }`}
-              onClick={() => {
-                if (deps.onPickTool) {
-                  deps.onPickTool(toolId);
-                }
-              }}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                padding: "8px 10px",
-                borderRadius: "8px",
-                background: isActive ? "rgba(230, 241, 251, 0.85)" : "rgba(255, 255, 255, 0.55)",
-                border: isActive ? "1px solid var(--sim-accent-border, #85b7eb)" : "0.5px solid rgba(0, 0, 0, 0.08)",
-                boxShadow: "0 1px 2px rgba(0, 0, 0, 0.02)",
-                userSelect: "none",
-                cursor: isClickable ? "pointer" : "default",
-                transition: "background 0.15s, border-color 0.15s",
-              }}
-            >
-              {/* Left side: Icon + Label + Path */}
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
-                <div
-                  style={{
-                    width: "28px",
-                    height: "28px",
-                    borderRadius: "6px",
-                    background: "rgba(0, 0, 0, 0.04)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "var(--sim-text, #2c2c2a)",
-                    flexShrink: 0,
-                  }}
-                >
-                  <Icon size={16} strokeWidth={1.8} />
-                </div>
-                <div style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
-                  <span
-                    style={{
-                      fontSize: "13px",
-                      fontWeight: 600,
-                      color: "var(--sim-text, #2c2c2a)",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {brush.label}
-                  </span>
-                  <span
-                    style={{
-                      fontSize: "10px",
-                      color: "var(--sim-text-muted, rgba(0, 0, 0, 0.45))",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {brush.folder}
-                  </span>
-                </div>
+            <div key={category} style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
+              {/* Category Header */}
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "4px 8px",
+                  fontSize: "11px",
+                  fontWeight: 700,
+                  textTransform: "uppercase",
+                  letterSpacing: "0.05em",
+                  color: "var(--sim-text-muted, rgba(0, 0, 0, 0.5))",
+                  borderBottom: "1px solid rgba(0, 0, 0, 0.08)",
+                }}
+              >
+                <span>{categoryTitle}</span>
+                <span style={{ fontSize: "10px", fontWeight: 500, opacity: 0.6 }}>{items.length}</span>
               </div>
 
-              {/* Right side: Badges */}
-              <div style={{ display: "flex", alignItems: "center", gap: "6px", flexShrink: 0 }}>
-                {/* Kind / Group badge */}
-                <span
-                  style={{
-                    fontSize: "10px",
-                    padding: "2px 7px",
-                    borderRadius: "999px",
-                    background: "rgba(0, 0, 0, 0.05)",
-                    color: "var(--sim-text-muted, rgba(0, 0, 0, 0.6))",
-                    fontWeight: 500,
-                  }}
-                >
-                  {kind}
-                </span>
+              {/* Items in this category */}
+              {items.map((brush) => {
+                const Icon = iconOf(brush.id);
+                const isCatalog = brush.source === "built-in";
+                const hasError = Boolean(brush.error);
+                const toolId = resolveToolId(brush.id);
+                const isActive = deps.filter() === toolId;
+                const isClickable = Boolean(deps.onPickTool);
+                const isFav = deps.favourites ? deps.favourites.has(toolId) : false;
 
-                {/* Source badge */}
-                <span
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: "3px",
-                    fontSize: "10px",
-                    padding: "2px 6px",
-                    borderRadius: "999px",
-                    background: isCatalog ? "rgba(71, 85, 105, 0.08)" : "rgba(16, 185, 129, 0.1)",
-                    color: isCatalog ? "#475569" : "#059669",
-                    fontWeight: 500,
-                  }}
-                >
-                  {isCatalog && <Lock size={9} />}
-                  <span>{isCatalog ? "catalog" : "project"}</span>
-                </span>
+                return (
+                  <div
+                    key={brush.id}
+                    className={`library__row${isClickable ? " library__row--clickable" : ""}${
+                      isActive ? " library__row--active" : ""
+                    }`}
+                    onClick={() => {
+                      if (deps.onPickTool) {
+                        deps.onPickTool(toolId);
+                      }
+                    }}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      padding: "8px 10px",
+                      borderRadius: "8px",
+                      background: isActive ? "rgba(230, 241, 251, 0.85)" : "rgba(255, 255, 255, 0.6)",
+                      border: isActive ? "1px solid var(--sim-accent-border, #85b7eb)" : "0.5px solid rgba(0, 0, 0, 0.08)",
+                      boxShadow: "0 1px 2px rgba(0, 0, 0, 0.02)",
+                      userSelect: "none",
+                      cursor: isClickable ? "pointer" : "default",
+                      transition: "background 0.15s, border-color 0.15s",
+                    }}
+                  >
+                    {/* Left side: Icon + Label + Path */}
+                    <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
+                      <div
+                        style={{
+                          width: "28px",
+                          height: "28px",
+                          borderRadius: "6px",
+                          background: "rgba(0, 0, 0, 0.04)",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          color: "var(--sim-text, #2c2c2a)",
+                          flexShrink: 0,
+                        }}
+                      >
+                        <Icon size={16} strokeWidth={1.8} />
+                      </div>
+                      <div style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
+                        <span
+                          style={{
+                            fontSize: "13px",
+                            fontWeight: 600,
+                            color: "var(--sim-text, #2c2c2a)",
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {brush.label}
+                        </span>
+                        <span
+                          style={{
+                            fontSize: "10px",
+                            color: "var(--sim-text-muted, rgba(0, 0, 0, 0.45))",
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {brush.folder}
+                        </span>
+                      </div>
+                    </div>
 
-                {/* Status indicator */}
-                {hasError ? (
-                  <span
-                    title={brush.error}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "2px",
-                      fontSize: "10px",
-                      padding: "2px 6px",
-                      borderRadius: "999px",
-                      background: "#fef2f2",
-                      color: "#dc2626",
-                      fontWeight: 500,
-                    }}
-                  >
-                    <AlertTriangle size={9} />
-                    <span>error</span>
-                  </span>
-                ) : brush.unsaved ? (
-                  <span
-                    style={{
-                      fontSize: "10px",
-                      padding: "2px 6px",
-                      borderRadius: "999px",
-                      background: "#fffbeb",
-                      color: "#b45309",
-                      fontWeight: 500,
-                    }}
-                  >
-                    unsaved
-                  </span>
-                ) : (
-                  <span
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "2px",
-                      fontSize: "10px",
-                      padding: "2px 5px",
-                      borderRadius: "999px",
-                      background: "rgba(16, 185, 129, 0.08)",
-                      color: "#10b981",
-                      fontWeight: 500,
-                    }}
-                  >
-                    <Check size={9} strokeWidth={2.5} />
-                    <span>ok</span>
-                  </span>
-                )}
-              </div>
+                    {/* Right side: Source + Status + Star Favourite */}
+                    <div style={{ display: "flex", alignItems: "center", gap: "8px", flexShrink: 0 }}>
+                      {/* Source badge */}
+                      <span
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "3px",
+                          fontSize: "10px",
+                          padding: "2px 6px",
+                          borderRadius: "999px",
+                          background: isCatalog ? "rgba(71, 85, 105, 0.08)" : "rgba(16, 185, 129, 0.1)",
+                          color: isCatalog ? "#475569" : "#059669",
+                          fontWeight: 500,
+                        }}
+                      >
+                        {isCatalog && <Lock size={9} />}
+                        <span>{isCatalog ? "catalog" : "project"}</span>
+                      </span>
+
+                      {/* Status indicator */}
+                      {hasError ? (
+                        <span
+                          title={brush.error}
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "2px",
+                            fontSize: "10px",
+                            padding: "2px 6px",
+                            borderRadius: "999px",
+                            background: "#fef2f2",
+                            color: "#dc2626",
+                            fontWeight: 500,
+                          }}
+                        >
+                          <AlertTriangle size={9} />
+                          <span>error</span>
+                        </span>
+                      ) : brush.unsaved ? (
+                        <span
+                          style={{
+                            fontSize: "10px",
+                            padding: "2px 6px",
+                            borderRadius: "999px",
+                            background: "#fffbeb",
+                            color: "#b45309",
+                            fontWeight: 500,
+                          }}
+                        >
+                          unsaved
+                        </span>
+                      ) : (
+                        <span
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "2px",
+                            fontSize: "10px",
+                            padding: "2px 5px",
+                            borderRadius: "999px",
+                            background: "rgba(16, 185, 129, 0.08)",
+                            color: "#10b981",
+                            fontWeight: 500,
+                          }}
+                        >
+                          <Check size={9} strokeWidth={2.5} />
+                          <span>ok</span>
+                        </span>
+                      )}
+
+                      {/* Favourite Star Button */}
+                      {deps.onToggleFavourite && (
+                        <button
+                          type="button"
+                          aria-label={isFav ? `Remove ${brush.label} from favourites` : `Add ${brush.label} to favourites`}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            deps.onToggleFavourite?.(toolId);
+                          }}
+                          style={{
+                            background: "none",
+                            border: "none",
+                            padding: "4px",
+                            borderRadius: "6px",
+                            cursor: "pointer",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            color: isFav ? "#eab308" : "rgba(0, 0, 0, 0.22)",
+                            transition: "all 0.15s ease",
+                          }}
+                          onMouseEnter={(e) => {
+                            if (!isFav) e.currentTarget.style.color = "#ca8a04";
+                          }}
+                          onMouseLeave={(e) => {
+                            if (!isFav) e.currentTarget.style.color = isFav ? "#eab308" : "rgba(0, 0, 0, 0.22)";
+                          }}
+                        >
+                          <Star size={15} fill={isFav ? "#eab308" : "none"} strokeWidth={isFav ? 0 : 1.8} />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           );
         })}

@@ -1,6 +1,6 @@
 import { FloatButton, type ToolDef } from "@sim/ui";
-import { Ellipsis, Star } from "lucide-react";
-import toolsConfig from "./tools.json";
+import { Ellipsis } from "lucide-react";
+import toolsConfig from "../config/tools.json";
 
 export const MAX_FAVOURITE_TOOLS = 4;
 
@@ -16,7 +16,7 @@ export const isEraseTool = (tool: ToolDef): boolean =>
   tool.id.toLowerCase().includes("erase") ||
   tool.label.toLowerCase() === "erase";
 
-export interface ToolsProps {
+export interface ToolsBarProps {
   readonly tools: readonly ToolDef[];
   readonly activeTool?: string | undefined;
   readonly favourites: ReadonlySet<string>;
@@ -51,8 +51,7 @@ export function getVisibleTools(
 
   // 3. Exactly 4 favourite tools (from user favourites or config/tool defaults)
   const isFav = (t: ToolDef) =>
-    favourites.has(t.id) ||
-    (favourites.size === 0 && (toolsConfig.defaultFavourites.includes(t.id) || Boolean(t.favourite)));
+    favourites.has(t.id) || (favourites.size === 0 && toolsConfig.defaultFavourites.includes(t.id));
 
   const explicitFavs = nonFixedTools.filter(isFav);
   const nonFavs = nonFixedTools.filter((t) => !isFav(t));
@@ -66,7 +65,6 @@ export function getVisibleTools(
   }
 
   // 4. Slot 0 is the swappable tool from more tools:
-  // Starts with default from config or first available non-favourite, and gets replaced when a tool is picked from more tools
   let swappableTool: ToolDef | undefined;
   if (swappedToolId) {
     swappableTool = tools.find((t) => t.id === swappedToolId);
@@ -102,17 +100,20 @@ export function getVisibleTools(
     displayTools.push(eraseTool);
   }
 
-  const hasMore = tools.length > displayTools.length;
+  const displayedIds = new Set(displayTools.map((t) => t.id));
+  const hasMore = tools.some((t) => !displayedIds.has(t.id));
+
   return { displayTools, hasMore };
 }
 
 /**
- * Tools row added into the header (right side buttons in header in desktop resolutions).
- * - Slot 0: Swappable tool icon from more tools (retains previously selected tool icon, no swapping back).
- * - Slots 1–4: 4 fixed favourite tools.
- * - Right end: Inspect and Erase fixed tools.
+ * Dynamic Tools horizontal bar:
+ * - Slot 0: Swappable tool
+ * - Slots 1-4: 4 favourite tools
+ * - Inspect & Erase fixed buttons
+ * - More tools button
  */
-export function Tools({
+export function ToolsBar({
   tools,
   activeTool,
   favourites,
@@ -120,91 +121,31 @@ export function Tools({
   swappedToolId,
   onPickTool,
   onToggleMoreTools,
-}: ToolsProps) {
-  if (tools.length === 0) return null;
-
+}: ToolsBarProps) {
   const { displayTools } = getVisibleTools(tools, favourites, swappedToolId);
 
   return (
     <div className="sim-row shell__tools">
+      {/* 1. More Tools button (first item, opens Brushes popover) */}
       <FloatButton
         icon={Ellipsis}
-        label="Brushes"
+        label="More tools & brushes"
         dashed
         active={isToolsOpen}
         onClick={onToggleMoreTools}
       />
+
+      {/* 2. Stable display of tools */}
       {displayTools.map((tool) => (
         <FloatButton
           key={tool.id}
           icon={tool.icon}
           label={tool.label}
-          active={tool.id === activeTool}
-          dashed={!favourites.has(tool.id) && !isInspectTool(tool) && !isEraseTool(tool)}
+          active={activeTool === tool.id}
+          dashed={!favourites.has(tool.id) && !tool.favourite}
           onClick={() => onPickTool(tool.id)}
         />
       ))}
     </div>
-  );
-}
-
-export interface AllToolsGridProps {
-  readonly tools: readonly ToolDef[];
-  readonly activeTool?: string | undefined;
-  readonly favourites: ReadonlySet<string>;
-  onPickTool(id: string): void;
-  onToggleStar(id: string): void;
-}
-
-/**
- * All tools grouped by category with star pin/unpin toggles.
- * Inspect and Erase are fixed tools, so they don't have togglable star pins.
- */
-export function AllToolsGrid({
-  tools,
-  activeTool,
-  favourites,
-  onPickTool,
-  onToggleStar,
-}: AllToolsGridProps) {
-  if (tools.length === 0) return <div className="sim-panel__sub">No tools installed yet.</div>;
-  const groups = [...new Set(tools.map((tool) => tool.group))];
-
-  return (
-    <>
-      {groups.map((group) => (
-        <div key={group}>
-          <div className="sim-panel__sub">{group}</div>
-          <div className="shell__more">
-            {tools
-              .filter((tool) => tool.group === group)
-              .map((tool) => {
-                const isFixed = isInspectTool(tool) || isEraseTool(tool);
-                return (
-                  <span key={tool.id} className="shell__more-item">
-                    <FloatButton
-                      icon={tool.icon}
-                      label={tool.label}
-                      active={tool.id === activeTool}
-                      onClick={() => onPickTool(tool.id)}
-                    />
-                    {tool.label.toLowerCase()}
-                    {!isFixed && (
-                      <button
-                        type="button"
-                        className={`shell__star${favourites.has(tool.id) ? " shell__star--on" : ""}`}
-                        aria-label={`${favourites.has(tool.id) ? "Unpin" : "Pin"} ${tool.label}`}
-                        onClick={() => onToggleStar(tool.id)}
-                      >
-                        <Star size={12} aria-hidden />
-                      </button>
-                    )}
-                  </span>
-                );
-              })}
-          </div>
-        </div>
-      ))}
-    </>
   );
 }

@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
-import type { Running } from "../../../boot.ts";
+import type { Running } from "../../../../boot.ts";
 
-export interface StatusProps {
+export interface StatusBarProps {
   readonly running: Running;
 }
 
 /**
  * The faint footer status line: mode/workspace, GPU backend, tier, and FPS refreshed twice a second.
  */
-export function Status({ running }: StatusProps) {
+export function StatusBar({ running }: StatusBarProps) {
   const [status, setStatus] = useState("starting…");
 
   useEffect(() => {

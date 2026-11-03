@@ -3,7 +3,7 @@ import type { Tier } from "@sim/schema";
 import { humanize, SchemaForm } from "@sim/ui";
 import { invoke } from "@tauri-apps/api/core";
 import { useEffect, useReducer, useState } from "react";
-import type { Running } from "../../boot.ts";
+import type { Running } from "../../../boot.ts";
 
 /** Re-renders when any of the given plugins' settings change. */
 function useSettingsVersion(running: Running, ids: readonly string[]): void {
@@ -79,10 +79,8 @@ function matchesTool(step: { command: string; args: unknown }, toolId: string | 
   const toolLower = toolId.toLowerCase();
   const rawText = `${step.command} ${JSON.stringify(step.args ?? {})}`.toLowerCase();
 
-  // 1. Direct match with tool ID
   if (rawText.includes(toolLower)) return true;
 
-  // 2. Extract base tool identifier (e.g. "gm.shape.box" -> "box", "build.wall@stone" -> "wall", "stone")
   const segments = toolLower.split(/[._\-@]/).filter(Boolean);
   const baseName = segments[segments.length - 1];
   const familyName = segments[1] ?? baseName;
@@ -94,7 +92,6 @@ function matchesTool(step: { command: string; args: unknown }, toolId: string | 
     return true;
   }
 
-  // 3. Inspect actions
   if (toolLower.includes("inspect")) {
     if (
       step.command.startsWith("gm.set") ||
@@ -107,7 +104,6 @@ function matchesTool(step: { command: string; args: unknown }, toolId: string | 
     }
   }
 
-  // 4. Erase actions
   if (toolLower.includes("erase")) {
     if (
       step.command === "gm.delete" ||
@@ -119,7 +115,6 @@ function matchesTool(step: { command: string; args: unknown }, toolId: string | 
     }
   }
 
-  // 5. Build/Stroke brush actions
   if (step.command.startsWith("build.")) {
     const args = step.args as {
       family?: string;
@@ -151,24 +146,17 @@ function matchesTool(step: { command: string; args: unknown }, toolId: string | 
     ) {
       return true;
     }
-    // Any build stroke command if active tool is a build tool
     if (toolLower.startsWith("build.") || toolLower.includes("brush") || toolLower.includes("wall")) {
       return true;
     }
   }
 
-  // 6. GM spawn actions
-  if (step.command === "gm.spawn") {
-    const args = step.args as { entities?: { kind?: string }[] } | undefined;
-    if (args?.entities?.some((e) => e.kind && (e.kind === baseName || toolLower.includes(e.kind)))) {
-      return true;
-    }
-  }
+  if (step.command === "gm.spawn" && toolLower.includes("spawn")) return true;
+  if (step.command.startsWith("terrain.") && toolLower.includes("terrain")) return true;
 
   return false;
 }
 
-/** Every undo step, newest first, with undo/redo and tool-level vs global history tabs. */
 export function HistoryList({
   running,
   activeTool,
@@ -176,38 +164,32 @@ export function HistoryList({
   readonly running: Running;
   readonly activeTool?: string | undefined;
 }) {
-  const [, bump] = useReducer((n: number) => n + 1, 0);
-  useEffect(() => running.ui.subscribe(bump), [running]);
-  useTicker(400);
+  useTicker(1000);
+  const [tab, setTab] = useState<"tool" | "global">("tool");
 
   const currentTool = activeTool ?? running.ui.activeTool;
-  const [tab, setTab] = useState<"tool" | "global">(() => (currentTool ? "tool" : "global"));
+  const journal = running.kernel.commands.journal();
+  const allSteps = [...journal].reverse();
 
-  useEffect(() => {
-    if (currentTool) setTab("tool");
-    else setTab("global");
-  }, [currentTool]);
+  const steps =
+    tab === "tool" && currentTool
+      ? allSteps.filter((step) => matchesTool(step, currentTool))
+      : allSteps;
 
-  const { commands } = running.kernel;
-  const allSteps = [...commands.history()].reverse();
-
-  const toolSteps = currentTool
-    ? allSteps.filter((step) => matchesTool(step, currentTool))
-    : allSteps;
-
-  const steps = tab === "tool" && currentTool ? toolSteps : allSteps;
+  const undo = () => running.kernel.commands.undo();
+  const redo = () => running.kernel.commands.redo();
 
   return (
     <>
       <div className="sim-history__actions">
-        <button type="button" disabled={!commands.canUndo()} onClick={() => commands.undo()}>
+        <button type="button" onClick={undo}>
           undo
         </button>
-        <button type="button" disabled={!commands.canRedo()} onClick={() => commands.redo()}>
+        <button type="button" onClick={redo}>
           redo
         </button>
         {currentTool && (
-          <span style={{ marginLeft: "auto", display: "inline-flex", gap: "4px" }}>
+          <span className="sim-segmented-control" style={{ marginLeft: "auto" }}>
             <button
               type="button"
               aria-pressed={tab === "tool"}
@@ -308,7 +290,6 @@ export function GraphicsPanel({ running }: { readonly running: Running }) {
   if (problem) return <div className="files__card files__card--problem">{problem}</div>;
   if (!info) return <div className="files__note">Looking for graphics chips…</div>;
 
-  // Chips come fastest first (most video memory); the web view can only be told "fast" or "power-saving".
   const real = info.chips.filter((chip) => !chip.software);
   const fast = real[0];
   const saver = real.length > 1 ? real[real.length - 1] : undefined;

@@ -9,6 +9,12 @@
     "id": "settings",
     "icon": "Settings",
     "name": "Settings",
-    "note": "every plugin's settings"
+    "note": "system & plugin settings"
+  },
+  {
+    "id": "workbench",
+    "icon": "FlaskConical",
+    "name": "Workbench",
+    "note": "performance benchmarks & testing"
   }
 ]

@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import type { Running } from "../../../boot.ts";
+import type { Running } from "../../../../boot.ts";
 import {
   type EnginePerfSnapshot,
   INTEL_HINT,
   createSamplerState,
   sampleEnginePerformance,
-} from "../../../engine/index.ts";
+} from "../../../../engine/index.ts";
 import "./perf-overlay.css";
 
 export { INTEL_HINT };

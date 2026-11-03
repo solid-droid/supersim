@@ -1,2 +1,4 @@
 export * from "./workspaces.ts";
-export * from "./WorldBuilder/index.ts";
+export * from "./world-builder/index.ts";
+export * from "./settings/index.ts";
+export * from "./workbench/index.ts";

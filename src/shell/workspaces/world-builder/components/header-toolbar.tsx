@@ -1,9 +1,9 @@
 import { FloatButton, type ToolDef } from "@sim/ui";
 import { CircleDot, Eye, EyeOff, Hammer, History } from "lucide-react";
-import type { Running } from "../../boot.ts";
-import { Tools } from "./components/tools.tsx";
+import type { Running } from "../../../../boot.ts";
+import { ToolsBar } from "./tools-bar.tsx";
 
-export interface HeaderProps {
+export interface HeaderToolbarProps {
   readonly running: Running;
   readonly hidden: boolean;
   readonly glass: boolean;
@@ -27,7 +27,7 @@ export interface HeaderProps {
  * - Left: Eye button (show/hide buttons), Workspaces button.
  * - Right: History button + Build hammer button (hide/show tools), plus dynamic tools row.
  */
-export function Header({
+export function HeaderToolbar({
   hidden,
   glass,
   building,
@@ -43,7 +43,7 @@ export function Header({
   onPickTool,
   onToggleMoreTools,
   onToggleHistory,
-}: HeaderProps) {
+}: HeaderToolbarProps) {
   return (
     <>
       {/* Top Left Navigation Bar */}
@@ -85,7 +85,7 @@ export function Header({
       {/* Dynamic Tools in Header (desktop right side buttons) */}
       {building && tools.length > 0 && (
         <div className="shell__fade">
-          <Tools
+          <ToolsBar
             tools={tools}
             activeTool={activeTool}
             favourites={favourites}
