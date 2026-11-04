@@ -1,4 +1,5 @@
-import { GlassGrid, Panel, WORLD } from "@sim/ui";
+import { FloatButton, GlassGrid, Panel, WORLD } from "@sim/ui";
+import { CircleDot, Eye, EyeOff } from "lucide-react";
 import { type MouseEvent, useEffect, useReducer, useState } from "react";
 import type { Running } from "../../boot.ts";
 import { registerAppOptions, SettingsWorkspace } from "../workspaces/settings/index.ts";
@@ -95,7 +96,25 @@ export function Layout({ running }: LayoutProps) {
           </div>
         )}
 
-        {/* 2. Primary Workspace Views */}
+        {/* 2. Top Left Navigation Bar (Global across all workspaces) */}
+        <div className="sim-row shell__top-left">
+          <FloatButton
+            icon={hidden ? EyeOff : Eye}
+            label={hidden ? "Show buttons" : "Hide buttons"}
+            small
+            onClick={() => setHidden(!hidden)}
+          />
+          <span className="shell__fade shell__inline">
+            <FloatButton
+              icon={CircleDot}
+              label="Workspaces"
+              active={glass}
+              onClick={() => setGlass(!glass)}
+            />
+          </span>
+        </div>
+
+        {/* 3. Primary Workspace Views */}
         {workspace === "settings" ? (
           <SettingsWorkspace running={running} onClose={() => switchTo(back)} />
         ) : workspace === "workbench" ? (

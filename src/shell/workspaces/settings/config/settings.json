@@ -1,0 +1,524 @@
+{
+  "tabs": [
+    {
+      "id": "graphics",
+      "label": "Graphics & Display",
+      "icon": "Monitor",
+      "description": "Configure hardware performance, rendering fidelity, and resolution scaling.",
+      "sections": [
+        {
+          "title": "Hardware Profile & Tier",
+          "description": "Device quality presets and graphics adapter selection",
+          "columns": 2,
+          "items": [
+            {
+              "id": "quality.tier",
+              "type": "tier",
+              "label": "Quality Tier",
+              "description": "System-wide preset balancing visual fidelity and frame rate."
+            },
+            {
+              "id": "graphics.chip",
+              "type": "graphics-chip",
+              "label": "Graphics Adapter",
+              "description": "Choose between high-performance discrete GPU and power-saving GPU."
+            }
+          ]
+        },
+        {
+          "title": "Display & Antialiasing",
+          "description": "Resolution scaling and edge smoothing techniques",
+          "columns": 2,
+          "items": [
+            {
+              "id": "look.antialiasing",
+              "configKey": "look.antialiasing",
+              "type": "select",
+              "label": "Antialiasing Technique",
+              "description": "Temporal AA (TAA) offers best sharpness; SMAA smooths geometry edges.",
+              "options": [
+                { "label": "TAA (Temporal AA - Crisp)", "value": "taa" },
+                { "label": "SMAA (Morphological Edge)", "value": "smaa" },
+                { "label": "FXAA (Fast Approximate)", "value": "fxaa" },
+                { "label": "Off", "value": "off" }
+              ],
+              "default": "taa"
+            },
+            {
+              "id": "look.sharpen",
+              "configKey": "look.sharpen",
+              "type": "slider",
+              "label": "Detail Sharpening",
+              "description": "Adaptive sharpening filter to restore fine textures and edges.",
+              "min": 0,
+              "max": 1,
+              "step": 0.05,
+              "default": 0.35
+            },
+            {
+              "id": "render.maxPixelRatio",
+              "configKey": "render.maxPixelRatio",
+              "type": "slider",
+              "label": "Max Pixel Ratio (DPI)",
+              "description": "Limits maximum rendering resolution on high-density retina displays.",
+              "min": 0.5,
+              "max": 3,
+              "step": 0.25,
+              "default": 3
+            },
+            {
+              "id": "render.dynamicResolution",
+              "configKey": "render.dynamicResolution",
+              "type": "toggle",
+              "label": "Dynamic Resolution",
+              "description": "Automatically reduces internal resolution if frame rate drops.",
+              "default": true
+            }
+          ]
+        },
+        {
+          "title": "Shadows & Ambient Occlusion",
+          "description": "Directional sun shadows and ambient contact occlusion",
+          "columns": 2,
+          "items": [
+            {
+              "id": "render.shadows",
+              "configKey": "render.shadows",
+              "type": "toggle",
+              "label": "Sun Shadows",
+              "description": "Enable real-time directional soft shadows following the camera.",
+              "default": true
+            },
+            {
+              "id": "render.shadowMapSize",
+              "configKey": "render.shadowMapSize",
+              "type": "select",
+              "label": "Shadow Map Resolution",
+              "description": "Resolution of the directional sunlight depth map.",
+              "options": [
+                { "label": "1024 × 1024 (Performance)", "value": 1024 },
+                { "label": "2048 × 2048 (Balanced)", "value": 2048 },
+                { "label": "4096 × 4096 (High Fidelity)", "value": 4096 }
+              ],
+              "default": 2048
+            },
+            {
+              "id": "look.ambientOcclusion",
+              "configKey": "look.ambientOcclusion",
+              "type": "toggle",
+              "label": "Ground Truth Ambient Occlusion",
+              "description": "Simulates soft shadowing in crevices and contact corners.",
+              "default": true
+            },
+            {
+              "id": "look.aoStrength",
+              "configKey": "look.aoStrength",
+              "type": "slider",
+              "label": "AO Strength",
+              "description": "Darkness intensity of contact shadows.",
+              "min": 0,
+              "max": 1.5,
+              "step": 0.05,
+              "default": 0.85
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "environment",
+      "label": "World & Atmosphere",
+      "icon": "Sun",
+      "description": "Daylight cycle, sun position, sky gradients, and atmospheric fog.",
+      "sections": [
+        {
+          "title": "Sun & Time of Day",
+          "description": "Position and intensity of the primary sunlight",
+          "columns": 2,
+          "items": [
+            {
+              "id": "sky.time",
+              "configKey": "sky.time",
+              "type": "slider",
+              "label": "Time of Day",
+              "description": "Current time hour across 24h cycle (e.g. 14:00 is afternoon).",
+              "min": 0,
+              "max": 24,
+              "step": 0.25,
+              "unit": "h",
+              "default": 14
+            },
+            {
+              "id": "sky.dayMinutes",
+              "configKey": "sky.dayMinutes",
+              "type": "slider",
+              "label": "Day Cycle Speed",
+              "description": "Minutes of real time for a complete day cycle (0 to freeze time).",
+              "min": 0,
+              "max": 120,
+              "step": 1,
+              "unit": "min",
+              "default": 0
+            },
+            {
+              "id": "sky.noonElevation",
+              "configKey": "sky.noonElevation",
+              "type": "slider",
+              "label": "Noon Sun Elevation",
+              "description": "Peak angle the sun climbs to at mid-day.",
+              "min": 10,
+              "max": 90,
+              "unit": "°",
+              "default": 58
+            },
+            {
+              "id": "sky.azimuth",
+              "configKey": "sky.azimuth",
+              "type": "slider",
+              "label": "Sun Compass Azimuth",
+              "description": "Horizontal direction the sun rises and sets from.",
+              "min": 0,
+              "max": 360,
+              "unit": "°",
+              "default": 140
+            }
+          ]
+        },
+        {
+          "title": "Sky & Fog Atmosphere",
+          "description": "Colors and distances for sky dome and horizon fog",
+          "columns": 2,
+          "items": [
+            {
+              "id": "sky.skyTop",
+              "configKey": "sky.skyTop",
+              "type": "color",
+              "label": "Sky Zenith Color",
+              "description": "Top color of the sky dome at noon.",
+              "default": "#8fb6e6"
+            },
+            {
+              "id": "sky.skyHorizon",
+              "configKey": "sky.skyHorizon",
+              "type": "color",
+              "label": "Sky Horizon Color",
+              "description": "Gradient blend at the far horizon.",
+              "default": "#dfe8e4"
+            },
+            {
+              "id": "world.groundColour",
+              "configKey": "world.groundColour",
+              "type": "color",
+              "label": "Ground Base Color",
+              "description": "Far horizon ground plane tint.",
+              "default": "#a9c49a"
+            },
+            {
+              "id": "world.fogNear",
+              "configKey": "world.fogNear",
+              "type": "slider",
+              "label": "Fog Start Distance",
+              "description": "Distance where atmospheric haze begins to blend.",
+              "min": 10,
+              "max": 500,
+              "step": 10,
+              "unit": "m",
+              "default": 120
+            },
+            {
+              "id": "world.fogFar",
+              "configKey": "world.fogFar",
+              "type": "slider",
+              "label": "Fog Cutoff Distance",
+              "description": "Distance where the world fades completely into the sky.",
+              "min": 100,
+              "max": 3000,
+              "step": 50,
+              "unit": "m",
+              "default": 700
+            },
+            {
+              "id": "world.showGrid",
+              "configKey": "world.showGrid",
+              "type": "toggle",
+              "label": "Show World Grid",
+              "description": "Draw subtle grid lines on the ground plane.",
+              "default": true
+            },
+            {
+              "id": "world.gridSize",
+              "configKey": "world.gridSize",
+              "type": "slider",
+              "label": "Grid Cell Spacing",
+              "description": "Distance between ground grid divisions.",
+              "min": 0.5,
+              "max": 10,
+              "step": 0.5,
+              "unit": "m",
+              "default": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look",
+      "label": "Visual Style & Color",
+      "icon": "Palette",
+      "description": "Tone mapping, post-processing bloom, saturation, and contrast grading.",
+      "sections": [
+        {
+          "title": "Aesthetic Preset",
+          "description": "Artistic rendering style inspired by different aesthetic references",
+          "columns": 1,
+          "items": [
+            {
+              "id": "look.style",
+              "configKey": "look.style",
+              "type": "select",
+              "label": "Artistic Style",
+              "description": "Choose between soft cozy miniature, stylized pixel, flat poster, or punchy contrast.",
+              "options": [
+                { "label": "Cozy (Tiny Glade - Warm & Soft)", "value": "cozy" },
+                { "label": "Pixel (t3ssel8r Chunky Outlines)", "value": "pixel" },
+                { "label": "Poster (Flat Low-Poly Bands)", "value": "poster" },
+                { "label": "Contrast (Punchy & Deep Edges)", "value": "contrast" }
+              ],
+              "default": "cozy"
+            }
+          ]
+        },
+        {
+          "title": "Tone Mapping & Bloom",
+          "description": "Color grading and highlights glow",
+          "columns": 2,
+          "items": [
+            {
+              "id": "look.exposure",
+              "configKey": "look.exposure",
+              "type": "slider",
+              "label": "Exposure",
+              "description": "Overall scene brightness multiplier.",
+              "min": 0.3,
+              "max": 2.5,
+              "step": 0.05,
+              "default": 1
+            },
+            {
+              "id": "look.contrast",
+              "configKey": "look.contrast",
+              "type": "slider",
+              "label": "Contrast",
+              "description": "Separation between light and dark tones.",
+              "min": 0.6,
+              "max": 1.6,
+              "step": 0.05,
+              "default": 1.05
+            },
+            {
+              "id": "look.saturation",
+              "configKey": "look.saturation",
+              "type": "slider",
+              "label": "Color Saturation",
+              "description": "Vibrancy and color intensity.",
+              "min": 0,
+              "max": 2,
+              "step": 0.05,
+              "default": 1.08
+            },
+            {
+              "id": "look.warmth",
+              "configKey": "look.warmth",
+              "type": "slider",
+              "label": "Color Temperature",
+              "description": "Positive for golden sun warmth, negative for cool overcast.",
+              "min": -0.4,
+              "max": 0.4,
+              "step": 0.02,
+              "default": 0.05
+            },
+            {
+              "id": "look.bloom",
+              "configKey": "look.bloom",
+              "type": "toggle",
+              "label": "Bloom Glow",
+              "description": "Soft atmospheric glow around sunlit surfaces and lanterns.",
+              "default": true
+            },
+            {
+              "id": "look.bloomStrength",
+              "configKey": "look.bloomStrength",
+              "type": "slider",
+              "label": "Bloom Intensity",
+              "description": "Radius and glow magnitude of bloom highlights.",
+              "min": 0,
+              "max": 2,
+              "step": 0.05,
+              "default": 0.35
+            },
+            {
+              "id": "look.vignette",
+              "configKey": "look.vignette",
+              "type": "slider",
+              "label": "Lens Vignette",
+              "description": "Subtle darkening around screen borders.",
+              "min": 0,
+              "max": 1,
+              "step": 0.02,
+              "default": 0.28
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "water",
+      "label": "Water & Ponds",
+      "icon": "Droplets",
+      "description": "Water clarity, depth color absorption, and mirror reflections.",
+      "sections": [
+        {
+          "title": "Water Appearance & Reflections",
+          "description": "Pond water surface parameters and reflection budget",
+          "columns": 2,
+          "items": [
+            {
+              "id": "water.reflections",
+              "configKey": "water.reflections",
+              "type": "toggle",
+              "label": "Real-time Reflections",
+              "description": "Renders mirror reflections of terrain and buildings on water surfaces.",
+              "default": true
+            },
+            {
+              "id": "water.deep",
+              "configKey": "water.deep",
+              "type": "color",
+              "label": "Deep Water Color",
+              "description": "Color absorption in deeper pond areas.",
+              "default": "#2f5d6a"
+            },
+            {
+              "id": "water.shallow",
+              "configKey": "water.shallow",
+              "type": "color",
+              "label": "Shallow Water Color",
+              "description": "Color near shorelines and shallow pond edges.",
+              "default": "#6f9a94"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "camera",
+      "label": "Camera & Controls",
+      "icon": "Camera",
+      "description": "Field of view, movement velocities, navigation smoothing, and snapping.",
+      "sections": [
+        {
+          "title": "Camera Optics & Motion",
+          "description": "Focal length and navigation responsiveness",
+          "columns": 2,
+          "items": [
+            {
+              "id": "render.fov",
+              "configKey": "render.fov",
+              "type": "slider",
+              "label": "Field of View",
+              "description": "Vertical camera angle in degrees (lower = telephoto, higher = wide angle).",
+              "min": 20,
+              "max": 100,
+              "step": 1,
+              "unit": "°",
+              "default": 45
+            },
+            {
+              "id": "camera.moveSpeed",
+              "configKey": "camera.moveSpeed",
+              "type": "slider",
+              "label": "Movement Speed",
+              "description": "WASD keyboard camera speed (metres per second at default zoom).",
+              "min": 2,
+              "max": 50,
+              "step": 1,
+              "unit": "m/s",
+              "default": 18
+            },
+            {
+              "id": "camera.smoothing",
+              "configKey": "camera.smoothing",
+              "type": "slider",
+              "label": "Inertia Smoothing",
+              "description": "How smoothly the camera pans and settles into position.",
+              "min": 1,
+              "max": 40,
+              "step": 1,
+              "default": 10
+            },
+            {
+              "id": "build.snap",
+              "configKey": "build.snap",
+              "type": "slider",
+              "label": "Drawing Grid Snap",
+              "description": "Grid snap distance when drawing strokes (0 turns snapping off; hold Alt to bypass).",
+              "min": 0,
+              "max": 4,
+              "step": 0.25,
+              "unit": "m",
+              "default": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engine",
+      "label": "Engine & Accelerators",
+      "icon": "Cpu",
+      "description": "Native WebAssembly modules, animation settings, and system tools.",
+      "sections": [
+        {
+          "title": "Native Accelerators",
+          "description": "High-performance modules and spawn behavior",
+          "columns": 2,
+          "items": [
+            {
+              "id": "wall.implementation",
+              "configKey": "wall.implementation",
+              "type": "select",
+              "label": "Stone Wall Generator",
+              "description": "Choose WebAssembly for native SIMD performance or TypeScript for fallback.",
+              "options": [
+                { "label": "WebAssembly (sim_native - 2x faster)", "value": "wasm" },
+                { "label": "TypeScript (Standard interpreter)", "value": "ts" }
+              ],
+              "default": "wasm"
+            },
+            {
+              "id": "render.growIn",
+              "configKey": "render.growIn",
+              "type": "toggle",
+              "label": "Spring Spawn Animation",
+              "description": "Newly placed objects scale up with spring animation instead of popping instantly.",
+              "default": true
+            }
+          ]
+        },
+        {
+          "title": "Maintenance & Reset",
+          "description": "Reset customized preferences or view application diagnostics",
+          "columns": 1,
+          "items": [
+            {
+              "id": "system.reset",
+              "type": "button",
+              "label": "Reset Settings to Factory Defaults",
+              "description": "Restores all display, world, camera, and post-processing settings to standard defaults."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
