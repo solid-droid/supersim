@@ -1,12 +1,5 @@
 import { ByteReader, ByteWriter } from "./binary.ts";
-import type { Issue, JsonSchema, Schema } from "./schema.ts";
-
-export interface Parsed<T> {
-  /** Always usable: invalid parts are repaired or replaced by defaults. */
-  readonly value: T;
-  /** Empty when the input was fully valid. */
-  readonly issues: readonly Issue[];
-}
+import type { Issue, JsonSchema, Parsed, Schema } from "./types.ts";
 
 /** Reads untrusted input (a file, a form, a message) into a valid value, reporting what had to be fixed. */
 export function parse<T>(schema: Schema<T>, input: unknown): Parsed<T> {
