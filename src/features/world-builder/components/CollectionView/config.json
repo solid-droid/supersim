@@ -1,0 +1,261 @@
+{
+  "popover": {
+    "width": 500,
+    "right": 10,
+    "top": 60,
+    "maxHeight": 400,
+    "form": {
+      "rows": [
+        {
+          "cols": [
+            {
+              "type": "tab",
+              "id": "collection.tabs",
+              "tab": {
+                "style": "primary",
+                "selected": "collection.searchTab"
+              },
+              "options": [
+                {
+                  "id": "collection.sourceTab",
+                  "title": "Source"
+                },
+                {
+                  "id": "collection.searchTab",
+                  "title": "Search"
+                }
+              ]
+            },
+            {
+              "justify": "right",
+              "gap": 8,
+              "cols": [
+                {
+                  "type": "button",
+                  "id": "collection.addSourceButton",
+                  "button": {
+                    "icon": "plus",
+                    "type": "icon-button",
+                    "style": "primary",
+                    "title": "Add Source"
+                  },
+                  "callbackId": "collection:add-source",
+                  "events": {
+                    "active": {
+                      "default": false,
+                      "onClick": true
+                    }
+                  },
+                  "condition": [
+                    {
+                      "fieldId": "collection.tabs",
+                      "equals": "collection.sourceTab"
+                    },
+                    {
+                      "fieldId": "collection.addSourceButton",
+                      "active": false
+                    }
+                  ]
+                },
+                {
+                  "type": "button",
+                  "id": "collection.addRefreshButton",
+                  "button": {
+                    "icon": "refresh",
+                    "type": "icon-button",
+                    "style": "primary",
+                    "title": "Refresh"
+                  },
+                  "callbackId": "collection:refresh"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "condition": [{
+            "fieldId": "collection.tabs",
+            "equals": "collection.sourceTab"
+          },
+            {
+              "fieldId": "collection.addSourceButton",
+              "active": false
+            }
+          ],
+          "type": "list",
+          "id": "collection.sourceList",
+          "height": "fill",
+          "headers": [
+            { "title": "Name", "width": "140px" },
+            { "title": "Version", "width": "100px" },
+            { "title": "Path" },
+            {}
+          ],
+          "rowTemplate": {
+            "cols": [
+              {
+                "type": "label",
+                "text": "{{name}}"
+              },
+              {
+                "type": "label",
+                "text": "{{catalogVersion}}"
+              },
+              {
+                "type": "label",
+                "text": "{{path}}",
+                "title": "{{path}}",
+                "ellipsis": true
+              },
+              {
+                "align": "left",
+                "cols": [
+                    {
+                      "type": "spacer",
+                      "fill": true
+                    },
+                    {
+                      "type": "button",
+                      "callbackId": "collection:edit-source",
+                      "button": {
+                        "icon": "edit",
+                        "type": "icon-button",
+                        "style": "ghost",
+                        "title": "Edit"
+                      }
+                    },
+                    {
+                      "type": "button",
+                    "callbackId": "collection:remove-source",
+                    "button": {
+                      "icon": "trash",
+                      "type": "icon-button",
+                      "style": "primary",
+                      "title": "Remove"
+                    }
+                  }
+                ]
+                
+              }
+            ]
+          }
+        },
+        {
+          "condition": [
+            {
+              "fieldId": "collection.tabs",
+              "equals": "collection.sourceTab"
+            },
+            {
+              "fieldId": "collection.addSourceButton",
+              "active": true
+            }
+          ],
+          "gap": 8,
+          "rows": [
+            {
+              "type": "input-text",
+              "placeholder": "enter source",
+              "id": "collection.sourceInput",
+              "width": "100%"
+            },
+            {
+              "type": "select",
+              "id": "collection.sourcePathType",
+              "width": "100%",
+              "options": [
+                { "id": "local", "title": "Local collection" },
+                { "id": "remote", "title": "Remote URL" }
+              ]
+            },
+            {
+              "justify": "right",
+              "gap": 8,
+              "cols": [
+                {
+                  "type": "button",
+                  "button": {
+                    "icon": "plus",
+                    "type": "text-button",
+                    "style": "primary",
+                    "title": "Add"
+                  },
+                  "callbackId": "collection:save-source"
+                },
+                {
+                  "type": "button",
+                  "button": {
+                    "icon": "times",
+                    "type": "text-button",
+                    "style": "ghost",
+                    "title": "Cancel"
+                  },
+                  "callbackId": "collection:cancel-source"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "condition": {
+            "fieldId": "collection.tabs",
+            "equals": "collection.searchTab"
+          },
+          "gap": 8,
+          "rows": [
+            {
+              "type": "input-text",
+              "id": "collection.query",
+              "placeholder": "Search tools..."
+            },
+            {
+              "type": "list",
+              "id": "collection.results",
+              "noScrollItems": 8,
+              "headers": [
+                { "title": "Name" },
+                { "title": "Type" },
+                { "title": "" }
+              ],
+              "rowTemplate": {
+                "cols": [
+                  {
+                    "type": "label",
+                    "text": "{{name}}",
+                    "title": "{{name}}",
+                    "ellipsis": true,
+                    "callbackId": "collection:select-tool",
+                    "cursor": "pointer"
+                  },
+                  {
+                    "type": "label",
+                    "text": "{{kind}}"
+                  },
+                   {
+                    "align": "right",
+                    "cols": [
+                        {
+                          "type": "spacer",
+                          "fill": true
+                        },
+                        {
+                          "type": "button",
+                          "callbackId": "collection:favorite-tool",
+                          "button": {
+                            "icon": "star",
+                            "type": "icon-button",
+                            "style": "primary",
+                            "title": "Favorite"
+                          }
+                        }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -67,6 +67,16 @@ body {
   z-index: 3;
 }
 
+.world-builder-layout__settings-more-popover {
+  position: absolute;
+  right: 40px;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+}
+
 .world-builder-overlay__tool-label {
   display: inline-block;
   margin-top: 8px;
@@ -81,6 +91,420 @@ body {
 .world-builder-layout__panel {
   position: absolute;
   z-index: 2;
+}
+
+.world-builder-panel {
+  pointer-events: auto;
+  border: 1px solid var(--sim-border);
+  border-radius: 5px;
+  background: rgb(255 255 255 / 92%);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.world-builder-view h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.world-builder-view {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.world-builder-view__form {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.world-builder-form__tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  min-height: 34px;
+}
+
+.world-builder-form__tabs {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 0;
+}
+
+.world-builder-form__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 150px;
+  justify-content: flex-end;
+}
+
+.world-builder-form__tab {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sim-text-muted);
+  min-height: var(--sim-button);
+  padding: 0 2px;
+  font-size: 14px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition:
+    border-color 0.15s,
+    color 0.15s,
+    opacity 0.15s;
+}
+
+.world-builder-form__tab:hover {
+  color: var(--sim-text);
+}
+
+.world-builder-form__tab:focus-visible {
+  outline: 2px solid var(--sim-accent-border);
+  outline-offset: 1px;
+}
+
+.world-builder-form__tab--active {
+  border-color: var(--sim-accent-border);
+  color: var(--sim-accent);
+}
+
+.world-builder-form__group,
+.world-builder-form__section,
+.world-builder-form__column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.world-builder-form__row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.world-builder-form__row--justify-end {
+  justify-content: flex-end;
+}
+
+.world-builder-form__row--justify-center {
+  justify-content: center;
+}
+
+.world-builder-form__column {
+  flex: 1;
+}
+
+.world-builder-form__column--auto {
+  flex: 0 0 auto;
+}
+
+.world-builder-form__column--fill {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.world-builder-form__action {
+  border: 1px solid var(--sim-border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--sim-text);
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.world-builder-form__text-button {
+  min-height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--sim-border);
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.world-builder-form__text-button--primary {
+  background: var(--sim-accent-bg);
+  border-color: var(--sim-accent-border);
+  color: var(--sim-accent);
+}
+
+.world-builder-form__text-button--ghost {
+  background: #fff;
+  color: var(--sim-text);
+}
+
+.world-builder-form__text-button--ghost:hover {
+  border-color: rgb(0 0 0 / 28%);
+}
+
+.world-builder-form__text-button--toggle {
+  background: #fff;
+  color: var(--sim-text);
+}
+
+.world-builder-form__text-button-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.world-builder-form__template,
+.world-builder-form__template-missing {
+  border: 1px solid var(--sim-border);
+  border-radius: 8px;
+  background: rgb(255 255 255 / 70%);
+  padding: 8px;
+  font-size: 12px;
+  color: var(--sim-text);
+}
+
+.world-builder-form__template-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.world-builder-form__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sim-text);
+}
+
+.world-builder-form__label-button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+.world-builder-form__text-input {
+  border: 1px solid var(--sim-border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--sim-text);
+  padding: 6px 8px;
+}
+
+.world-builder-view__field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--sim-text);
+}
+
+.world-builder-view__field input[type="text"],
+.world-builder-view__field input[type="number"],
+.world-builder-view__field select {
+  border: 1px solid var(--sim-border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--sim-text);
+  padding: 4px 6px;
+  min-width: 110px;
+}
+
+.world-builder-view__field--list {
+  grid-template-columns: 1fr;
+}
+
+.world-builder-view__field--full-width {
+  grid-template-columns: 1fr;
+}
+
+.world-builder-view__field--full-width input[type="text"],
+.world-builder-view__field--full-width input[type="number"],
+.world-builder-view__field--full-width select {
+  width: 100%;
+  min-width: 0;
+}
+
+.world-builder-view__list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.world-builder-form__list-auto-fit {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.world-builder-form__table-wrap {
+  border: 1px solid var(--sim-border);
+  border-radius: 5px;
+  overflow: hidden;
+  min-height: 0;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.sim-table-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-height: 100%;
+}
+
+.sim-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 12px;
+  color: var(--sim-text);
+}
+
+.sim-table__body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;
+}
+
+.sim-table th,
+.sim-table td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid rgb(0 0 0 / 8%);
+}
+
+.sim-table thead th {
+  font-weight: 500;
+  color: var(--sim-text-muted);
+  background: rgb(0 0 0 / 1.5%);
+}
+
+.sim-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sim-table__empty {
+  color: var(--sim-text-muted);
+}
+
+.world-builder-form__table-action-cell {
+  width: 100%;
+  min-width: 0;
+  display: inline-flex;
+  justify-content: flex-start;
+}
+
+.world-builder-form__table-cell {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.world-builder-form__table-cell--right {
+  justify-content: flex-end;
+}
+
+.world-builder-form__table-cell--center {
+  justify-content: center;
+}
+
+.world-builder-form__table-cell-text {
+  max-width: 100%;
+}
+
+.world-builder-form__table-cell-text--ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.world-builder-form__table-cell-button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  text-align: inherit;
+  color: inherit;
+}
+
+.world-builder-form__spacer {
+  width: 0;
+  min-width: 0;
+}
+
+.world-builder-form__spacer--fill {
+  flex: 1 1 auto;
+}
+
+.world-builder-form__table-action-cell--right {
+  justify-content: flex-end;
+}
+
+.world-builder-form__table-action-cell--center {
+  justify-content: center;
+}
+
+.world-builder-form__inline-icon-button {
+  width: 24px;
+  height: 24px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--sim-text-muted);
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    background 0.15s,
+    border-color 0.15s;
+}
+
+.world-builder-form__inline-icon-button:hover {
+  color: var(--sim-text);
+  background: rgb(0 0 0 / 3%);
+  border-color: rgb(0 0 0 / 12%);
+}
+
+.world-builder-form__inline-icon-button--primary {
+  color: var(--sim-text-muted);
+}
+
+.world-builder-form__inline-icon-button--ghost,
+.world-builder-form__inline-icon-button--toggle {
+  color: var(--sim-text-muted);
 }
 
 .world-builder-overlay--tools-hidden .world-builder-layout__settings,

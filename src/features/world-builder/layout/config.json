@@ -1,178 +1,185 @@
 {
-  "bars":[
+  "bars": [
+    {
+      "id": "tools",
+      "dir": "right-left",
+      "maxWidth": "min(450px, calc(100% - 90px))",
+      "height": "30px",
+      "startPosition": {
+        "right": "10px",
+        "top": "10px"
+      },
+      "gap": "10px",
+      "buttons": [
         {
-            "id": "tools",
-            "dir": "right-left",
-            "maxWidth": "min(450px, calc(100% - 90px))",
-            "height": "30px",
-            "startPosition": {
-                "right": "10px",
-                "top": "10px"
-            },
-            "gap": "10px",
-            "buttons": [
-                 {
-                    "id": "hideShow",
-                    "position": 1,
-                    "button":{
-                        "icon": "hammer",
-                        "type": "icon-button",
-                        "style": "primary",
-                        "title": "Hide/Show",
-                        "on": true
-                     }
-                 },
-                 {
-                    "id": "history",
-                    "position": 2,
-                    "button":{
-                        "icon": "history",
-                        "type": "icon-button",
-                        "style": "toggle",
-                        "title": "History",
-                        "on": false
-                     }
-                 },
-                {
-                    "id": "inspect",
-                    "position": 3,
-                    "button":{
-                        "icon": "mousePointerClick",
-                        "type": "icon-button",
-                        "style": "toggle",
-                        "title": "Inspect",
-                        "on": false
-                     }
-                 },
-                 {
-                    "id": "tool1",
-                    "position": 4,
-                    "hidden": true,
-                    "dynamic": true,
-                    "button":{
-                        "icon": "mountain",
-                        "type": "icon-button",
-                        "style": "toggle",
-                        "title": "Tool",
-                        "on": false
-                     }
-                 },
-                 {
-                    "id": "tool2",
-                    "position": 5,
-                    "hidden": true,
-                    "dynamic": true,
-                    "button":{
-                        "icon": "brush",
-                        "type": "icon-button",
-                        "style": "toggle",
-                        "title": "Tool",
-                        "on": false
-                     }
-                 },
-                  {
-                    "id": "tool3",
-                    "position": 6,
-                    "hidden": true,
-                    "dynamic": true,
-                    "button":{
-                        "icon": "paintbrush",
-                        "type": "icon-button",
-                        "style": "toggle",
-                        "title": "Tool",
-                        "on": false
-                     }
-                 },
-                 {
-                    "id": "brushes-components",
-                    "position": 7,
-                    "button":{
-                        "icon": "folderOpen",
-                        "type": "icon-button",
-                        "style": "toggle",
-                        "title": "Tool Collection",
-                        "on": false
-                     }
-                 }
-            ]
+          "id": "hideShow",
+          "position": 1,
+          "button": {
+            "icon": "hammer",
+            "type": "icon-button",
+            "style": "primary",
+            "title": "Hide/Show",
+            "on": true
+          }
         },
         {
-            "id": "settings",
-            "dir": "top-bottom",
-            "maxHeight": "min(450px, calc(100% - 90px))",
-            "width": "30px",
-            "startPosition": {
-                "right": "20px",
-                "top": "60px"
-            },
-            "gap": "10px",
-            "buttons": [
-                {
-                    "id": "setting1",
-                    "position": 1,
-                    "hidden": true,
-                    "dynamic": true,
-                    "button":{
-                        "icon": "slidersHorizontal",
-                        "type": "icon-button",
-                        "style": "toggle",
-                        "title": "Setting",
-                        "on": false
-                     }
-                },
-                {
-                    "id": "setting2",
-                    "position": 2,
-                    "hidden": true,
-                    "dynamic": true,
-                    "button":{
-                        "icon": "wrench",
-                        "type": "icon-button",
-                        "style": "toggle",
-                        "title": "Setting",
-                        "on": false
-                     }
-                },
-                {
-                    "id": "setting3",
-                    "position": 3,
-                    "hidden": true,
-                    "dynamic": true,
-                    "button":{
-                        "icon": "settings2",
-                        "type": "icon-button",
-                        "style": "toggle",
-                        "title": "Setting",
-                        "on": false
-                     }
-                },
-                {
-                    "id": "setting4",
-                    "position": 4,
-                    "hidden": true,
-                    "dynamic": true,
-                    "button":{
-                        "icon": "globe2",
-                        "type": "icon-button",
-                        "style": "toggle",
-                        "title": "Setting",
-                        "on": false
-                     }
-                },
-                {
-                    "id": "moreSettings",
-                    "position": 5,
-                    "hidden": true,
-                    "dynamic": true,
-                    "button":{
-                        "icon": "ellipsis",
-                        "type": "icon-button",
-                        "style": "toggle",
-                        "title": "More Settings",
-                        "on": false
-                     }
-                }
-            ]
+          "id": "history",
+          "position": 2,
+          "button": {
+            "icon": "history",
+            "type": "icon-button",
+            "style": "toggle",
+            "title": "History",
+            "on": false
+          }
+        },
+        {
+          "id": "inspect",
+          "position": 3,
+          "button": {
+            "icon": "mousePointerClick",
+            "type": "icon-button",
+            "style": "toggle",
+            "title": "Inspect",
+            "on": false
+          }
+        },
+        {
+          "id": "tool1",
+          "position": 4,
+          "hidden": true,
+          "dynamic": true,
+          "button": {
+            "icon": "mountain",
+            "type": "icon-button",
+            "style": "toggle",
+            "title": "Tool",
+            "on": false
+          }
+        },
+        {
+          "id": "tool2",
+          "position": 5,
+          "hidden": true,
+          "dynamic": true,
+          "button": {
+            "icon": "brush",
+            "type": "icon-button",
+            "style": "toggle",
+            "title": "Tool",
+            "on": false
+          }
+        },
+        {
+          "id": "tool3",
+          "position": 6,
+          "hidden": true,
+          "dynamic": true,
+          "button": {
+            "icon": "paintbrush",
+            "type": "icon-button",
+            "style": "toggle",
+            "title": "Tool",
+            "on": false
+          }
+        },
+        {
+          "id": "brushes-components",
+          "position": 7,
+          "button": {
+            "icon": "folderOpen",
+            "type": "icon-button",
+            "style": "toggle",
+            "title": "Tool Collection",
+            "on": false
+          }
         }
-    ]
+      ]
+    },
+    {
+      "id": "settings",
+      "dir": "top-bottom",
+      "maxHeight": "min(450px, calc(100% - 90px))",
+      "width": "30px",
+      "startPosition": {
+        "right": "20px",
+        "top": "60px"
+      },
+      "gap": "10px",
+      "buttons": [
+        {
+          "id": "setting1",
+          "position": 1,
+          "hidden": true,
+          "dynamic": true,
+          "button": {
+            "icon": "slidersHorizontal",
+            "type": "icon-button",
+            "style": "toggle",
+            "title": "Setting",
+            "on": false
+          }
+        },
+        {
+          "id": "setting2",
+          "position": 2,
+          "hidden": true,
+          "dynamic": true,
+          "button": {
+            "icon": "wrench",
+            "type": "icon-button",
+            "style": "toggle",
+            "title": "Setting",
+            "on": false
+          }
+        },
+        {
+          "id": "setting3",
+          "position": 3,
+          "hidden": true,
+          "dynamic": true,
+          "button": {
+            "icon": "settings2",
+            "type": "icon-button",
+            "style": "toggle",
+            "title": "Setting",
+            "on": false
+          }
+        },
+        {
+          "id": "setting4",
+          "position": 4,
+          "hidden": true,
+          "dynamic": true,
+          "button": {
+            "icon": "globe2",
+            "type": "icon-button",
+            "style": "toggle",
+            "title": "Setting",
+            "on": false
+          }
+        },
+        {
+          "id": "moreSettings",
+          "position": 5,
+          "hidden": true,
+          "dynamic": true,
+          "button": {
+            "icon": "ellipsis",
+            "type": "icon-button",
+            "style": "toggle",
+            "title": "More Settings",
+            "on": false
+          }
+        }
+      ]
+    }
+  ],
+  "panel": {
+    "startPosition": {
+      "right": "60px",
+      "top": "60px"
+    },
+    "width": "300px"
+  }
 }

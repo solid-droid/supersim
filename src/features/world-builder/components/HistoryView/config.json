@@ -1,0 +1,67 @@
+{
+  "popover": {
+    "maxHeight": 400,
+    "form": {
+          "rows": [
+            {
+              "type": "list",
+              "id": "collection.results",
+              "noScrollItems": 8,
+              "headers": [
+                { "title": "Name" },
+                { "title": "Type" }
+              ],
+              "rowTemplate": {
+                "cols": [
+                  {
+                    "type": "label",
+                    "text": "{{name}}"
+                  },
+                  {
+                    "type": "label",
+                    "text": "{{kind}}"
+                  }
+                ]
+              }
+            }
+          ] 
+    }
+  },
+  "settingsButtons": [
+    { "id": "setting.history.import", "button":{
+      "icon": "import", 
+      "title": "Import",
+      "type": "primary"
+    }},
+    { "id": "setting.history.export", "button": {
+      "icon": "export",
+      "title": "Export",
+      "type": "primary"
+    }},
+    { "id": "setting.history.new", "button":{
+      "icon": "new", 
+      "title": "New",
+      "type": "primary"
+    }},
+     { "id": "setting.history.save", "button":{
+      "icon": "save", 
+      "title": "Save",
+      "type": "primary"
+    }},
+    { "id": "setting.history.clear", "button": {
+      "icon": "clear",
+      "title": "Clear",
+      "type": "primary"
+    }},
+    { "id": "setting.history.undo", "button": {
+      "icon": "undo",
+      "title": "Undo",
+      "type": "primary"
+    }},
+    { "id": "setting.history.redo", "button": {
+      "icon": "redo",
+      "title": "Redo",
+      "type": "primary"
+    }}
+  ]
+}
