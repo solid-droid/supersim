@@ -1,130 +1,156 @@
-/* ==========================================================================
-   Base App Styles & Minimal Seamless Scrollbars
-   ========================================================================== */
+:root {
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #111827;
+  background-color: #f9fafb;
+  --sim-surface: #ffffff;
+  --sim-border: rgb(0 0 0 / 18%);
+  --sim-text: #2c2c2a;
+  --sim-text-muted: rgb(0 0 0 / 45%);
+  --sim-accent: #185fa5;
+  --sim-accent-bg: #e6f1fb;
+  --sim-accent-border: #85b7eb;
+  --sim-button: 40px;
+  --sim-gap: 8px;
+}
 
-/* Minimal, seamless scrollbars across all modern engines */
 * {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(0, 0, 0, 0.18) transparent;
+  box-sizing: border-box;
 }
 
-/* WebKit / Chromium (Chrome, Edge, Safari, Tauri WebView2) */
-::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 0, 0, 0.16);
-  border-radius: 9999px;
-  border: 1px solid transparent;
-  background-clip: padding-box;
-  transition: background-color 0.15s ease-in-out;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(0, 0, 0, 0.35);
-}
-
-::-webkit-scrollbar-thumb:active {
-  background-color: rgba(0, 0, 0, 0.5);
-}
-
-::-webkit-scrollbar-corner {
-  background: transparent;
-}
-
-/* Soft light scrollbar for dark / high-contrast containers */
-.perf,
-textarea {
-  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
-}
-
-.perf::-webkit-scrollbar-thumb,
-textarea::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.2);
-}
-
-.perf::-webkit-scrollbar-thumb:hover,
-textarea::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.4);
-}
-
-/* Base HTML / View Layout */
-html,
 body {
-  height: 100%;
   margin: 0;
-}
-
-body {
-  font-family: system-ui, sans-serif;
-  background: #dfe8e4;
-  overscroll-behavior: none;
   overflow: hidden;
 }
 
-#view {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  outline: none;
+#root {
+  min-height: 100vh;
+  overflow: hidden;
 }
 
-/* The chrome layer passes clicks through to the world except on its own controls */
-#root {
-  position: fixed;
+.app-shell {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+}
+
+.app-canvas {
+  width: 100%;
+  height: 100vh;
+  display: block;
+}
+
+.world-builder-overlay {
+  position: absolute;
   inset: 0;
   pointer-events: none;
+  padding: 0;
 }
 
-/* Project panel (files plugin) */
-.files__card {
-  border: 0.5px solid rgb(0 0 0 / 15%);
-  border-radius: 10px;
-  padding: 8px 10px;
-  margin: 6px 0;
-  font-size: 12px;
+.world-builder-layout__header {
+  position: absolute;
+  z-index: 4;
 }
-.files__card--problem {
-  border-color: #f09595;
-  background: #fcebeb;
-  color: #791f1f;
+
+.world-builder-layout__tools {
+  position: absolute;
+  z-index: 3;
 }
-.files__note {
+
+.world-builder-layout__settings {
+  position: absolute;
+  z-index: 3;
+}
+
+.world-builder-overlay__tool-label {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 55%);
+  color: var(--sim-text);
   font-size: 11px;
-  color: rgb(0 0 0 / 50%);
-  margin: 4px 0;
-}
-.files__row {
-  display: flex;
-  gap: 6px;
-}
-.files__row input {
-  flex: 1;
-  min-width: 0;
-  font: inherit;
-  border: 0.5px solid rgb(0 0 0 / 18%);
-  border-radius: 999px;
-  padding: 3px 10px;
-}
-.files__row button,
-.files__link {
-  font: inherit;
-  font-size: 12px;
-  border: 0.5px solid rgb(0 0 0 / 18%);
-  background: #fff;
-  border-radius: 999px;
-  padding: 2px 12px;
-  cursor: pointer;
+  pointer-events: auto;
 }
 
-.graphics__option {
+.world-builder-layout__panel {
+  position: absolute;
+  z-index: 2;
+}
+
+.world-builder-overlay--tools-hidden .world-builder-layout__settings,
+.world-builder-overlay--tools-hidden .world-builder-layout__panel {
+  display: none;
+}
+
+.sim-fb {
+  width: var(--sim-button);
+  height: var(--sim-button);
+  border-radius: 50%;
+  border: 0.5px solid var(--sim-border);
+  background: var(--sim-surface);
+  color: var(--sim-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   cursor: pointer;
+  pointer-events: auto;
+  flex: none;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s,
+    opacity 0.2s;
+}
+
+.sim-fb:hover {
+  border-color: rgb(0 0 0 / 32%);
+}
+
+.sim-fb:focus-visible {
+  outline: 2px solid var(--sim-accent-border);
+  outline-offset: 2px;
+}
+
+.sim-fb--active {
+  background: var(--sim-accent-bg);
+  border-color: var(--sim-accent-border);
+  color: var(--sim-accent);
+}
+
+.sim-fb--dashed {
+  border-style: dashed;
+  color: rgb(0 0 0 / 55%);
+}
+
+.sim-fb--small {
+  width: 34px;
+  height: 34px;
+  color: rgb(0 0 0 / 55%);
+}
+
+.sim-fb:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+
+@media (max-width: 900px) {
+  .world-builder-overlay {
+    padding: 0;
+  }
+
+  .world-builder-layout__tools {
+    justify-content: flex-start;
+  }
+
+  .world-builder-layout__panel {
+    width: auto;
+  }
 }

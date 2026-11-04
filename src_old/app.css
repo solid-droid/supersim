@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Base App Styles & Minimal Seamless Scrollbars
+   ========================================================================== */
+
+/* Minimal, seamless scrollbars across all modern engines */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.18) transparent;
+}
+
+/* WebKit / Chromium (Chrome, Edge, Safari, Tauri WebView2) */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.16);
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  transition: background-color 0.15s ease-in-out;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(0, 0, 0, 0.35);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* Soft light scrollbar for dark / high-contrast containers */
+.perf,
+textarea {
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.perf::-webkit-scrollbar-thumb,
+textarea::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.perf::-webkit-scrollbar-thumb:hover,
+textarea::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Base HTML / View Layout */
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #dfe8e4;
+  overscroll-behavior: none;
+  overflow: hidden;
+}
+
+#view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+}
+
+/* The chrome layer passes clicks through to the world except on its own controls */
+#root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Project panel (files plugin) */
+.files__card {
+  border: 0.5px solid rgb(0 0 0 / 15%);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin: 6px 0;
+  font-size: 12px;
+}
+.files__card--problem {
+  border-color: #f09595;
+  background: #fcebeb;
+  color: #791f1f;
+}
+.files__note {
+  font-size: 11px;
+  color: rgb(0 0 0 / 50%);
+  margin: 4px 0;
+}
+.files__row {
+  display: flex;
+  gap: 6px;
+}
+.files__row input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  border: 0.5px solid rgb(0 0 0 / 18%);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+.files__row button,
+.files__link {
+  font: inherit;
+  font-size: 12px;
+  border: 0.5px solid rgb(0 0 0 / 18%);
+  background: #fff;
+  border-radius: 999px;
+  padding: 2px 12px;
+  cursor: pointer;
+}
+
+.graphics__option {
+  cursor: pointer;
+}

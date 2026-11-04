@@ -1,30 +1,20 @@
-﻿import type { Fields, StructSchema, StructValue } from "@sim/schema";
-
-/** An event type: a name and the schema of its payload (also used to send it over the network later). */
-export interface EventDef<F extends Fields> {
+export interface EventDef<T extends object> {
   readonly name: string;
-  readonly schema: StructSchema<F>;
+  readonly create: () => T;
 }
 
-export function defineEvent<F extends Fields>(name: string, schema: StructSchema<F>): EventDef<F> {
-  return { name, schema };
+export function defineEvent<T extends object>(name: string, create: () => T): EventDef<T> {
+  return { name, create };
 }
 
 export interface EventReader<T> {
-  /** The next unread event, or undefined when caught up. The object is pooled: read it now, don't keep it. */
   next(): T | undefined;
-  /** Events this reader missed because it fell too far behind (only if the channel couldn't grow). */
   readonly missed: number;
   close(): void;
 }
 
 export interface EventChannel<T> {
-  /**
-   * A pooled payload slot to fill in. Set every field you care about: the slot may still hold an older event.
-   * No allocation in steady state.
-   */
   emit(): T;
-  /** Each consumer gets its own reader (and its own position); create it once, e.g. when a plugin starts. */
   reader(): EventReader<T>;
 }
 
@@ -34,36 +24,45 @@ interface Cursor {
   open: boolean;
 }
 
-/** Upper bound on buffered events per channel; past it the slowest readers start missing events. */
-const MAX_CAPACITY = 1 << 16;
+export interface EventBusOptions {
+  readonly capacity?: number;
+  readonly maxCapacity?: number;
+}
 
-function createChannel<F extends Fields>(
-  def: EventDef<F>,
+const DEFAULT_CAPACITY = 64;
+const DEFAULT_MAX_CAPACITY = 1 << 16;
+
+function createChannel<T extends object>(
+  def: EventDef<T>,
   initialCapacity: number,
-): EventChannel<StructValue<F>> {
-  let slots: StructValue<F>[] = Array.from({ length: initialCapacity }, () => def.schema.default());
+  maxCapacity: number,
+): EventChannel<T> {
+  let slots: T[] = Array.from({ length: initialCapacity }, () => def.create());
   let written = 0;
   const cursors: Cursor[] = [];
 
   const oldestUnread = () => {
     let oldest = written;
-    for (const cursor of cursors) if (cursor.open && cursor.seq < oldest) oldest = cursor.seq;
+    for (const cursor of cursors) {
+      if (cursor.open && cursor.seq < oldest) oldest = cursor.seq;
+    }
     return oldest;
   };
 
-  /** Doubles the ring. Buffered events move to where `seq % length` finds them in the larger ring. */
   const grow = () => {
     const old = slots;
-    slots = Array.from({ length: old.length * 2 }, () => def.schema.default());
+    slots = Array.from({ length: old.length * 2 }, () => def.create());
     for (let seq = Math.max(0, written - old.length); seq < written; seq++) {
-      slots[seq % slots.length] = old[seq % old.length] as StructValue<F>;
+      const value = old[seq % old.length];
+      if (value) slots[seq % slots.length] = value;
     }
   };
 
   return {
     emit() {
-      if (written - oldestUnread() >= slots.length && slots.length < MAX_CAPACITY) grow();
-      const slot = slots[written % slots.length] as StructValue<F>;
+      if (written - oldestUnread() >= slots.length && slots.length < maxCapacity) grow();
+      const slot = slots[written % slots.length];
+      if (!slot) throw new Error(`failed to resolve slot for event "${def.name}"`);
       written++;
       return slot;
     },
@@ -87,7 +86,8 @@ function createChannel<F extends Fields>(
         },
         close() {
           cursor.open = false;
-          cursors.splice(cursors.indexOf(cursor), 1);
+          const index = cursors.indexOf(cursor);
+          if (index >= 0) cursors.splice(index, 1);
         },
       };
     },
@@ -95,23 +95,27 @@ function createChannel<F extends Fields>(
 }
 
 export interface EventBus {
-  channel<F extends Fields>(def: EventDef<F>): EventChannel<StructValue<F>>;
+  channel<T extends object>(def: EventDef<T>): EventChannel<T>;
 }
 
-/** One bus per world. Channels are created on first use and keep their buffers for reuse. */
-export function createEventBus(options: { capacity?: number } = {}): EventBus {
-  const channels = new Map<EventDef<Fields>, EventChannel<unknown>>();
+export function createEventBus(options: EventBusOptions = {}): EventBus {
+  const channels = new Map<EventDef<object>, EventChannel<object>>();
   const names = new Set<string>();
+  const capacity = options.capacity ?? DEFAULT_CAPACITY;
+  const maxCapacity = options.maxCapacity ?? DEFAULT_MAX_CAPACITY;
+
   return {
-    channel<F extends Fields>(def: EventDef<F>) {
-      let channel = channels.get(def);
+    channel<T extends object>(def: EventDef<T>) {
+      let channel = channels.get(def as EventDef<object>);
       if (!channel) {
-        if (names.has(def.name)) throw new Error(`another event is already named "${def.name}"`);
+        if (names.has(def.name)) {
+          throw new Error(`another event is already named "${def.name}"`);
+        }
         names.add(def.name);
-        channel = createChannel(def, options.capacity ?? 64) as EventChannel<unknown>;
-        channels.set(def, channel);
+        channel = createChannel(def, capacity, maxCapacity) as EventChannel<object>;
+        channels.set(def as EventDef<object>, channel);
       }
-      return channel as EventChannel<StructValue<F>>;
+      return channel as EventChannel<T>;
     },
   };
 }
