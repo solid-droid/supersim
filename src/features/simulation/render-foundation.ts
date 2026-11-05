@@ -11,11 +11,15 @@ export function createRenderFoundation(canvas: HTMLCanvasElement): RenderFoundat
   const onResize = () => scene.resize();
   window.addEventListener("resize", onResize);
 
-  const scheduler = createScheduler({ profile: false, stepHz: 60 });
+  const scheduler = createScheduler({
+    profile: false,
+    stepHz: 60,
+    onError: (system, error) => console.error(`Simulation system "${system.name}" failed`, error),
+  });
   scheduler.add({
     name: "render.foundation",
     phase: "render",
-    run: (tick) => scene.render(tick.time),
+    run: (tick) => scene.render(tick.time, tick.dt),
   });
 
   const loop: FrameLoop = startFrameLoop((deltaSeconds) => scheduler.frame(deltaSeconds));

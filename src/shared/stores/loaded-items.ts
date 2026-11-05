@@ -4,10 +4,14 @@ import type { FormObjectListItem } from "../form";
 export interface LoadedItem extends FormObjectListItem {
   readonly name: string;
   readonly kind: string;
+  readonly icon?: string;
   readonly path?: string;
   readonly pathType?: "relative" | "full" | "remote";
   readonly version?: string;
   readonly sourceKey?: string;
+  readonly runtimeId?: string;
+  readonly isFiller?: boolean;
+  readonly error?: string;
 }
 
 type LoadedItemsListener = () => void;

@@ -1,15 +1,266 @@
-﻿# SuperSim (v2) architecture
+﻿# SuperSim architecture
 
-Status: living document, started 2026-10-29. It describes **how** SuperSim is built. The **what and why** live in
-[plan.md](plan.md); the **order of work** lives in [implementation.md](implementation.md).
+> **As-built documentation.** The current repository and running implementation are described first below. The older
+> v2 design notes are retained after this overview as aspirational background; they are not an inventory of files or
+> a claim that every planned subsystem is implemented.
 
-How this doc evolves:
+The current browser/desktop frontend is a React application with a Three.js world-builder scene. Public brush
+collections provide their own JSONC profiles and TypeScript implementations. A small TypeScript runtime supplies
+shared primitives such as a phased scheduler, event channels, and result types. Rust crates and the Tauri shell
+coexist in this repository, but are not part of the browser startup and rendering path described here.
 
-- Every section can change while we code. When it does, update the section and add a line to the
-  [decision log](#20-decision-log).
-- Ideas and suggestions that come up while coding go to [§21 Suggestions and ideas](#21-suggestions-and-ideas) first,
-  and move into a section once accepted.
-- Names in `code` are proposals until the code exists; the code wins if they differ.
+This is a snapshot of the code, not a feature roadmap. Update it when the implementation changes. The feature backlog
+is in [PENDING-FEATURES.md](../src/features/world-builder/PENDING-FEATURES.md); environment-tool design is tracked in
+[environment-plan.md](environment-plan.md). The wider product direction and historic v2 design are documented later
+in this file and in [plan.md](plan.md).
+
+## Current implementation
+
+### Runtime at a glance
+
+```text
+index.html
+  └─ src/main.tsx
+      └─ React <App />
+          ├─ Three.js canvas
+          │   └─ createRenderFoundation()
+          │       ├─ startFrameLoop() ── requestAnimationFrame
+          │       ├─ core scheduler ── render.foundation system
+          │       └─ createWorldBuilderScene()
+          │           ├─ terrain, lighting, camera, strokes and placed meshes
+          │           ├─ pointer/keyboard input and stroke controls
+          │           └─ public brush runtime
+          └─ WorldBuilderOverlay
+              └─ WorldBuilderLayout (React UI)
+                  ├─ collection sources/results and selected tool
+                  ├─ config-backed tool/settings bars and popovers
+                  ├─ brush tunables and Inspect controls
+                  └─ brush history, undo/redo and step navigation
+```
+
+The React layout and the imperative Three.js scene are separate runtime surfaces. They coordinate through small
+external stores rather than rendering the scene through React. Scene creation and disposal are tied to the canvas
+component lifecycle.
+
+### Repository map
+
+```text
+src/
+  main.tsx, App.tsx, app.css       Browser entry, React shell, application-wide styles
+  app/bootstrap/                   Frame-loop helper
+  brush-kit/                       Contracts and shared helpers for authored brushes
+  core/                            Generic scheduler, event bus and result type
+  features/
+    simulation/                    Render foundation and scheduler wiring
+    world-builder/                 World-builder UI, scene and runtime
+  shared/
+    DesignSystem/                  Shared buttons and tables
+    components/                    Popovers, icon registry and overlay support
+    form/                          Configurable React forms and form contracts
+    stores/                         In-memory collection source and result stores
+public/
+  brushes/catalog.json             Default brush collection manifest
+  brushes/<brush>/                 Brush JSONC profile, TypeScript module and declared helpers
+docs/                               Design notes, plans and implementation documentation
+src_old/                            Preserved legacy source/reference tree
+crates/                             Rust workspace crates
+src-tauri/                          Tauri desktop shell
+dist/, target/                      Generated web and Rust build output; do not edit by hand
+```
+
+The current `src/` is deliberately smaller than the product vision recorded in the older sections below. There is no
+current `packages/` directory matching the old proposed monorepo map. `src_old/` is a reference, not a dependency of
+the new app. Brush algorithms belong in `public/brushes/`; `src/brush-kit/` defines the generic interface and
+`src/features/world-builder/` owns integration, rendering, input and editing.
+
+#### `src/` directory details
+
+| Area | Responsibility | Main files |
+| --- | --- | --- |
+| `main.tsx`, `App.tsx`, `app.css` | Mount React, own the canvas lifetime, compose the canvas and overlay, and define global styles. | `src/main.tsx`, `src/App.tsx`, `src/app.css` |
+| `app/bootstrap/` | Browser animation-loop adapter. | `frame-loop.ts` |
+| `brush-kit/` | Data contracts for strokes, pieces, surfaces, crossings, terrain operations, context, and animation; pure brush helpers. | `index.ts` |
+| `core/` | Renderer/UI-independent result, event bus, and phased simulation scheduler. | `result.ts`, `events.ts`, `scheduler.ts` |
+| `features/simulation/` | Builds the current frame loop and registers the world-builder renderer with the scheduler. | `render-foundation.ts` |
+| `features/world-builder/` | Feature composition and authoritative browser scene implementation. | `world-builder-overlay.tsx`, `world-builder-scene.ts`, `world-builder-config.ts` |
+| `features/world-builder/layout/` | Config-driven bars/panels; source loading; collection-tool selection; scene-state and history wiring. | `layout.tsx`, `config.json` |
+| `features/world-builder/components/` | Collection, history, Inspect and brush-tunable UI; component configs and view contracts. | `CollectionView/`, `HistoryView/`, `InpspectView/`, `BrushTunablesPopover.tsx`, `types.ts` |
+| `features/world-builder/runtime/` | Brush loading, scene state, strokes, history, input/editing controls, terrain replay, crossings, and focused tests. | `public-brush-runtime.ts`, `stroke-state.ts`, `history-state.ts`, `stroke-controls.ts`, `brush-terrain.ts`, `brush-crossings.ts` |
+| `shared/form/` | Form data contracts, defaults/conversion utilities, config form and React form renderer. | `types.ts`, `utils.ts`, `config-form.ts`, `ConfigForm.tsx`, `form.tsx` |
+| `shared/stores/` | In-memory, subscription-based collection sources and loaded-item state. | `sources.ts`, `loaded-items.ts` |
+| `shared/DesignSystem/` | Reusable button and table primitives. | `Button/`, `Table/` |
+| `shared/components/` | Shared popover and icon infrastructure. | `more-settings/`, `overlay-kit/` |
+
+### Startup and frame flow
+
+1. `index.html` loads `src/main.tsx`; the entry verifies the root element and mounts `<App />` in React `StrictMode`.
+2. `App` creates a `RenderFoundation` for its canvas in an effect and disposes it when the component unmounts.
+3. `createRenderFoundation` creates the world-builder scene, attaches a resize listener, creates a scheduler, and registers
+   `render.foundation` in the render phase.
+4. `startFrameLoop` requests animation frames and caps each elapsed-frame delta to `MAX_FRAME_SECONDS` (0.25s).
+   The scheduler advances at a nominal 60 Hz with a bounded catch-up count and invokes the render system once per frame.
+5. `scene.render` handles dirty stroke/selection rebuilds, animation updates, smoothed camera motion, lighting targets,
+   terrain normals, and the Three.js draw.
+6. On teardown, the loop stops, scene listeners and subscriptions are removed, scene-owned GPU resources are disposed,
+   and the window resize listener is removed.
+
+`src/core/scheduler.ts` supports input, simulation, physics, late, network and render phases, ordering, optional timing,
+fixed-step accumulation, and per-system failure reporting. The current render foundation registers only one system; the
+presence of more phases is a kernel capability, not evidence that separate physics/network systems are currently wired.
+The event bus in `src/core/events.ts` offers typed buffered channels/readers; the current world-builder flow primarily
+uses direct store subscriptions instead.
+
+### World-builder UI and state flow
+
+`WorldBuilderOverlay` is a thin alias for `WorldBuilderLayout`. The layout reads its bar/panel definitions from
+`layout/config.json`, and view definitions from component-local JSON configs. It composes dynamic buttons and popovers
+from the loaded collection, favorites/pinned tools, history and selected brush metadata.
+
+The layout coordinates three kinds of state:
+
+- React-local state for current bar/panel selection, active popovers, favorites, pinned/temporary collection tools,
+  form values and overflow controls.
+- The source and loaded-item stores in `src/shared/stores/`, consumed through `useSyncExternalStore`. These stores are
+  in-memory; adding a collection source in the UI does not itself persist it across reloads.
+- The world-builder scene store in `runtime/scene-state.ts`, which publishes the selected tool, its tunables and
+  Inspect mode to the scene via subscriptions.
+
+Collection loading flow:
+
+1. A user adds or refreshes a local public path or remote URL in the Collection popover.
+2. The layout resolves the source path, fetches and parses a catalog, and extracts its name, version and brush entries.
+3. Each entry is mapped to a UI item and passed to `loadCatalogBrushes`. Profile metadata supplies labels, groups,
+   icons, shape/filler type, settings, tunables, defaults, presets, spacing and reactions.
+4. Results (including per-entry load errors) populate the loaded-items store. Filler-only entries remain available to
+   the runtime but are not selectable as drawing tools.
+5. Selecting an item updates the dynamic tool selection and publishes its runtime ID to scene state. The scene uses the
+   runtime ID rather than relying on a global hard-coded brush registry.
+6. Selecting an inspected stroke can route its owning brush settings to the tunables UI; edits to that stroke update the
+   stroke record, while edits without a selected stroke set defaults for the next stroke.
+
+Tool and view UI is metadata-driven in common paths, but `WorldBuilderLayout` is still the central integration module
+and contains the source loading and callback orchestration. Do not treat all UI as independently discovered plugins.
+
+### Brush collection and runtime flow
+
+`public/brushes/catalog.json` is the default collection manifest. It lists brush directory paths, display metadata,
+versions and the files each module may import. A brush directory usually contains:
+
+- `brush.jsonc`: authored profile (shape or socket-filler type, tunable declarations/defaults, presets, settings groups,
+  icons, spacing, and optional cross-brush reactions).
+- `brush.ts`: module exporting the implementation hooks used by the scene.
+- Additional `.ts` helpers explicitly named in the catalog entry.
+
+`runtime/public-brush-runtime.ts` fetches each profile and its declared source files, parses JSONC, compiles TypeScript
+with Sucrase, resolves declared relative imports and the `@sim/brushes/<family>` / `@sim/brush-kit` imports, then
+validates required `generate()` or `fill()` exports. The loader maintains a runtime profile/module map keyed by a
+canonical collection directory URL; the profile also retains the authored family name used by brush contracts and
+history labels. This split lets the same family name occur in distinct collection sources.
+
+**Trust boundary:** collection brush TypeScript is executable code. The loader uses dynamic function evaluation for
+catalog-declared modules, so only load collections from sources the user trusts. The catalog is a declaration and
+module boundary, not a sandbox.
+
+Brush code implements the generic contracts from `src/brush-kit/index.ts`:
+
+- `generate(stroke, context)` returns pieces or pieces plus sockets.
+- `fill(sockets, stroke, context)` handles a matching socket type.
+- `ground` replays terrain height/path/water operations.
+- `initialParams(points, context)` derives initial values such as a surface level from the existing world.
+- `surfaces(stroke, context)` describes custom surfaces such as water.
+- `createAnimation(stroke, context)` returns mutable pieces and a per-frame update hook.
+- `context` provides height and field sampling, nearby strokes, reactions/crossings and deterministic random values.
+
+Only hooks needed by a brush need to be implemented. Brush families should use configuration data for authored
+defaults/options and generic runtime contracts instead of adding brush-name-specific scene switches. A new helper module
+must be added to that brush's `files` list.
+
+### Drawing, terrain, rendering and editing flow
+
+1. Pointer down in drawing mode raycasts the terrain and snapshots the currently selected tool/settings. Point spacing
+   comes from the brush profile. Pointer movement samples the terrain; cancellation, Escape, blur and pointer-cancel
+   discard a draft. Shape-specific minimum point counts are checked before commit.
+2. On commit, the scene creates an immutable stroke record containing a UID, canonical brush runtime ID, shape,
+   world-space points, merged parameters and a seed. `initialParams` may derive extra parameters. The record—not
+   rendered meshes—is the saved working representation.
+3. `stroke-state.ts` validates unique IDs and minimum points, updates the current document revision, selection and
+   stroke list, and records the corresponding history action.
+4. A changed stroke revision causes `rebuildStrokes` to replay terrain operations in stroke order, refresh terrain
+   colors/normals, rebuild custom surfaces, generate brush pieces, fill sockets, and recreate or reuse animation state.
+   Generated meshes carry their owning stroke UID for selection and inspection.
+5. Terrain is currently a fixed 400-by-400 world grid with 220 subdivisions per axis. Height, path and water fields are
+   in-memory float arrays. `brush-terrain.ts` replays operations using a stable pre-stroke snapshot when requested and
+   samples fields bilinearly. Each document change currently rebuilds the terrain and generated output; incremental
+   terrain invalidation/cache parity is not implemented.
+6. The camera supports orbit, zoom, keyboard movement, pointer pan and two-finger pan/zoom. A bounded moving horizon/grid,
+   fixed scene lighting/fog and shadowed Three.js meshes provide the current presentation.
+7. Inspect is a selection mode, not a popover. It raycasts generated meshes and also checks ground-operation footprints;
+   selected stroke points get draggable handles. Point movement, snapping/join behavior, Alt bypass and cancel behavior
+   are handled by `runtime/stroke-controls.ts`.
+
+The scene rebuilds the geometry from stroke intent after edits and history navigation; it does not persist live Three.js
+objects as the document. Per-brush failures are logged while rebuilding, so a failed brush should be diagnosed from the
+console/catalog load result rather than assumed to have rendered successfully.
+
+### Undo, redo and settings history
+
+`runtime/history-state.ts` stores an ordered timeline of stroke and settings entries plus undo/redo closures and a
+cursor. Jumping to a history step invokes the required actions in order. A new action after undo truncates the redo
+branch. `runtime/stroke-state.ts` records create/edit/remove operations, while layout callbacks add tunable/settings
+actions. Selection changes and cancelled edits do not create history entries. `HistoryView` presents the timeline as a
+grid/list with direct step navigation, undo and redo controls.
+
+This is current in-memory editing history. It is not a durable document save/history service. The UI also exposes save,
+import and export controls in the layout, but the existence of those controls should not be read as proof of a server,
+cloud or collaborative persistence backend.
+
+### Shared forms and UI configuration
+
+`src/shared/form/types.ts` defines typed form fields, nested form layouts, options, callbacks and custom render templates.
+`ConfigForm.tsx`, `form.tsx` and their helpers render and coordinate those definitions. Form defaults and setting-to-form
+conversion are shared utilities. Collection view, history view, Inspect view and the top-level layout keep their UI
+metadata in JSON configs and pass common form values and callbacks through the layout.
+
+The shared DesignSystem currently consists of small reusable primitives rather than a separate UI package. Icons are
+resolved through the shared icon registry. World-builder-specific UI remains in its feature folder.
+
+### Tests, tooling and conventions
+
+- TypeScript is strict (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `noUnusedLocals`,
+  `noUnusedParameters`, `verbatimModuleSyntax`) and targets modern ES with bundler module resolution.
+- Use named exports; import types with `import type`. Avoid `any`, preserve null/undefined distinctions and use explicit
+  interfaces for module boundaries.
+- Biome is configured with two-space indentation, double quotes, semicolons and trailing commas; import organization
+  is enabled. Follow the local file's established format.
+- Vitest tests are colocated as `*.test.ts`; pure contracts and runtime behavior have the easiest unit-test boundary.
+  Focused coverage lives alongside core events/results/scheduler and world-builder state, history, controls, terrain,
+  crossings and catalog loading.
+- Browser/WebGL behavior needs a browser check in addition to unit tests. Verify the canvas, brush catalog load, a
+  representative committed stroke and console errors; HTTP success alone does not establish that rendering works.
+- Primary package commands: `npm run dev`, `npm run dev:app`, `npm run typecheck`, `npm test -- <test-paths>`,
+  `npm run build`, and `npm run build:player`.
+- `README.md` contains older package names and setup claims that do not exactly match the current `src/` layout. Check
+  `package.json`, `vite.config.ts` and the manifests before relying on an old command or directory description.
+
+### Repository areas outside the frontend path
+
+- `crates/sim-core`, `sim-ai`, `sim-server`, `sim-native`, and `sim-hub` are Rust workspace members defined in
+  `Cargo.toml`. Their source is separately owned by those crates; do not infer that a Rust service participates in the
+  canvas loop just because it is present in the repository.
+- `src-tauri/` is the Tauri application shell. Its native integration is distinct from the browser entry path; web
+  startup remains `index.html` → `src/main.tsx`.
+- `src_old/` holds the legacy implementation used as a porting/reference source. New feature code belongs in current
+  `src/` or in its authored public content area; avoid introducing runtime imports from `src_old/`.
+- `docs/` includes architecture and product/implementation plans. Treat planning docs as intent, and verify behavior in
+  current source before describing a feature as implemented.
+
+---
+
+## Previous v2 target design (aspirational reference)
+
+The sections below preserve the earlier v2 product and architecture proposal. Their broad principles and future system
+ideas remain useful, but their proposed `apps/`, `packages/`, and `data/` paths are not the current repository map.
+For current code ownership and working flows, use **Current implementation** above.
 
 ---
 

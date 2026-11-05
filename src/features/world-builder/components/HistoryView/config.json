@@ -1,31 +1,7 @@
 {
   "popover": {
-    "maxHeight": 400,
-    "form": {
-          "rows": [
-            {
-              "type": "list",
-              "id": "collection.results",
-              "noScrollItems": 8,
-              "headers": [
-                { "title": "Name" },
-                { "title": "Type" }
-              ],
-              "rowTemplate": {
-                "cols": [
-                  {
-                    "type": "label",
-                    "text": "{{name}}"
-                  },
-                  {
-                    "type": "label",
-                    "text": "{{kind}}"
-                  }
-                ]
-              }
-            }
-          ] 
-    }
+    "title": "History",
+    "maxHeight": "min(70vh, calc(100% - 100px))"
   },
   "settingsButtons": [
     { "id": "setting.history.import", "button":{

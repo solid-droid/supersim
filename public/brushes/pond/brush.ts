@@ -2,7 +2,7 @@
  * A pond, drawn around its edge: a basin under the water level, deepest in the middle, with banks sloping up
  * outside the edge. The water plugin fills it to `level`.
  */
-import type { BrushContext, GroundOp, PieceSpec, Point, StrokeView } from "@sim/brush-kit";
+import type { BrushContext, GroundOp, PieceSpec, Point, StrokeView, SurfaceSpec } from "@sim/brush-kit";
 import { num } from "@sim/brush-kit";
 
 /** How far (m) beyond the edge the bank slopes down to the water, and how far in it reaches full depth. */
@@ -30,4 +30,16 @@ export function initialParams(points: readonly Point[], ctx: Pick<BrushContext, 
 
 export function generate(_stroke: StrokeView, _ctx: BrushContext): PieceSpec[] {
   return [];
+}
+
+export function surfaces(stroke: StrokeView): SurfaceSpec[] {
+  return [{
+    key: "water",
+    points: stroke.points,
+    level: num(stroke.params.level, 0),
+    colour: "#426f77",
+    opacity: 0.88,
+    roughness: 0.15,
+    field: "water",
+  }];
 }

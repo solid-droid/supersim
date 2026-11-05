@@ -50,7 +50,8 @@
       "version": "1.0.0",
       "files": [
         "brush.jsonc",
-        "brush.ts"
+        "brush.ts",
+        "agents.ts"
       ]
     },
     {

@@ -263,5 +263,12 @@
       "top": "60px"
     },
     "width": "300px"
+  },
+  "CustomToolSettingsPopover": {
+    "width": "400px",
+    "maxHeight": "calc(50% + 50px)",
+    "script": {
+      "height": "300px"
+    }
   }
 }

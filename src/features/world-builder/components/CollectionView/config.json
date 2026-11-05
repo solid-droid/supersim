@@ -229,7 +229,8 @@
                   },
                   {
                     "type": "label",
-                    "text": "{{kind}}"
+                    "text": "{{kind}}",
+                    "title": "{{error}}"
                   },
                    {
                     "align": "right",
