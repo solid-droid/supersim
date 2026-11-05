@@ -25,6 +25,7 @@ type ConditionNode = {
 type FlatNode = {
   readonly id?: string;
   readonly type?: string;
+  readonly activeWhenField?: string;
   readonly align?: string;
   readonly fill?: boolean;
   readonly text?: string;
@@ -171,6 +172,12 @@ function renderFlatButtonNode(
   const Icon = resolveIcon((node.button?.icon as string | undefined) ?? "circle");
   const buttonType = typeof node.button?.type === "string" ? node.button.type : "icon-button";
   const styleVariant = normalizeButtonStyle(node.button?.style);
+  const active =
+    rowData && typeof node.activeWhenField === "string"
+      ? Boolean(rowData[node.activeWhenField])
+      : node.id
+        ? Boolean(values[node.id])
+        : false;
   const trigger = () => {
     let appliedClickEvent = false;
     if (node.events) {
@@ -204,7 +211,7 @@ function renderFlatButtonNode(
       <button
         key={key}
         type="button"
-        className={`world-builder-form__inline-icon-button world-builder-form__inline-icon-button--${styleVariant}`}
+        className={`world-builder-form__inline-icon-button world-builder-form__inline-icon-button--${styleVariant}${active ? " world-builder-form__inline-icon-button--active" : ""}`}
         aria-label={title}
         title={title}
         onClick={trigger}
@@ -214,7 +221,7 @@ function renderFlatButtonNode(
     );
   }
 
-  return <IconButton key={key} icon={Icon} label={title} styleVariant={styleVariant} active={false} onClick={trigger} />;
+  return <IconButton key={key} icon={Icon} label={title} styleVariant={styleVariant} active={active} onClick={trigger} />;
 }
 
 function renderField(

@@ -68,13 +68,100 @@ body {
 }
 
 .world-builder-layout__settings-more-popover {
-  position: absolute;
-  right: 40px;
-  top: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 8px;
+}
+
+.world-builder-more-settings {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.world-builder-more-settings__setting-button {
+  width: 100%;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+}
+
+.world-builder-more-settings__setting-button--active {
+  color: var(--sim-accent);
+}
+
+.world-builder-more-settings__setting-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.world-builder-more-settings__setting-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.world-builder-more-settings__favorite-cell {
+  display: inline-flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.world-builder-more-settings__favorite-button {
+  border: 0;
+  background: transparent;
+  color: var(--sim-text-muted);
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.world-builder-more-settings__favorite-button:hover {
+  color: var(--sim-accent);
+}
+
+.world-builder-more-settings__favorite-button--active {
+  color: var(--sim-accent);
+}
+
+.world-builder-more-settings__favorite-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.world-builder-more-settings__search {
+  width: 100%;
+  border: 1px solid var(--sim-border);
+  border-radius: 5px;
+  padding: 6px 8px;
+  font-size: 12px;
+  color: var(--sim-text);
+  background: #fff;
+}
+
+.world-builder-more-settings__meta {
+  font-size: 11px;
+  color: var(--sim-text-muted);
+}
+
+.world-builder-more-settings__table {
+  min-height: 0;
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+}
+
+.world-builder-more-settings__table .sim-table-shell {
+  height: 100%;
 }
 
 .world-builder-overlay__tool-label {
@@ -505,6 +592,12 @@ body {
 .world-builder-form__inline-icon-button--ghost,
 .world-builder-form__inline-icon-button--toggle {
   color: var(--sim-text-muted);
+}
+
+.world-builder-form__inline-icon-button--active {
+  color: var(--sim-text);
+  background: rgb(0 0 0 / 10%);
+  border-color: rgb(0 0 0 / 28%);
 }
 
 .world-builder-overlay--tools-hidden .world-builder-layout__settings,

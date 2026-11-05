@@ -24,6 +24,7 @@ import {
   Settings2,
   Shapes,
   SlidersHorizontal,
+  Star,
   Trash2,
   Upload,
   Undo2,
@@ -63,6 +64,7 @@ const ICONS: Readonly<Record<string, LucideIcon>> = {
   settings2: Settings2,
   shapes: Shapes,
   slidersHorizontal: SlidersHorizontal,
+  star: Star,
   wrench: Wrench,
 };
 

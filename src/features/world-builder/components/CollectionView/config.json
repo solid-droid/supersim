@@ -241,6 +241,7 @@
                         {
                           "type": "button",
                           "callbackId": "collection:favorite-tool",
+                          "activeWhenField": "isPinned",
                           "button": {
                             "icon": "star",
                             "type": "icon-button",

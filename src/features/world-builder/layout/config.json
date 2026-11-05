@@ -3,7 +3,7 @@
     {
       "id": "tools",
       "dir": "right-left",
-      "maxWidth": "min(450px, calc(100% - 90px))",
+      "maxWidth": "min(760px, calc(100% - 90px))",
       "height": "30px",
       "startPosition": {
         "right": "10px",
@@ -84,8 +84,86 @@
           }
         },
         {
-          "id": "brushes-components",
+          "id": "tool4",
           "position": 7,
+          "hidden": true,
+          "dynamic": true,
+          "button": {
+            "icon": "shapes",
+            "type": "icon-button",
+            "style": "toggle",
+            "title": "Tool",
+            "on": false
+          }
+        },
+        {
+          "id": "tool5",
+          "position": 8,
+          "hidden": true,
+          "dynamic": true,
+          "button": {
+            "icon": "boxes",
+            "type": "icon-button",
+            "style": "toggle",
+            "title": "Tool",
+            "on": false
+          }
+        },
+        {
+          "id": "tool6",
+          "position": 9,
+          "hidden": true,
+          "dynamic": true,
+          "button": {
+            "icon": "boxes",
+            "type": "icon-button",
+            "style": "toggle",
+            "title": "Tool",
+            "on": false
+          }
+        },
+        {
+          "id": "tool7",
+          "position": 10,
+          "hidden": true,
+          "dynamic": true,
+          "button": {
+            "icon": "boxes",
+            "type": "icon-button",
+            "style": "toggle",
+            "title": "Tool",
+            "on": false
+          }
+        },
+        {
+          "id": "tool8",
+          "position": 11,
+          "hidden": true,
+          "dynamic": true,
+          "button": {
+            "icon": "boxes",
+            "type": "icon-button",
+            "style": "toggle",
+            "title": "Tool",
+            "on": false
+          }
+        },
+        {
+          "id": "tool9",
+          "position": 12,
+          "hidden": true,
+          "dynamic": true,
+          "button": {
+            "icon": "boxes",
+            "type": "icon-button",
+            "style": "toggle",
+            "title": "Tool",
+            "on": false
+          }
+        },
+        {
+          "id": "brushes-components",
+          "position": 13,
           "button": {
             "icon": "folderOpen",
             "type": "icon-button",
@@ -175,6 +253,10 @@
       ]
     }
   ],
+  "workspaceTools": {
+    "immutableCount": 0,
+    "maxExtraPinned": 5
+  },
   "panel": {
     "startPosition": {
       "right": "60px",
