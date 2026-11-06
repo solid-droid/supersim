@@ -30,12 +30,13 @@ index.html
           │           ├─ terrain, lighting, camera, strokes and placed meshes
           │           ├─ pointer/keyboard input and stroke controls
           │           └─ public brush runtime
-          └─ WorldBuilderOverlay
+          ├─ WorldBuilderOverlay
               └─ WorldBuilderLayout (React UI)
                   ├─ collection sources/results and selected tool
                   ├─ config-backed tool/settings bars and popovers
                   ├─ brush tunables and Inspect controls
                   └─ brush history, undo/redo and step navigation
+          └─ PerformanceFooter (backend and measured FPS)
 ```
 
 The React layout and the imperative Three.js scene are separate runtime surfaces. They coordinate through small
@@ -103,6 +104,10 @@ the new app. Brush algorithms belong in `public/brushes/`; `src/brush-kit/` defi
    terrain normals, and the Three.js draw.
 6. On teardown, the loop stops, scene listeners and subscriptions are removed, scene-owned GPU resources are disposed,
    and the window resize listener is removed.
+
+The world-builder status footer reads the active renderer backend and samples the count of successfully rendered frames
+against elapsed wall-clock time every 500 ms. It does not enable scheduler profiling or report a quality tier that the
+current runtime does not provide.
 
 `src/core/scheduler.ts` supports input, simulation, physics, late, network and render phases, ordering, optional timing,
 fixed-step accumulation, and per-system failure reporting. The current render foundation registers only one system; the

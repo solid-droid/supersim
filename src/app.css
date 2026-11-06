@@ -52,6 +52,20 @@ body {
   padding: 0;
 }
 
+.world-builder-status {
+  position: absolute;
+  left: max(14px, env(safe-area-inset-left));
+  bottom: max(6px, env(safe-area-inset-bottom));
+  max-width: calc(100% - 28px);
+  overflow: hidden;
+  color: rgb(0 0 0 / 40%);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+}
+
 .world-builder-layout__header {
   position: absolute;
   z-index: 4;

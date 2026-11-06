@@ -15,6 +15,7 @@
   - [ ] world lighting override service parity
 - [ ] Post-processing parity (`look` plugin equivalent: AA modes, AO, bloom, grading styles).
 - [ ] Render performance parity:
+  - [x] basic status footer with renderer backend and measured FPS
   - [ ] dynamic resolution adaptation
   - [ ] backend/adaptor diagnostics
   - [ ] draw-call / triangle / GPU timing counters

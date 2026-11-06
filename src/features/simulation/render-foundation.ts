@@ -1,8 +1,10 @@
+import { type FrameLoop, startFrameLoop } from "../../app/bootstrap/frame-loop";
 import { createScheduler } from "../../core";
-import { startFrameLoop, type FrameLoop } from "../../app/bootstrap/frame-loop";
-import { createWorldBuilderScene } from "../world-builder/world-builder-scene";
+import { createWorldBuilderScene, type WorldBuilderScene } from "../world-builder/world-builder-scene";
 
 export interface RenderFoundation {
+  readonly backend: WorldBuilderScene["backend"];
+  readonly frameCount: number;
   dispose(): void;
 }
 
@@ -16,15 +18,23 @@ export function createRenderFoundation(canvas: HTMLCanvasElement): RenderFoundat
     stepHz: 60,
     onError: (system, error) => console.error(`Simulation system "${system.name}" failed`, error),
   });
+  let frameCount = 0;
   scheduler.add({
     name: "render.foundation",
     phase: "render",
-    run: (tick) => scene.render(tick.time, tick.dt),
+    run: (tick) => {
+      scene.render(tick.time, tick.dt);
+      frameCount++;
+    },
   });
 
   const loop: FrameLoop = startFrameLoop((deltaSeconds) => scheduler.frame(deltaSeconds));
 
   return {
+    backend: scene.backend,
+    get frameCount() {
+      return frameCount;
+    },
     dispose() {
       loop.stop();
       scene.dispose();

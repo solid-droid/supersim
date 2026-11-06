@@ -60,6 +60,7 @@ import { crossingsOf } from "./runtime/brush-crossings";
 import { redoHistory, undoHistory } from "./runtime/history-state";
 
 export interface WorldBuilderScene {
+  readonly backend: "webgl" | "webgl2";
   resize(): void;
   render(elapsedSeconds: number, deltaSeconds: number): void;
   dispose(): void;
@@ -791,6 +792,7 @@ export function createWorldBuilderScene(canvas: HTMLCanvasElement): WorldBuilder
   resize();
 
   return {
+    backend: renderer.capabilities.isWebGL2 ? "webgl2" : "webgl",
     resize,
     render(elapsedSeconds, deltaSeconds) {
       const family = resolveBrushId(worldState.current.activeTool);
